@@ -4,6 +4,8 @@ import { orders, orderItems, users, cartItems } from "@/db/schema";
 import { getAuthenticatedUser } from "@/db/auth-helper";
 import { eq } from "drizzle-orm";
 import { validateAndCalculateCoupon } from "@/utils/coupon";
+import { calculateShippingFee } from "@/utils/shipping";
+import { getShippingConfig } from "@/utils/shipping-server";
 
 export async function POST(req: Request) {
   try {
@@ -24,9 +26,10 @@ export async function POST(req: Request) {
       discountAmount = couponValidation.discountAmount;
     }
 
-    // Recalculate subtotal and verify expected total (including ₹199 courier fee)
+    // Recalculate subtotal and verify expected total (including admin-managed courier fee)
     const subtotal = items.reduce((sum: number, item: any) => sum + item.price * item.quantity, 0);
-    const domesticShippingFee = items.length > 0 ? 199 : 0;
+    const shippingConfig = await getShippingConfig();
+    const domesticShippingFee = calculateShippingFee(subtotal, items.length, shippingConfig);
     const expectedTotal = Math.max(0, subtotal + domesticShippingFee - discountAmount);
 
     if (totalAmount !== undefined && Math.abs(totalAmount - expectedTotal) > 1.0) {

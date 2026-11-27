@@ -25,6 +25,11 @@ import {
 } from "lucide-react";
 import { useCartStore } from "@/store/useCartStore";
 import { useWishlistStore } from "@/store/useWishlistStore";
+import {
+  calculateShippingFee,
+  DEFAULT_SHIPPING_CONFIG,
+  type ShippingConfig,
+} from "@/utils/shipping";
 
 function CartContent() {
   const router = useRouter();
@@ -33,6 +38,7 @@ function CartContent() {
   const addItemToWishlist = useWishlistStore((state) => state.addItem);
 
   const [isHydrated, setIsHydrated] = useState(false);
+  const [shippingConfig, setShippingConfig] = useState<ShippingConfig>(DEFAULT_SHIPPING_CONFIG);
 
   // Coupon States
   const [couponInput, setCouponInput] = useState("");
@@ -78,6 +84,16 @@ function CartContent() {
 
   useEffect(() => {
     setIsHydrated(true);
+    fetch("/api/settings/shipping")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.success && data?.data) {
+          setShippingConfig(data.data);
+        }
+      })
+      .catch(() => {
+        // Keep DEFAULT_SHIPPING_CONFIG on network error
+      });
   }, []);
 
   // Fetch available coupons
@@ -161,7 +177,11 @@ function CartContent() {
 
   // Pricing calculations
   const subtotal = getTotalPrice();
-  const domesticShippingFee = items.length > 0 ? 199 : 0;
+  const domesticShippingFee = calculateShippingFee(subtotal, items.length, shippingConfig);
+  const freeShippingRemaining =
+    shippingConfig.freeShippingThreshold && shippingConfig.freeShippingThreshold > 0
+      ? Math.max(0, shippingConfig.freeShippingThreshold - subtotal)
+      : null;
   const orderTotal = Math.max(0, subtotal + domesticShippingFee - discountAmount);
 
   // Checkout modal initiation
@@ -366,13 +386,35 @@ function CartContent() {
                   Pan-India Insured Express Courier
                 </p>
                 <p className="text-xs text-secondary">
-                  Dispatched via BlueDart / Delhivery Priority Air within 24 hours.
+                  {freeShippingRemaining !== null && freeShippingRemaining > 0 && shippingConfig.flatFee > 0 ? (
+                    <>
+                      Dispatched via BlueDart / Delhivery Priority Air within 24 hours.{" "}
+                      <span className="text-emerald-400 font-semibold">
+                        Add ₹{freeShippingRemaining.toLocaleString("en-IN")} more for free express shipping.
+                      </span>
+                    </>
+                  ) : freeShippingRemaining === 0 && shippingConfig.freeShippingThreshold ? (
+                    <>
+                      Dispatched via BlueDart / Delhivery Priority Air within 24 hours.{" "}
+                      <span className="text-emerald-400 font-semibold">
+                        Unlocked free express shipping (orders ₹{shippingConfig.freeShippingThreshold.toLocaleString("en-IN")}+).
+                      </span>
+                    </>
+                  ) : (
+                    "Dispatched via BlueDart / Delhivery Priority Air within 24 hours."
+                  )}
                 </p>
               </div>
             </div>
-            <div className="font-mono text-xs text-primary font-bold bg-surface-container-high px-3 py-1.5 rounded-xl border border-white/5 self-start sm:self-auto">
-              Flat Courier Fee: ₹199
-            </div>
+            {domesticShippingFee === 0 ? (
+              <div className="font-mono text-xs text-emerald-400 font-bold bg-emerald-500/10 px-3 py-1.5 rounded-xl border border-emerald-500/20 self-start sm:self-auto">
+                Free Shipping
+              </div>
+            ) : (
+              <div className="font-mono text-xs text-primary font-bold bg-surface-container-high px-3 py-1.5 rounded-xl border border-white/5 self-start sm:self-auto">
+                Flat Courier Fee: ₹{shippingConfig.flatFee.toLocaleString("en-IN")}
+              </div>
+            )}
           </div>
         </div>
 
@@ -569,9 +611,13 @@ function CartContent() {
                 </div>
                 <div className="flex justify-between items-center">
                   <span>Domestic Express Courier</span>
-                  <span className="text-white font-bold">
-                    ₹{domesticShippingFee.toLocaleString("en-IN")}
-                  </span>
+                  {domesticShippingFee === 0 ? (
+                    <span className="text-emerald-400 font-bold">Free</span>
+                  ) : (
+                    <span className="text-white font-bold">
+                      ₹{domesticShippingFee.toLocaleString("en-IN")}
+                    </span>
+                  )}
                 </div>
                 {discountAmount > 0 && (
                   <div className="flex justify-between items-center text-emerald-400">
@@ -868,7 +914,11 @@ function CartContent() {
                   </div>
                   <div className="flex justify-between text-secondary">
                     <span>Domestic Express Courier</span>
-                    <span className="text-white">₹{domesticShippingFee.toLocaleString("en-IN")}</span>
+                    {domesticShippingFee === 0 ? (
+                      <span className="text-emerald-400 font-bold">Free</span>
+                    ) : (
+                      <span className="text-white">₹{domesticShippingFee.toLocaleString("en-IN")}</span>
+                    )}
                   </div>
                   {discountAmount > 0 && (
                     <div className="flex justify-between text-emerald-400 font-semibold">

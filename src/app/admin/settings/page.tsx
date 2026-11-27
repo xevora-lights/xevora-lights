@@ -14,10 +14,16 @@ import {
   Video, 
   ImageIcon, 
   Layers, 
-  ExternalLink 
+  ExternalLink,
+  Truck
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { isVideoUrl } from "@/utils/product";
+import {
+  DEFAULT_SHIPPING_CONFIG,
+  parseShippingConfig,
+  SHIPPING_SETTING_KEY,
+} from "@/utils/shipping";
 
 interface Offer {
   id: number;
@@ -41,10 +47,17 @@ export default function SettingsPage() {
   const [newOfferSubtext, setNewOfferSubtext] = useState("");
   const [newOfferLink, setNewOfferLink] = useState("");
 
+  // Shipping & Courier Fee State
+  const [flatShippingFee, setFlatShippingFee] = useState<string>(
+    String(DEFAULT_SHIPPING_CONFIG.flatFee)
+  );
+  const [freeShippingThreshold, setFreeShippingThreshold] = useState<string>("");
+
   // Loading & Feedback State
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmittingHero, setIsSubmittingHero] = useState(false);
   const [isSubmittingOffer, setIsSubmittingOffer] = useState(false);
+  const [isSubmittingShipping, setIsSubmittingShipping] = useState(false);
   const [success, setSuccess] = useState("");
   const [error, setError] = useState("");
 
@@ -73,7 +86,20 @@ export default function SettingsPage() {
         setOffers(dataOffers.data);
       }
 
-      if (resHero.status === 401 || resOffers.status === 401) {
+      // 3. Fetch Shipping Configuration
+      const resShipping = await fetch(`/api/admin/settings?key=${SHIPPING_SETTING_KEY}`);
+      const dataShipping = await resShipping.json();
+      if (dataShipping.success && dataShipping.data?.value) {
+        const parsedShipping = parseShippingConfig(dataShipping.data.value);
+        setFlatShippingFee(String(parsedShipping.flatFee));
+        setFreeShippingThreshold(
+          parsedShipping.freeShippingThreshold !== null
+            ? String(parsedShipping.freeShippingThreshold)
+            : ""
+        );
+      }
+
+      if (resHero.status === 401 || resOffers.status === 401 || resShipping.status === 401) {
         router.push("/admin/login");
       }
     } catch (err) {
@@ -213,6 +239,56 @@ export default function SettingsPage() {
       }
     } catch {
       setError("An unexpected error occurred.");
+    }
+  };
+
+  // Save Shipping & Courier Fee settings
+  const handleSaveShippingSettings = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+    setSuccess("");
+
+    const parsedFee = Number(flatShippingFee);
+    if (!Number.isFinite(parsedFee) || parsedFee < 0) {
+      setError("Flat courier fee must be 0 or greater.");
+      return;
+    }
+
+    const trimmedThreshold = freeShippingThreshold.trim();
+    let parsedThreshold: number | null = null;
+    if (trimmedThreshold !== "") {
+      const numThreshold = Number(trimmedThreshold);
+      if (!Number.isFinite(numThreshold) || numThreshold < 0) {
+        setError("Free shipping threshold must be a valid non-negative number.");
+        return;
+      }
+      parsedThreshold = numThreshold > 0 ? Math.round(numThreshold) : null;
+    }
+
+    setIsSubmittingShipping(true);
+    try {
+      const res = await fetch("/api/admin/settings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          key: SHIPPING_SETTING_KEY,
+          value: JSON.stringify({
+            flatFee: Math.round(parsedFee),
+            freeShippingThreshold: parsedThreshold,
+          }),
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSuccess("Shipping & courier fee settings updated successfully!");
+        router.refresh();
+      } else {
+        setError(data.error || "Failed to save shipping settings.");
+      }
+    } catch {
+      setError("An unexpected error occurred while saving shipping settings.");
+    } finally {
+      setIsSubmittingShipping(false);
     }
   };
 
@@ -568,6 +644,85 @@ export default function SettingsPage() {
           </div>
         </div>
 
+      </div>
+
+      {/* Shipping & Courier Fee Card */}
+      <div className="bg-white rounded-3xl border border-slate-100 shadow-sm p-6 sm:p-8 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-rose-50 text-[#e51a34] flex items-center justify-center shrink-0">
+              <Truck size={20} />
+            </div>
+            <div>
+              <h2 className="text-xl font-bold text-slate-900">Shipping &amp; Courier Fee</h2>
+              <p className="text-xs text-slate-500">
+                Configure the domestic express courier fee and optional free-shipping order threshold.
+              </p>
+            </div>
+          </div>
+
+          <div className="px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs font-mono font-semibold self-start sm:self-auto">
+            {Number(flatShippingFee) === 0
+              ? "Free shipping on all orders"
+              : Number(freeShippingThreshold) > 0
+                ? `Flat ₹${Number(flatShippingFee || 0).toLocaleString("en-IN")} · Free above ₹${Number(freeShippingThreshold).toLocaleString("en-IN")}`
+                : `Flat ₹${Number(flatShippingFee || 0).toLocaleString("en-IN")} per order`}
+          </div>
+        </div>
+
+        <form onSubmit={handleSaveShippingSettings} className="grid grid-cols-1 md:grid-cols-2 gap-6 items-end">
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+              Flat Courier Fee (₹)
+            </label>
+            <input
+              type="number"
+              min="0"
+              step="1"
+              required
+              value={flatShippingFee}
+              onChange={(e) => setFlatShippingFee(e.target.value)}
+              placeholder="199"
+              className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#e51a34]/20 focus:border-[#e51a34]"
+            />
+            <p className="mt-1.5 text-[11px] text-slate-400">
+              Set to 0 to offer free shipping on all orders.
+            </p>
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+              Free Shipping Threshold (₹) <span className="text-slate-400 font-normal">(Optional)</span>
+            </label>
+            <input
+              type="number"
+              min="0"
+              step="1"
+              value={freeShippingThreshold}
+              onChange={(e) => setFreeShippingThreshold(e.target.value)}
+              placeholder="e.g. 2999 (leave blank to disable)"
+              className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#e51a34]/20 focus:border-[#e51a34]"
+            />
+            <p className="mt-1.5 text-[11px] text-slate-400">
+              Orders with hardware subtotal at or above this amount get free shipping.
+            </p>
+          </div>
+
+          <div className="md:col-span-2 flex justify-end">
+            <button
+              type="submit"
+              disabled={isSubmittingShipping}
+              className="px-6 py-3 rounded-xl bg-black text-white font-bold text-sm hover:bg-slate-800 transition-colors flex items-center gap-2 disabled:opacity-50"
+            >
+              {isSubmittingShipping ? (
+                <Loader2 size={16} className="animate-spin" />
+              ) : (
+                <Save size={16} />
+              )}
+              <span>Save Shipping Settings</span>
+            </button>
+          </div>
+        </form>
       </div>
     </div>
   );

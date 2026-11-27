@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { db } from "@/db";
 import { siteSettings } from "@/db/schema";
 import { eq } from "drizzle-orm";
+import { SHIPPING_SETTING_KEY } from "@/utils/shipping";
 
 async function isAdmin(request?: Request) {
   return !!(await verifyAdminRequest(request));
@@ -42,6 +43,35 @@ export async function POST(request: Request) {
 
     if (!key || value === undefined) {
       return NextResponse.json({ success: false, error: "Key and value are required" }, { status: 400 });
+    }
+
+    if (key === SHIPPING_SETTING_KEY) {
+      try {
+        const parsed = typeof value === "string" ? JSON.parse(value) : value;
+        const flatFee = parsed?.flatFee;
+        const threshold = parsed?.freeShippingThreshold;
+        if (typeof flatFee !== "number" || !Number.isFinite(flatFee) || flatFee < 0) {
+          return NextResponse.json(
+            { success: false, error: "Flat courier fee must be a non-negative number." },
+            { status: 400 }
+          );
+        }
+        if (
+          threshold !== null &&
+          threshold !== undefined &&
+          (typeof threshold !== "number" || !Number.isFinite(threshold) || threshold < 0)
+        ) {
+          return NextResponse.json(
+            { success: false, error: "Free shipping threshold must be a non-negative number or null." },
+            { status: 400 }
+          );
+        }
+      } catch {
+        return NextResponse.json(
+          { success: false, error: "Invalid shipping configuration payload." },
+          { status: 400 }
+        );
+      }
     }
 
     // Check if the setting already exists
