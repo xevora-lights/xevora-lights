@@ -73,7 +73,7 @@ export default function StickyProductBar({
             <div className="text-sm font-bold text-white tracking-wide">
               {productName}
             </div>
-            <div className="text-[11px] text-[#00e5ff] font-mono">
+            <div className="text-[11px] text-[#00e5ff]">
               Quad-Emitter Flagship
             </div>
           </div>
@@ -90,7 +90,7 @@ export default function StickyProductBar({
         {/* Right: Pricing & CTA Buttons */}
         <div className="flex items-center gap-3 sm:gap-4">
           <div className="text-right">
-            <div className="text-sm sm:text-base font-bold text-white font-mono">
+            <div className="text-sm sm:text-base font-bold text-white">
               ₹{price.toLocaleString()}
             </div>
             {mrp && mrp > price && (

@@ -66,7 +66,7 @@ export default function ProductCard({ product }: { product: Product }) {
       className="group flex flex-col w-full bg-transparent transition-all duration-300 overflow-hidden"
     >
       {/* Top Image Section */}
-      <div className="relative w-full aspect-square overflow-hidden bg-brand-light/50 rounded-2xl border border-black/5">
+      <div className="relative w-full aspect-square overflow-hidden bg-surface-container-low/50 rounded-2xl border border-white/5">
         <HoverImageCarousel 
           images={product.images || []}
           defaultImage={product.imageUrl || "/images/placeholder.png"}
@@ -91,17 +91,17 @@ export default function ProductCard({ product }: { product: Product }) {
       {/* Bottom Content Section */}
       <div className="pt-3 pb-2 px-1 flex flex-col flex-1 items-start">
         {/* Product Name */}
-        <h3 className="text-xs md:text-sm font-medium text-black/85 text-left line-clamp-2 mb-1 w-full leading-tight">
+        <h3 className="text-xs md:text-sm font-medium text-on-surface text-left line-clamp-2 mb-1 w-full leading-tight">
           {product.name}
         </h3>
         
         {/* Pricing Block */}
         <div className="flex items-center gap-2 mt-0.5">
-          <span className="text-xs md:text-sm font-bold text-black/90">
+          <span className="text-xs md:text-sm font-bold text-on-surface">
             ₹{Math.round(activePrice).toLocaleString("en-IN")}
           </span>
           {discount > 0 && (
-            <span className="text-[11px] md:text-xs text-black/60 line-through">
+            <span className="text-[11px] md:text-xs text-secondary line-through">
               ₹{Math.round(originalPrice).toLocaleString("en-IN")}
             </span>
           )}

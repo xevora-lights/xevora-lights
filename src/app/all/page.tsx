@@ -1,6 +1,6 @@
 import { db } from "@/db";
 import { products, productVariations } from "@/db/schema";
-import { inArray } from "drizzle-orm";
+import { eq, inArray } from "drizzle-orm";
 import CategoryFilterSection from "@/components/CategoryFilterSection";
 
 export const dynamic = "force-dynamic";
@@ -8,7 +8,8 @@ export const dynamic = "force-dynamic";
 export default async function AllProductsPage() {
   // 1. Fetch all products
   const displayProducts = await db.select()
-    .from(products);
+    .from(products)
+    .where(eq(products.isActive, true));
 
   // 2. Query variations for all products
   const allProductIds = displayProducts.map((p) => p.id);
@@ -50,7 +51,7 @@ export default async function AllProductsPage() {
   }));
 
   return (
-    <div className="w-full bg-[#FAF6ED] min-h-[calc(100vh-48px)] flex flex-col">
+    <div className="w-full bg-[#090a0f] min-h-[calc(100vh-48px)] flex flex-col">
       <CategoryFilterSection
         initialSections={[]}
         initialDisplayProducts={hydratedProducts}
