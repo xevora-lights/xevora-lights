@@ -94,7 +94,7 @@ export default function StickyProductBar({
               ₹{price.toLocaleString()}
             </div>
             {mrp && mrp > price && (
-              <div className="text-[10px] text-slate-500 line-through">
+              <div className="text-[11px] text-slate-500 line-through">
                 ₹{mrp.toLocaleString()}
               </div>
             )}

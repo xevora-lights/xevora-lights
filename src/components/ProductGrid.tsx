@@ -90,7 +90,7 @@ export default function ProductGrid() {
     return (
       <div className="flex flex-col items-center justify-center py-20">
         <Loader2 className="animate-spin text-black-accent mb-4" size={40} />
-        <p className="text-black/40 font-bold uppercase tracking-widest text-xs">Curating Collections...</p>
+        <p className="text-black/60 font-bold uppercase tracking-widest text-xs">Curating Collections...</p>
       </div>
     );
   }
@@ -113,7 +113,7 @@ export default function ProductGrid() {
 
       {products.length === 0 ? (
         <div className="py-20 text-center border-2 border-dashed border-brand/10 rounded-3xl">
-          <p className="text-black/40 font-bold uppercase tracking-widest text-xs">New collections coming soon</p>
+          <p className="text-black/60 font-bold uppercase tracking-widest text-xs">New collections coming soon</p>
         </div>
       ) : (
         <>

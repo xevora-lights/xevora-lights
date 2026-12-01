@@ -569,12 +569,12 @@ export default function CategoryFilterSection({
             <ShoppingBag className="text-[#C5A059]" size={16} />
           </div>
           <h2 className="text-base font-playfair font-bold text-black mb-0.5">Coming Soon</h2>
-          <p className="text-black/60 max-w-xs mx-auto text-[10px] mb-4 leading-relaxed font-inter">
+          <p className="text-black/60 max-w-xs mx-auto text-[11px] mb-4 leading-relaxed font-inter">
             No products have been added to this category yet. We are currently preparing fresh new batches for you.
           </p>
           <Link
             href="/"
-            className="inline-block bg-brand text-white text-[9px] font-black uppercase tracking-widest px-5 py-2.5 rounded-lg hover:bg-brand-hover shadow-md transition-all duration-300 cursor-pointer"
+            className="inline-block bg-brand text-white text-[11px] font-black uppercase tracking-widest px-5 py-2.5 rounded-lg hover:bg-brand-hover shadow-md transition-all duration-300 cursor-pointer"
           >
             Browse Other Collections
           </Link>
@@ -589,10 +589,10 @@ export default function CategoryFilterSection({
       <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-8">
         <div className="flex flex-col gap-2">
           {/* Breadcrumbs */}
-          <div className="text-[10px] font-black uppercase tracking-wider text-black/40">
+          <div className="text-[11px] font-black uppercase tracking-wider text-black/60">
             <Link href="/" className="hover:text-brand transition-colors">Home</Link>
             <span className="mx-2 text-black/20">/</span>
-            <span className="text-black/30">Collections</span>
+            <span className="text-black/60">Collections</span>
             <span className="mx-2 text-black/20">/</span>
             <span className="text-black/60">{displayTitle || "Category"}</span>
           </div>
@@ -625,7 +625,7 @@ export default function CategoryFilterSection({
               <>
                 <div className="fixed inset-0 z-40" onClick={() => setIsAvailabilityOpen(false)} />
                 <div className="absolute left-0 mt-2 z-50 bg-[#FAF6ED] border border-[#8c6239]/15 rounded-2xl shadow-xl p-5 min-w-[200px] space-y-4">
-                  <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-wider text-black/40">
+                  <div className="flex justify-between items-center text-[11px] font-black uppercase tracking-wider text-black/60">
                     <span>Selected</span>
                     <button onClick={() => setAvailabilityFilter([])} className="underline hover:text-brand">Reset</button>
                   </div>
@@ -680,13 +680,13 @@ export default function CategoryFilterSection({
               <>
                 <div className="fixed inset-0 z-40" onClick={() => setIsPriceOpen(false)} />
                 <div className="absolute left-0 mt-2 z-50 bg-[#FAF6ED] border border-[#8c6239]/15 rounded-2xl shadow-xl p-5 min-w-[260px] space-y-4">
-                  <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-wider text-black/40">
-                    <span>Max is Rs. {maxLimit}</span>
+                  <div className="flex justify-between items-center text-[11px] font-black uppercase tracking-wider text-black/60">
+                    <span>Max is ₹{maxLimit.toLocaleString("en-IN")}</span>
                     <button onClick={() => setPriceRange([minLimit, maxLimit])} className="underline hover:text-brand">Reset</button>
                   </div>
                   <div className="flex gap-2.5 items-center">
                     <div className="flex items-center bg-white border border-[#3b2314]/15 rounded-xl px-3 py-2 text-xs">
-                      <span className="text-black/40 mr-1">Rs.</span>
+                      <span className="text-black/60 mr-1">₹</span>
                       <input
                         type="number"
                         placeholder="From"
@@ -700,7 +700,7 @@ export default function CategoryFilterSection({
                     </div>
                     <span className="text-black/30">-</span>
                     <div className="flex items-center bg-white border border-[#3b2314]/15 rounded-xl px-3 py-2 text-xs">
-                      <span className="text-black/40 mr-1">Rs.</span>
+                      <span className="text-black/60 mr-1">₹</span>
                       <input
                         type="number"
                         placeholder="To"

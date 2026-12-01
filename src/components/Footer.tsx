@@ -89,7 +89,7 @@ export default function Footer() {
               alt="Xevora Lights"
               className="h-8 w-auto object-contain"
             />
-            <span className="px-2 py-0.5 rounded bg-surface-container-high text-primary text-[10px] font-mono uppercase tracking-wider border border-white/5">
+            <span className="px-2 py-0.5 rounded bg-surface-container-high text-primary text-[11px] font-mono uppercase tracking-wider border border-white/5">
               Optics Lab
             </span>
           </div>

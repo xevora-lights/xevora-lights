@@ -57,6 +57,13 @@ body {
   color-scheme: dark;
 }
 
+/* Visible keyboard focus on the dark theme (only for keyboard users, not mouse clicks) */
+:where(a, button, [role="button"], input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
 /* Custom glow and utility classes */
 .glow-cyan {
   box-shadow: 0 0 50px -10px rgba(0, 229, 255, 0.4);

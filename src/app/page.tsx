@@ -326,7 +326,7 @@ export default function Home() {
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <a
                   href="#models"
-                  className="px-8 py-3.5 rounded-lg bg-primary-container text-white font-semibold text-sm hover:bg-tertiary-container shadow-[0_0_28px_rgba(229,26,52,0.4)] transition-all flex items-center gap-2 group"
+                  className="w-full sm:w-auto justify-center px-8 py-3.5 rounded-lg bg-primary-container text-white font-semibold text-sm hover:bg-tertiary-container shadow-[0_0_28px_rgba(229,26,52,0.4)] transition-all flex items-center gap-2 group"
                 >
                   <span>Shop Xevora G-Flash</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -334,7 +334,7 @@ export default function Home() {
 
                 <a
                   href="#comparison"
-                  className="px-7 py-3.5 rounded-lg bg-surface-container text-white hover:bg-surface-container-high font-semibold text-sm transition-colors flex items-center gap-2 border border-white/5"
+                  className="w-full sm:w-auto justify-center px-7 py-3.5 rounded-lg bg-surface-container text-white hover:bg-surface-container-high font-semibold text-sm transition-colors flex items-center gap-2 border border-white/5"
                 >
                   <Sliders className="w-4 h-4 text-slate-400" />
                   <span>Compare Models</span>
@@ -345,19 +345,19 @@ export default function Home() {
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
                 <div className="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-white/5">
                   <ShieldCheck className="w-4 h-4 text-primary shrink-0" />
-                  <span className="font-mono text-xs text-secondary whitespace-nowrap">1-Year Warranty</span>
+                  <span className="font-mono text-xs text-secondary leading-snug">1-Year Warranty</span>
                 </div>
                 <div className="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-white/5">
                   <CreditCard className="w-4 h-4 text-primary shrink-0" />
-                  <span className="font-mono text-xs text-secondary whitespace-nowrap">Flexible Pay / COD</span>
+                  <span className="font-mono text-xs text-secondary leading-snug">Flexible Pay / COD</span>
                 </div>
                 <div className="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-white/5">
                   <Rocket className="w-4 h-4 text-primary shrink-0" />
-                  <span className="font-mono text-xs text-secondary whitespace-nowrap">24h Dispatch</span>
+                  <span className="font-mono text-xs text-secondary leading-snug">24h Dispatch</span>
                 </div>
                 <div className="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-white/5">
                   <Receipt className="w-4 h-4 text-primary shrink-0" />
-                  <span className="font-mono text-xs text-secondary whitespace-nowrap">GST Invoice Ready</span>
+                  <span className="font-mono text-xs text-secondary leading-snug">GST Invoice Ready</span>
                 </div>
               </div>
             </div>
@@ -404,11 +404,11 @@ export default function Home() {
                     <div className="text-xs text-secondary">Pocket-Size Handheld Optical Projector</div>
                   </div>
                   <div className="text-right">
-                    <div className="font-mono text-[10px] text-primary uppercase font-bold tracking-wider">
+                    <div className="font-mono text-[11px] text-primary uppercase font-bold tracking-wider">
                       Starting From
                     </div>
                     <div className="font-bold text-lg text-white">
-                      ₹{heroStartingPrice.toLocaleString()} <span className="text-xs text-secondary line-through ml-1">₹{heroStartingMrp.toLocaleString()}</span>
+                      ₹{heroStartingPrice.toLocaleString("en-IN")}{heroStartingMrp > heroStartingPrice && (<span className="text-xs text-secondary line-through ml-1">₹{heroStartingMrp.toLocaleString("en-IN")}</span>)}
                     </div>
                   </div>
                 </div>
@@ -614,7 +614,7 @@ export default function Home() {
                   <div className="flex items-center justify-between">
                     <h3 className="text-xl sm:text-2xl font-bold text-white">{slot1.name}</h3>
                     {slot1.discount > 0 && (
-                      <span className="px-2.5 py-0.5 rounded-full bg-primary-container/20 text-primary-container font-mono text-xs uppercase font-bold border border-primary-container/30">
+                      <span className="px-2.5 py-0.5 rounded-full bg-primary-container/20 text-primary font-mono text-xs uppercase font-bold border border-primary-container/30">
                         Save {slot1.discount}%
                       </span>
                     )}
@@ -630,11 +630,11 @@ export default function Home() {
                 </div>
 
                 <div className="flex items-baseline gap-3">
-                  <span className="text-3xl sm:text-4xl font-extrabold text-white">₹{slot1.price.toLocaleString()}</span>
+                  <span className="text-3xl sm:text-4xl font-extrabold text-white">₹{slot1.price.toLocaleString("en-IN")}</span>
                   {slot1.mrp > slot1.price && (
-                    <span className="text-lg text-secondary line-through">₹{slot1.mrp.toLocaleString()}</span>
+                    <span className="text-lg text-secondary line-through">₹{slot1.mrp.toLocaleString("en-IN")}</span>
                   )}
-                  <span className="font-mono text-xs text-primary-container font-semibold">
+                  <span className="font-mono text-xs text-primary font-semibold">
                     {slot1.stock > 0 ? `Limited Stock (${slot1.stock} Left)` : "In Stock"}
                   </span>
                 </div>
@@ -699,7 +699,7 @@ export default function Home() {
                     <div className="flex items-center justify-between">
                       <h3 className="text-xl sm:text-2xl font-bold text-white">{slot2.name}</h3>
                       {slot2.discount > 0 && (
-                        <span className="px-2.5 py-0.5 rounded-full bg-primary-container/20 text-primary-container font-mono text-xs uppercase font-bold border border-primary-container/30">
+                        <span className="px-2.5 py-0.5 rounded-full bg-primary-container/20 text-primary font-mono text-xs uppercase font-bold border border-primary-container/30">
                           Save {slot2.discount}%
                         </span>
                       )}
@@ -717,7 +717,7 @@ export default function Home() {
                   <div className="flex items-baseline gap-3">
                     <span className="text-3xl sm:text-4xl font-extrabold text-white">₹{slot2.price.toLocaleString()}</span>
                     {slot2.mrp > slot2.price && (
-                      <span className="text-lg text-secondary line-through">₹{slot2.mrp.toLocaleString()}</span>
+                      <span className="text-lg text-secondary line-through">₹{slot2.mrp.toLocaleString("en-IN")}</span>
                     )}
                     <span className="font-mono text-xs text-primary font-semibold">
                       {slot2.stock > 0 ? "In Stock — Ships in 24 Hours" : "Available on Order"}
@@ -800,7 +800,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl">
+          <div className="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl" tabIndex={0} role="region" aria-label="G-Flash model comparison table">
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="bg-surface-container-high text-white border-b border-white/10">
@@ -896,6 +896,9 @@ export default function Home() {
           {/* Horizontal Snap-Scroll Carousel Track */}
           <div
             ref={reelsScrollRef}
+            tabIndex={0}
+            role="region"
+            aria-label="Creator video reels"
             className="flex gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4 pt-1 -mx-4 px-4 sm:mx-0 sm:px-0"
             style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
@@ -919,7 +922,7 @@ export default function Home() {
                 <div className="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-black/20 to-black/40 pointer-events-none" />
 
                 {/* Badge Tag with Red Recording Dot */}
-                <div className="absolute top-3 left-3 px-2 py-0.5 rounded bg-black/60 backdrop-blur-md text-white font-mono text-[10px] border border-white/10 uppercase tracking-wide flex items-center gap-1.5">
+                <div className="absolute top-3 left-3 px-2 py-0.5 rounded bg-black/60 backdrop-blur-md text-white font-mono text-[11px] border border-white/10 uppercase tracking-wide flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
                   <span>{reel.badgeText}</span>
                 </div>
@@ -936,7 +939,7 @@ export default function Home() {
                   <div className="font-semibold text-xs text-white truncate drop-shadow">
                     {reel.title}
                   </div>
-                  <div className="font-mono text-[10px] text-secondary truncate mt-0.5">
+                  <div className="font-mono text-[11px] text-secondary truncate mt-0.5">
                     {reel.creatorHandle || "@creator"}
                   </div>
                 </div>
@@ -979,7 +982,7 @@ export default function Home() {
             {/* Camera HUD Header Overlay */}
             <div className="absolute top-4 inset-x-4 flex items-center justify-between z-20 pointer-events-none">
               <div className="flex flex-col gap-1.5">
-                <div className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-black/60 backdrop-blur-md border border-white/10 w-fit text-[10px] font-mono font-bold text-white">
+                <div className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-black/60 backdrop-blur-md border border-white/10 w-fit text-[11px] font-mono font-bold text-white">
                   <span>00:18</span>
                   <span className="text-white/40">|</span>
                   <span className="text-red-500 flex items-center gap-1">
@@ -987,7 +990,7 @@ export default function Home() {
                     REC
                   </span>
                 </div>
-                <span className="px-2 py-0.5 rounded bg-black/70 backdrop-blur-md text-white font-mono text-[9px] border border-white/10 uppercase tracking-wide w-fit">
+                <span className="px-2 py-0.5 rounded bg-black/70 backdrop-blur-md text-white font-mono text-[11px] border border-white/10 uppercase tracking-wide w-fit">
                   {selectedReelModal.badgeText}
                 </span>
               </div>

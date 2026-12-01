@@ -318,7 +318,7 @@ function CartContent() {
   }
 
   return (
-    <div className="min-h-screen bg-background text-on-surface pt-28 pb-24">
+    <div className="min-h-screen bg-background text-on-surface pt-28 pb-24 overflow-x-clip">
       <div className="relative w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 py-8">
         
         {/* Ambient Top Glow */}
@@ -434,7 +434,7 @@ function CartContent() {
                   key={item.id}
                   className="flex flex-col sm:flex-row gap-5 items-start sm:items-center justify-between p-4 rounded-xl bg-surface-container/60 hover:bg-surface-container transition-colors border border-white/5 group"
                 >
-                  <div className="flex items-start sm:items-center gap-4 min-w-0">
+                  <div className="flex items-start sm:items-center gap-4 min-w-0 w-full sm:w-auto">
                     <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl bg-surface-container-highest shrink-0 overflow-hidden relative border border-white/5">
                       <Image
                         src={item.image || "/images/product/hero-main.jpg"}
@@ -445,7 +445,7 @@ function CartContent() {
                       />
                     </div>
                     <div className="flex flex-col min-w-0">
-                      <h3 className="font-bold text-base sm:text-lg text-white truncate">
+                      <h3 className="font-bold text-base sm:text-lg text-white line-clamp-2 sm:truncate">
                         {item.name}
                       </h3>
                       <p className="text-xs text-secondary mt-0.5 font-mono">
@@ -480,17 +480,19 @@ function CartContent() {
                       <button
                         type="button"
                         onClick={() => updateQuantity(item.id, -1)}
-                        className="w-7 h-7 flex items-center justify-center text-white hover:bg-surface-container rounded-lg transition-colors"
+                        aria-label={`Decrease quantity of ${item.name}`}
+                        className="w-9 h-9 flex items-center justify-center text-white hover:bg-surface-container rounded-lg transition-colors"
                       >
                         <Minus className="w-3.5 h-3.5" />
                       </button>
-                      <span className="w-8 text-center font-mono text-xs font-bold text-white">
+                      <span className="w-8 text-center font-mono text-sm font-bold text-white" aria-live="polite" aria-label={`Quantity ${item.quantity}`}>
                         {item.quantity}
                       </span>
                       <button
                         type="button"
                         onClick={() => updateQuantity(item.id, 1)}
-                        className="w-7 h-7 flex items-center justify-center text-white hover:bg-surface-container rounded-lg transition-colors"
+                        aria-label={`Increase quantity of ${item.name}`}
+                        className="w-9 h-9 flex items-center justify-center text-white hover:bg-surface-container rounded-lg transition-colors"
                       >
                         <Plus className="w-3.5 h-3.5" />
                       </button>
@@ -589,7 +591,7 @@ function CartContent() {
                       key={i}
                       type="button"
                       onClick={() => setCouponInput(c.code)}
-                      className="px-2 py-0.5 rounded bg-surface-container-high text-[10px] font-mono text-primary hover:bg-primary-container hover:text-white transition-colors border border-white/5"
+                      className="px-2 py-0.5 rounded bg-surface-container-high text-[11px] font-mono text-primary hover:bg-primary-container hover:text-white transition-colors border border-white/5"
                     >
                       +{c.code}
                     </button>
@@ -627,7 +629,7 @@ function CartContent() {
                     </span>
                   </div>
                 )}
-                <div className="flex justify-between items-center text-secondary/60">
+                <div className="flex justify-between items-center text-secondary/80">
                   <span>Applicable GST (18%)</span>
                   <span>Included in MRP</span>
                 </div>
@@ -655,15 +657,15 @@ function CartContent() {
               <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/5 text-center">
                 <div className="flex flex-col items-center gap-1">
                   <ShieldCheck className="w-4 h-4 text-primary" />
-                  <span className="font-mono text-[10px] text-secondary">2-Yr Warranty</span>
+                  <span className="font-mono text-[11px] text-secondary">2-Yr Warranty</span>
                 </div>
                 <div className="flex flex-col items-center gap-1">
                   <RotateCcw className="w-4 h-4 text-primary" />
-                  <span className="font-mono text-[10px] text-secondary">30-Day Trial</span>
+                  <span className="font-mono text-[11px] text-secondary">30-Day Trial</span>
                 </div>
                 <div className="flex flex-col items-center gap-1">
                   <CreditCard className="w-4 h-4 text-primary" />
-                  <span className="font-mono text-[10px] text-secondary">256-Bit SSL</span>
+                  <span className="font-mono text-[11px] text-secondary">256-Bit SSL</span>
                 </div>
               </div>
 
@@ -874,7 +876,7 @@ function CartContent() {
                           </div>
                           <div className="min-w-0">
                             <h4 className="text-xs font-bold text-white truncate">{item.name}</h4>
-                            <p className="text-[10px] text-secondary font-mono mt-0.5">
+                            <p className="text-[11px] text-secondary font-mono mt-0.5">
                               {item.size || "Standard Kit"} • Qty: {item.quantity}
                             </p>
                           </div>

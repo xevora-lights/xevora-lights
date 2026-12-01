@@ -369,7 +369,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                         className="object-cover"
                       />
                     </div>
-                    <span className="absolute bottom-1 right-1 text-[9px] font-mono text-white bg-surface-container-lowest/80 backdrop-blur-xs px-1.5 py-0.5 rounded">
+                    <span className="absolute bottom-1 right-1 text-[11px] font-mono text-white bg-surface-container-lowest/80 backdrop-blur-xs px-1.5 py-0.5 rounded">
                       {img.tag}
                     </span>
                   </button>
@@ -445,7 +445,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                   <span className="text-3xl sm:text-4xl font-extrabold text-white">
                     ₹{unitPrice.toLocaleString("en-IN")}
                   </span>
-                  <span className="text-base text-secondary/60 line-through">
+                  <span className="text-base text-secondary/75 line-through">
                     ₹{unitMrp.toLocaleString("en-IN")}
                   </span>
                 </div>
@@ -499,7 +499,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                       : "bg-surface-container border-white/5 hover:border-white/20"
                   }`}
                 >
-                  <div className="absolute top-0 right-0 bg-primary-container text-white px-2 py-0.5 text-[9px] font-mono font-bold uppercase rounded-bl">
+                  <div className="absolute top-0 right-0 bg-primary-container text-white px-2 py-0.5 text-[11px] font-mono font-bold uppercase rounded-bl">
                     RECOMMENDED
                   </div>
                   <div className="flex items-center justify-between w-full mb-1">
@@ -606,7 +606,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="font-bold text-sm text-white">Pro Master Kit</span>
-                        <span className="px-1.5 py-0.5 rounded bg-primary-container text-white font-mono text-[9px] font-bold">
+                        <span className="px-1.5 py-0.5 rounded bg-primary-container text-white font-mono text-[11px] font-bold">
                           MOST POPULAR
                         </span>
                       </div>
@@ -1111,7 +1111,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                       sizes="(max-width: 768px) 100vw, 33vw"
                       className="object-cover group-hover:scale-105 transition-transform"
                     />
-                    <span className="absolute bottom-2 left-2 bg-surface-container-lowest/85 backdrop-blur-xs text-white px-2 py-0.5 rounded font-mono text-[10px] font-semibold border border-white/10">
+                    <span className="absolute bottom-2 left-2 bg-surface-container-lowest/85 backdrop-blur-xs text-white px-2 py-0.5 rounded font-mono text-[11px] font-semibold border border-white/10">
                       {rev.btsCaption}
                     </span>
                   </div>
@@ -1196,7 +1196,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
               <div className="text-lg sm:text-xl font-extrabold text-white font-mono">
                 ₹{totalPrice.toLocaleString("en-IN")}
               </div>
-              <div className="font-mono text-primary text-[10px] font-semibold">
+              <div className="font-mono text-primary text-[11px] font-semibold">
                 Free Express Air Shipping
               </div>
             </div>

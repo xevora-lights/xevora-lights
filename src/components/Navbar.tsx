@@ -117,7 +117,7 @@ export default function Navbar() {
               >
                 <ShoppingCart className="w-5 h-5" />
                 {cartCount > 0 && (
-                  <span className="absolute top-1 right-1 bg-primary-container text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow-[0_0_8px_rgba(229,26,52,0.8)]">
+                  <span className="absolute top-1 right-1 bg-primary-container text-white text-[11px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow-[0_0_8px_rgba(229,26,52,0.8)]">
                     {cartCount}
                   </span>
                 )}
