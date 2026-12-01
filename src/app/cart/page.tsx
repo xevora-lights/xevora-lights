@@ -644,7 +644,7 @@ function CartContent() {
               <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/5 text-center">
                 <div className="flex flex-col items-center gap-1">
                   <ShieldCheck className="w-4 h-4 text-primary" />
-                  <span className="text-[11px] text-secondary">2-Yr Warranty</span>
+                  <span className="text-[11px] text-secondary">1-Year Warranty</span>
                 </div>
                 <div className="flex flex-col items-center gap-1">
                   <RotateCcw className="w-4 h-4 text-primary" />

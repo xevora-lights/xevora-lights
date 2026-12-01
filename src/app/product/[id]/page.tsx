@@ -716,7 +716,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
               </div>
               <div className="p-3 rounded-xl bg-surface-container-low text-center flex flex-col items-center gap-1 border border-white/5">
                 <Shield className="w-4 h-4 text-primary" />
-                <span className="font-bold text-xs text-white">2-Year Pro</span>
+                <span className="font-bold text-xs text-white">1-Year Warranty</span>
                 <span className="text-[11px] text-secondary leading-tight">Instant Replacement</span>
               </div>
             </div>
