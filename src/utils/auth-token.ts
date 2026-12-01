@@ -6,7 +6,14 @@ const FIREBASE_JWKS = createRemoteJWKSet(
 );
 
 function getSessionSecretKey(): Uint8Array {
-  const secret = process.env.FIREBASE_PRIVATE_KEY || process.env.SESSION_SECRET || "dry-fish-basket-secure-session-key-2026";
+  let secret = process.env.FIREBASE_PRIVATE_KEY || process.env.SESSION_SECRET;
+  if (!secret) {
+    if (process.env.NODE_ENV === "production") {
+      // Never fall back to a known value: anyone could forge admin sessions with it
+      throw new Error("SESSION_SECRET is not set. Refusing to sign or verify sessions.");
+    }
+    secret = "local-development-only-session-secret";
+  }
   return new TextEncoder().encode(secret);
 }
 

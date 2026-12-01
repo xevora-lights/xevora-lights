@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
 import { db } from "@/db";
 import { orders, orderItems, cartItems } from "@/db/schema";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { getPhonePeClient, getPhonePeConfig } from "@/utils/phonepe";
+import { PHONEPE_FAILED_STATES, PHONEPE_SUCCESS_STATES } from "@/utils/pricing";
 
 /**
  * Handle GET/HEAD requests so external monitoring, proxies, or PhonePe verification
@@ -83,18 +84,25 @@ export async function POST(req: Request) {
     }
 
     const order = orderRows[0];
-    const isSuccess = ["COMPLETED", "PAYMENT_SUCCESS", "SUCCESS"].includes(state);
+    const isSuccess = PHONEPE_SUCCESS_STATES.includes(state);
+    const isFailed = PHONEPE_FAILED_STATES.includes(state);
 
     if (isSuccess) {
-      // Move order status from "payment_pending" to "pending", paymentStatus to "paid"
+      if (order.paymentStatus === "paid") {
+        // Repeated notification: the order may already be shipped or cancelled, so leave it alone
+        return NextResponse.json({ success: true, message: "Order already marked paid" });
+      }
+
+      // Move order status from "payment_pending" to "pending", paymentStatus to "paid".
+      // If the customer cancelled while payment was in flight, keep it cancelled (needs a refund).
       await db
         .update(orders)
         .set({
-          status: "pending",
+          status: order.status === "payment_pending" ? "pending" : order.status,
           paymentStatus: "paid",
           phonepePaymentId: txnId,
         })
-        .where(eq(orders.id, order.id));
+        .where(and(eq(orders.id, order.id), eq(orders.paymentStatus, "pending")));
 
       // Clear cart items for the customer ONLY on confirmed payment
       if (order.userId) {
@@ -102,8 +110,8 @@ export async function POST(req: Request) {
       }
 
       console.log(`[PhonePe Webhook] Order #${order.id} payment confirmed successfully.`);
-    } else {
-      // Payment failed or cancelled: Delete unconfirmed pending order record
+    } else if (isFailed) {
+      // Payment definitely failed or was cancelled: Delete unconfirmed pending order record
       // NOTE: Cart items are intentionally NOT deleted, allowing user to retry
       if (order.paymentStatus !== "paid") {
         await db.delete(orderItems).where(eq(orderItems.orderId, order.id));

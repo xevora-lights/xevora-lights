@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
 import { db } from "@/db";
 import { orders, orderItems, cartItems } from "@/db/schema";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { getPhonePeClient } from "@/utils/phonepe";
+import { PHONEPE_FAILED_STATES, PHONEPE_SUCCESS_STATES } from "@/utils/pricing";
 
 function getBaseUrl(req: Request): string {
   const host = req.headers.get("x-forwarded-host") || req.headers.get("host");
@@ -64,23 +65,25 @@ async function handleCallback(req: Request) {
     }
 
     const state = (orderStatus?.state || "").toUpperCase();
-    const isSuccess = ["COMPLETED", "PAYMENT_SUCCESS", "SUCCESS"].includes(state);
+    const isSuccess = PHONEPE_SUCCESS_STATES.includes(state);
+    const isFailed = PHONEPE_FAILED_STATES.includes(state);
     const txnId =
       orderStatus?.paymentDetails?.[0]?.transactionId ||
       orderStatus?.orderId ||
       order.phonepePaymentId;
 
     if (isSuccess || order.paymentStatus === "paid") {
-      // Update order status if not already marked paid
-      if (order.paymentStatus !== "paid" || order.status === "payment_pending") {
+      // Mark paid only once. Never touch the status of an order that has already moved on
+      // (shipped, cancelled, ...), so a repeated callback cannot reset it.
+      if (order.paymentStatus !== "paid") {
         await db
           .update(orders)
           .set({
-            status: "pending",
+            status: order.status === "payment_pending" ? "pending" : order.status,
             paymentStatus: "paid",
             phonepePaymentId: txnId,
           })
-          .where(eq(orders.id, order.id));
+          .where(and(eq(orders.id, order.id), eq(orders.paymentStatus, "pending")));
       }
 
       // Clear user cart items in database ONLY on success
@@ -90,8 +93,12 @@ async function handleCallback(req: Request) {
 
       console.log(`[PhonePe Callback] Payment verified successfully for order #${order.id}. Redirecting to profile orders.`);
       return NextResponse.redirect(`${baseUrl}/profile/orders?payment=success&orderId=${order.id}`);
+    } else if (!isFailed) {
+      // Payment still processing (e.g. UPI PENDING): keep the order so a later webhook can confirm it
+      console.log(`[PhonePe Callback] Payment for order #${order.id} is still ${state || "unknown"}; keeping order.`);
+      return NextResponse.redirect(`${baseUrl}/profile/orders?payment=pending&orderId=${order.id}`);
     } else {
-      // Payment failed or cancelled: Delete unconfirmed pending order record
+      // Payment definitely failed or was cancelled: Delete unconfirmed pending order record
       // NOTE: Cart items are intentionally NOT deleted, allowing user to retry
       if (order.paymentStatus !== "paid") {
         await db.delete(orderItems).where(eq(orderItems.orderId, order.id));

@@ -4,12 +4,17 @@ import { v2 as cloudinary } from "cloudinary";
 import fs from "fs";
 import path from "path";
 
-// Configure Cloudinary with keys from environment variables or fallback credentials
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME || "qtwfvzzj",
-  api_key: process.env.CLOUDINARY_API_KEY || "764359716652958",
-  api_secret: process.env.CLOUDINARY_API_SECRET || "HT4eIPfBM_TTdamuBKNnb2sEKVI",
-});
+// Configure Cloudinary from environment variables only. Never commit credentials as fallbacks.
+const cloudinaryConfigured = Boolean(
+  process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_KEY && process.env.CLOUDINARY_API_SECRET
+);
+if (cloudinaryConfigured) {
+  cloudinary.config({
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET,
+  });
+}
 
 async function isAdmin(request?: Request) {
   return !!(await verifyAdminRequest(request));
@@ -31,7 +36,7 @@ export async function POST(request: Request) {
     const buffer = Buffer.from(await file.arrayBuffer());
 
     // 1. Try uploading to Cloudinary
-    try {
+    if (cloudinaryConfigured) try {
       const mimeType = file.type || (file.name.endsWith(".mp4") ? "video/mp4" : "image/jpeg");
       const base64Data = `data:${mimeType};base64,${buffer.toString("base64")}`;
 
