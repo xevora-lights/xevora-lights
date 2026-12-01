@@ -277,7 +277,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
 
       {/* ── SECTION 1: BREADCRUMBS & TELEMETRY HEADER ───────────────────── */}
       <div className="w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 pt-8">
-        <div className="flex items-center gap-2 font-mono text-xs text-secondary mb-6">
+        <div className="flex items-center gap-2 text-xs text-secondary mb-6">
           <Link href="/" className="hover:text-primary transition-colors">Catalog</Link>
           <span>/</span>
           <span className="text-secondary/70">Optical Projectors</span>
@@ -307,10 +307,10 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
 
               {/* Tactical Viewport Badges */}
               <div className="absolute top-4 left-4 flex flex-col gap-1.5 pointer-events-none">
-                <span className="px-3 py-1 rounded bg-surface-container-highest/80 backdrop-blur-md font-mono text-[11px] text-white uppercase tracking-widest border border-white/10">
+                <span className="px-3 py-1 rounded bg-surface-container-highest/80 backdrop-blur-md text-[11px] text-white uppercase tracking-widest border border-white/10">
                   OPTICAL APERTURE f/1.4
                 </span>
-                <span className="px-3 py-1 rounded bg-primary-container text-white font-mono text-[11px] font-bold w-fit uppercase shadow-sm">
+                <span className="px-3 py-1 rounded bg-primary-container text-white text-[11px] font-bold w-fit uppercase shadow-sm">
                   {model === "10w" ? "10W RGB Pocket" : "30W High-Output PRO"}
                 </span>
               </div>
@@ -328,7 +328,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
               </div>
 
               {/* Bottom Telemetry HUD Bar */}
-              <div className="absolute bottom-4 left-4 right-4 p-3 rounded-xl bg-surface-container-lowest/85 backdrop-blur-md flex items-center justify-between text-secondary font-mono text-xs pointer-events-none border border-white/10">
+              <div className="absolute bottom-4 left-4 right-4 p-3 rounded-xl bg-surface-container-lowest/85 backdrop-blur-md flex items-center justify-between text-secondary text-xs pointer-events-none border border-white/10">
                 <div className="flex items-center gap-3">
                   <span className="flex items-center gap-1.5 text-primary font-semibold">
                     <span className="h-2 w-2 rounded-full bg-primary-container animate-pulse" />
@@ -369,7 +369,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                         className="object-cover"
                       />
                     </div>
-                    <span className="absolute bottom-1 right-1 text-[9px] font-mono text-white bg-surface-container-lowest/80 backdrop-blur-xs px-1.5 py-0.5 rounded">
+                    <span className="absolute bottom-1 right-1 text-[11px] text-white bg-surface-container-lowest/80 backdrop-blur-xs px-1.5 py-0.5 rounded">
                       {img.tag}
                     </span>
                   </button>
@@ -391,10 +391,10 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 </div>
               </div>
               <div className="text-right shrink-0">
-                <div className="font-mono text-2xl font-bold text-primary">
+                <div className="text-2xl font-bold text-primary">
                   {model === "10w" ? "3,100" : "9,450"}
                 </div>
-                <div className="font-mono text-[11px] text-secondary tracking-widest">
+                <div className="text-[11px] text-secondary tracking-widest">
                   LUX @ 1.0M
                 </div>
               </div>
@@ -407,10 +407,10 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
             {/* Title & Badges */}
             <div className="flex flex-col gap-2">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="px-2.5 py-0.5 rounded-full bg-primary-container/20 text-primary font-mono text-[11px] font-bold tracking-wider uppercase border border-primary/20">
+                <span className="px-2.5 py-0.5 rounded-full bg-primary-container/20 text-primary text-[11px] font-bold tracking-wider uppercase border border-primary/20">
                   BEST SELLER
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-surface-container-high text-secondary font-mono text-[11px] uppercase border border-white/5">
+                <span className="px-2.5 py-0.5 rounded-full bg-surface-container-high text-secondary text-[11px] uppercase border border-white/5">
                   2026 Red Dot Design Winner
                 </span>
               </div>
@@ -445,16 +445,16 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                   <span className="text-3xl sm:text-4xl font-extrabold text-white">
                     ₹{unitPrice.toLocaleString("en-IN")}
                   </span>
-                  <span className="text-base text-secondary/60 line-through">
+                  <span className="text-base text-secondary/75 line-through">
                     ₹{unitMrp.toLocaleString("en-IN")}
                   </span>
                 </div>
-                <span className="font-mono text-xs text-primary font-bold uppercase tracking-wider block mt-1">
+                <span className="text-xs text-primary font-bold uppercase tracking-wider block mt-1">
                   Save ₹{(unitMrp - unitPrice).toLocaleString("en-IN")} (25% OFF Series Launch)
                 </span>
               </div>
               <div className="text-right">
-                <span className="font-mono text-xs text-primary flex items-center justify-end gap-1.5 font-semibold">
+                <span className="text-xs text-primary flex items-center justify-end gap-1.5 font-semibold">
                   <span className="h-2 w-2 rounded-full bg-primary-container animate-ping" /> IN STOCK
                 </span>
                 <span className="text-xs text-secondary block mt-0.5">
@@ -466,10 +466,10 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
             {/* Selector 1: Power & Engine Variant */}
             <div className="flex flex-col gap-2.5">
               <div className="flex justify-between items-center">
-                <span className="font-mono text-xs font-bold text-white uppercase tracking-wider">
+                <span className="text-xs font-bold text-white uppercase tracking-wider">
                   1. Engine Power Output
                 </span>
-                <span className="font-mono text-xs text-primary font-semibold">
+                <span className="text-xs text-primary font-semibold">
                   {model === "10w" ? "10W RGB Standard" : "30W High-Output PRO"}
                 </span>
               </div>
@@ -485,7 +485,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 >
                   <div className="flex items-center justify-between w-full mb-1">
                     <span className="font-bold text-sm sm:text-base text-white">10W RGB</span>
-                    <span className="font-mono text-xs text-secondary font-semibold">₹4,999</span>
+                    <span className="text-xs text-secondary font-semibold">₹4,999</span>
                   </div>
                   <span className="text-xs text-secondary">3,100 Lux @ 1m • Pocket Engine</span>
                 </button>
@@ -499,12 +499,12 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                       : "bg-surface-container border-white/5 hover:border-white/20"
                   }`}
                 >
-                  <div className="absolute top-0 right-0 bg-primary-container text-white px-2 py-0.5 text-[9px] font-mono font-bold uppercase rounded-bl">
+                  <div className="absolute top-0 right-0 bg-primary-container text-white px-2 py-0.5 text-[11px] font-bold uppercase rounded-bl">
                     RECOMMENDED
                   </div>
                   <div className="flex items-center justify-between w-full mb-1">
                     <span className="font-bold text-sm sm:text-base text-white">30W PRO</span>
-                    <span className="font-mono text-xs text-primary font-bold">₹7,499</span>
+                    <span className="text-xs text-primary font-bold">₹7,499</span>
                   </div>
                   <span className="text-xs text-secondary">9,450 Lux @ 1m • Silent Fan Cooler</span>
                 </button>
@@ -514,10 +514,10 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
             {/* Selector 2: Finish & Colorway */}
             <div className="flex flex-col gap-2.5">
               <div className="flex justify-between items-center">
-                <span className="font-mono text-xs font-bold text-white uppercase tracking-wider">
+                <span className="text-xs font-bold text-white uppercase tracking-wider">
                   2. Chassis Finish
                 </span>
-                <span className="font-mono text-xs text-secondary">{finish}</span>
+                <span className="text-xs text-secondary">{finish}</span>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <button
@@ -551,10 +551,10 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
             {/* Selector 3: Creator Kit Bundles */}
             <div className="flex flex-col gap-2.5">
               <div className="flex justify-between items-center">
-                <span className="font-mono text-xs font-bold text-white uppercase tracking-wider">
+                <span className="text-xs font-bold text-white uppercase tracking-wider">
                   3. Optical Kit Bundle
                 </span>
-                <span className="font-mono text-xs text-primary font-semibold">
+                <span className="text-xs text-primary font-semibold">
                   {bundleAddon === 0 ? "Included (+₹0)" : `+₹${bundleAddon.toLocaleString("en-IN")}`}
                 </span>
               </div>
@@ -583,7 +583,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                       </div>
                     </div>
                   </div>
-                  <span className="font-mono text-xs text-secondary shrink-0 ml-2">+₹0</span>
+                  <span className="text-xs text-secondary shrink-0 ml-2">+₹0</span>
                 </label>
 
                 {/* Pro Master Kit (Recommended) */}
@@ -606,7 +606,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="font-bold text-sm text-white">Pro Master Kit</span>
-                        <span className="px-1.5 py-0.5 rounded bg-primary-container text-white font-mono text-[9px] font-bold">
+                        <span className="px-1.5 py-0.5 rounded bg-primary-container text-white text-[11px] font-bold">
                           MOST POPULAR
                         </span>
                       </div>
@@ -615,7 +615,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                       </div>
                     </div>
                   </div>
-                  <span className="font-mono text-xs text-primary font-bold shrink-0 ml-2">
+                  <span className="text-xs text-primary font-bold shrink-0 ml-2">
                     +₹1,999
                   </span>
                 </label>
@@ -644,7 +644,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                       </div>
                     </div>
                   </div>
-                  <span className="font-mono text-xs text-secondary shrink-0 ml-2">
+                  <span className="text-xs text-secondary shrink-0 ml-2">
                     +₹6,999
                   </span>
                 </label>
@@ -664,7 +664,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                   >
                     <Minus className="w-4 h-4" />
                   </button>
-                  <span className="w-10 text-center font-mono text-sm font-bold text-white">
+                  <span className="w-10 text-center text-sm font-bold text-white">
                     {quantity}
                   </span>
                   <button
@@ -694,7 +694,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 onClick={handleInstantBuy}
                 className="w-full py-3.5 rounded-xl bg-surface-container-highest text-white hover:bg-surface-bright transition-all font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 border border-white/10 active:scale-98"
               >
-                <span className="font-mono text-primary text-xs uppercase tracking-wider font-bold">
+                <span className="text-primary text-xs uppercase tracking-wider font-bold">
                   INSTANT ONE-CLICK
                 </span>
                 <span>Buy Now with UPI / Card</span>
@@ -716,7 +716,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
               </div>
               <div className="p-3 rounded-xl bg-surface-container-low text-center flex flex-col items-center gap-1 border border-white/5">
                 <Shield className="w-4 h-4 text-primary" />
-                <span className="font-bold text-xs text-white">2-Year Pro</span>
+                <span className="font-bold text-xs text-white">1-Year Warranty</span>
                 <span className="text-[11px] text-secondary leading-tight">Instant Replacement</span>
               </div>
             </div>
@@ -732,7 +732,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
           
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <div className="font-mono text-xs text-primary uppercase tracking-widest font-semibold mb-2">
+              <div className="text-xs text-primary uppercase tracking-widest font-semibold mb-2">
                 // LABORATORY BENCHMARKS
               </div>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
@@ -748,7 +748,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
             
             {/* Metric 1: Output */}
             <div className="p-6 rounded-2xl bg-surface-container-low flex flex-col justify-between gap-6 border border-white/5 shadow-md">
-              <div className="flex items-center justify-between text-secondary font-mono text-xs">
+              <div className="flex items-center justify-between text-secondary text-xs">
                 <span>PEAK ILLUMINANCE</span>
                 <Sun className="w-4 h-4 text-primary" />
               </div>
@@ -756,7 +756,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 <div className="text-3xl sm:text-4xl font-extrabold text-white font-mono tracking-tight">
                   {model === "10w" ? "3,100" : "9,450"}
                 </div>
-                <div className="font-mono text-xs text-primary mt-1 font-semibold">
+                <div className="text-xs text-primary mt-1 font-semibold">
                   LUX @ 1 METER ({model === "10w" ? "20° CONE" : "15° CONE"})
                 </div>
               </div>
@@ -770,7 +770,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
 
             {/* Metric 2: Color Fidelity */}
             <div className="p-6 rounded-2xl bg-surface-container-low flex flex-col justify-between gap-6 border border-white/5 shadow-md">
-              <div className="flex items-center justify-between text-secondary font-mono text-xs">
+              <div className="flex items-center justify-between text-secondary text-xs">
                 <span>COLOR ACCURACY</span>
                 <Palette className="w-4 h-4 text-primary" />
               </div>
@@ -778,7 +778,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 <div className="text-3xl sm:text-4xl font-extrabold text-white font-mono tracking-tight">
                   98.4
                 </div>
-                <div className="font-mono text-xs text-primary mt-1 font-semibold">
+                <div className="text-xs text-primary mt-1 font-semibold">
                   CRI / 99 TLCI BROADCAST SPEC
                 </div>
               </div>
@@ -789,7 +789,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
 
             {/* Metric 3: Stepless Beam */}
             <div className="p-6 rounded-2xl bg-surface-container-low flex flex-col justify-between gap-6 border border-white/5 shadow-md">
-              <div className="flex items-center justify-between text-secondary font-mono text-xs">
+              <div className="flex items-center justify-between text-secondary text-xs">
                 <span>ZOOM MECHANISM</span>
                 <Sliders className="w-4 h-4 text-primary" />
               </div>
@@ -797,7 +797,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 <div className="text-3xl sm:text-4xl font-extrabold text-white font-mono tracking-tight">
                   {model === "10w" ? "20°–50°" : "15°–60°"}
                 </div>
-                <div className="font-mono text-xs text-primary mt-1 font-semibold">
+                <div className="text-xs text-primary mt-1 font-semibold">
                   SMOOTH ROTARY HELICOID
                 </div>
               </div>
@@ -808,7 +808,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
 
             {/* Metric 4: PD Architecture */}
             <div className="p-6 rounded-2xl bg-surface-container-low flex flex-col justify-between gap-6 border border-white/5 shadow-md">
-              <div className="flex items-center justify-between text-secondary font-mono text-xs">
+              <div className="flex items-center justify-between text-secondary text-xs">
                 <span>POWER DELIVERY</span>
                 <BatteryCharging className="w-4 h-4 text-primary" />
               </div>
@@ -816,7 +816,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 <div className="text-3xl sm:text-4xl font-extrabold text-white font-mono tracking-tight">
                   {model === "10w" ? "30W PD" : "65W PD"}
                 </div>
-                <div className="font-mono text-xs text-primary mt-1 font-semibold">
+                <div className="text-xs text-primary mt-1 font-semibold">
                   TYPE-C RUNTIME OR PASS-THROUGH
                 </div>
               </div>
@@ -842,7 +842,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 <button
                   type="button"
                   onClick={() => setSpecTab("optics")}
-                  className={`px-4 py-2 rounded-xl font-mono text-xs transition-all font-semibold ${
+                  className={`px-4 py-2 rounded-xl text-xs transition-all font-semibold ${
                     specTab === "optics"
                       ? "bg-primary-container text-white shadow-sm"
                       : "bg-surface-container-high text-secondary hover:text-white"
@@ -853,7 +853,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 <button
                   type="button"
                   onClick={() => setSpecTab("power")}
-                  className={`px-4 py-2 rounded-xl font-mono text-xs transition-all font-semibold ${
+                  className={`px-4 py-2 rounded-xl text-xs transition-all font-semibold ${
                     specTab === "power"
                       ? "bg-primary-container text-white shadow-sm"
                       : "bg-surface-container-high text-secondary hover:text-white"
@@ -864,7 +864,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 <button
                   type="button"
                   onClick={() => setSpecTab("build")}
-                  className={`px-4 py-2 rounded-xl font-mono text-xs transition-all font-semibold ${
+                  className={`px-4 py-2 rounded-xl text-xs transition-all font-semibold ${
                     specTab === "build"
                       ? "bg-primary-container text-white shadow-sm"
                       : "bg-surface-container-high text-secondary hover:text-white"
@@ -967,7 +967,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
       {/* ── SECTION 4: WHAT'S IN THE BOX ─────────────────────────────────── */}
       <section className="w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 py-20">
         <div className="flex flex-col gap-3 mb-10">
-          <div className="font-mono text-xs text-primary uppercase tracking-widest font-semibold">
+          <div className="text-xs text-primary uppercase tracking-widest font-semibold">
             // COMPLETE PACKAGE BREAKDOWN
           </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
@@ -997,7 +997,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 <span className="font-bold text-xs sm:text-sm text-white block">
                   {item.title}
                 </span>
-                <span className="font-mono text-[11px] text-secondary">
+                <span className="text-[11px] text-secondary">
                   {item.desc}
                 </span>
               </div>
@@ -1012,7 +1012,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
           
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
-              <div className="font-mono text-xs text-primary uppercase tracking-widest font-semibold mb-2">
+              <div className="text-xs text-primary uppercase tracking-widest font-semibold mb-2">
                 // FIELD VALIDATION
               </div>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
@@ -1049,7 +1049,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                             <Star key={i} className="w-4 h-4 fill-primary-container text-primary-container" />
                           ))}
                         </div>
-                        <span className="font-mono text-xs text-secondary">
+                        <span className="text-xs text-secondary">
                           {new Date(rev.createdAt).toLocaleDateString()}
                         </span>
                       </div>
@@ -1063,7 +1063,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
 
                     {/* Reviewer Details */}
                     <div className="flex items-center gap-3 pt-2 border-t border-white/5">
-                      <div className="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center font-mono text-primary font-bold text-xs border border-white/10">
+                      <div className="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-primary font-bold text-xs border border-white/10">
                         {initials}
                       </div>
                       <div>
@@ -1071,7 +1071,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                           <span>{rev.author}</span>
                           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                         </div>
-                        <div className="text-[11px] text-emerald-400/80 font-mono">
+                        <div className="text-[11px] text-emerald-400/80">
                           Verified Purchaser
                         </div>
                       </div>
@@ -1092,7 +1092,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                           <Star key={i} className="w-4 h-4 fill-primary-container text-primary-container" />
                         ))}
                       </div>
-                      <span className="font-mono text-xs text-secondary">{rev.time}</span>
+                      <span className="text-xs text-secondary">{rev.time}</span>
                     </div>
                     <h4 className="font-bold text-base text-white leading-snug">
                       {rev.title}
@@ -1111,14 +1111,14 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                       sizes="(max-width: 768px) 100vw, 33vw"
                       className="object-cover group-hover:scale-105 transition-transform"
                     />
-                    <span className="absolute bottom-2 left-2 bg-surface-container-lowest/85 backdrop-blur-xs text-white px-2 py-0.5 rounded font-mono text-[10px] font-semibold border border-white/10">
+                    <span className="absolute bottom-2 left-2 bg-surface-container-lowest/85 backdrop-blur-xs text-white px-2 py-0.5 rounded text-[11px] font-semibold border border-white/10">
                       {rev.btsCaption}
                     </span>
                   </div>
 
                   {/* Reviewer Details */}
                   <div className="flex items-center gap-3 pt-2 border-t border-white/5">
-                    <div className="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center font-mono text-primary font-bold text-xs border border-white/10">
+                    <div className="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-primary font-bold text-xs border border-white/10">
                       {rev.initials}
                     </div>
                     <div>
@@ -1157,7 +1157,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
             >
               <X className="w-5 h-5" />
             </button>
-            <div className="absolute bottom-4 left-4 font-mono text-xs text-white bg-black/60 px-3 py-1 rounded">
+            <div className="absolute bottom-4 left-4 text-xs text-white bg-black/60 px-3 py-1 rounded">
               {galleryImages[currentImgIdx]?.label}
             </div>
           </div>
@@ -1185,7 +1185,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
               <div className="font-bold text-sm text-white">
                 {model === "10w" ? "Xevora G-Flash 10W RGB" : "Xevora G-Flash PRO 30W Spotlight"}
               </div>
-              <div className="font-mono text-xs text-primary font-semibold">
+              <div className="text-xs text-primary font-semibold">
                 {model === "10w" ? "10W Pocket" : "30W PRO"} • {finish} • {bundle}
               </div>
             </div>
@@ -1193,10 +1193,10 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
 
           <div className="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-end">
             <div className="text-left sm:text-right">
-              <div className="text-lg sm:text-xl font-extrabold text-white font-mono">
+              <div className="text-lg sm:text-xl font-extrabold text-white">
                 ₹{totalPrice.toLocaleString("en-IN")}
               </div>
-              <div className="font-mono text-primary text-[10px] font-semibold">
+              <div className="text-primary text-[11px] font-semibold">
                 Free Express Air Shipping
               </div>
             </div>

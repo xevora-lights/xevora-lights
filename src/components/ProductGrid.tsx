@@ -89,8 +89,8 @@ export default function ProductGrid() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center py-20">
-        <Loader2 className="animate-spin text-black-accent mb-4" size={40} />
-        <p className="text-black/40 font-bold uppercase tracking-widest text-xs">Curating Collections...</p>
+        <Loader2 className="animate-spin text-primary mb-4" size={40} />
+        <p className="text-secondary font-bold uppercase tracking-widest text-xs">Curating Collections...</p>
       </div>
     );
   }
@@ -105,15 +105,15 @@ export default function ProductGrid() {
         className="flex flex-col items-start mb-8 pb-4"
       >
         <div>
-          <h2 className="text-2xl md:text-3xl font-serif font-semibold text-[#3b2314]">
+          <h2 className="text-2xl md:text-3xl font-serif font-semibold text-white">
             {isShowingAll ? "All Products" : "Best Selling Products"}
           </h2>
         </div>
       </motion.div>
 
       {products.length === 0 ? (
-        <div className="py-20 text-center border-2 border-dashed border-brand/10 rounded-3xl">
-          <p className="text-black/40 font-bold uppercase tracking-widest text-xs">New collections coming soon</p>
+        <div className="py-20 text-center border-2 border-dashed border-white/10 rounded-3xl">
+          <p className="text-secondary font-bold uppercase tracking-widest text-xs">New collections coming soon</p>
         </div>
       ) : (
         <>
@@ -157,7 +157,7 @@ export default function ProductGrid() {
           <div className="mt-12 flex justify-center">
             <Link
               href="/all"
-              className="flex items-center gap-2 bg-[#8c6239] hover:bg-[#734f2d] text-white px-8 py-3.5 rounded-2xl font-black uppercase tracking-widest text-xs transition-all shadow-md active:scale-[0.98] cursor-pointer"
+              className="flex items-center gap-2 bg-primary-container hover:bg-tertiary-container text-white px-8 py-3.5 rounded-2xl font-black uppercase tracking-widest text-xs transition-all shadow-md active:scale-[0.98] cursor-pointer"
             >
               <span>View All</span>
             </Link>

@@ -290,11 +290,11 @@ export default function Home() {
             {/* Hero Copy */}
             <div className="lg:col-span-7 flex flex-col gap-6">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-primary font-mono text-xs uppercase tracking-wider border border-white/5">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-primary text-xs uppercase tracking-wider border border-white/5">
                   <Sparkles className="w-3.5 h-3.5 text-primary-container" />
                   Official Creator Hardware Series
                 </span>
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container text-secondary font-mono text-xs border border-white/5">
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container text-secondary text-xs border border-white/5">
                   v4.2 Optical Core
                 </span>
               </div>
@@ -326,7 +326,7 @@ export default function Home() {
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <a
                   href="#models"
-                  className="px-8 py-3.5 rounded-lg bg-primary-container text-white font-semibold text-sm hover:bg-tertiary-container shadow-[0_0_28px_rgba(229,26,52,0.4)] transition-all flex items-center gap-2 group"
+                  className="w-full sm:w-auto justify-center px-8 py-3.5 rounded-lg bg-primary-container text-white font-semibold text-sm hover:bg-tertiary-container shadow-[0_0_28px_rgba(229,26,52,0.4)] transition-all flex items-center gap-2 group"
                 >
                   <span>Shop Xevora G-Flash</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -334,7 +334,7 @@ export default function Home() {
 
                 <a
                   href="#comparison"
-                  className="px-7 py-3.5 rounded-lg bg-surface-container text-white hover:bg-surface-container-high font-semibold text-sm transition-colors flex items-center gap-2 border border-white/5"
+                  className="w-full sm:w-auto justify-center px-7 py-3.5 rounded-lg bg-surface-container text-white hover:bg-surface-container-high font-semibold text-sm transition-colors flex items-center gap-2 border border-white/5"
                 >
                   <Sliders className="w-4 h-4 text-slate-400" />
                   <span>Compare Models</span>
@@ -345,19 +345,19 @@ export default function Home() {
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
                 <div className="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-white/5">
                   <ShieldCheck className="w-4 h-4 text-primary shrink-0" />
-                  <span className="font-mono text-xs text-secondary whitespace-nowrap">1-Year Warranty</span>
+                  <span className="text-xs text-secondary leading-snug">1-Year Warranty</span>
                 </div>
                 <div className="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-white/5">
                   <CreditCard className="w-4 h-4 text-primary shrink-0" />
-                  <span className="font-mono text-xs text-secondary whitespace-nowrap">Flexible Pay / COD</span>
+                  <span className="text-xs text-secondary leading-snug">Flexible Pay / COD</span>
                 </div>
                 <div className="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-white/5">
                   <Rocket className="w-4 h-4 text-primary shrink-0" />
-                  <span className="font-mono text-xs text-secondary whitespace-nowrap">24h Dispatch</span>
+                  <span className="text-xs text-secondary leading-snug">24h Dispatch</span>
                 </div>
                 <div className="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-white/5">
                   <Receipt className="w-4 h-4 text-primary shrink-0" />
-                  <span className="font-mono text-xs text-secondary whitespace-nowrap">GST Invoice Ready</span>
+                  <span className="text-xs text-secondary leading-snug">GST Invoice Ready</span>
                 </div>
               </div>
             </div>
@@ -386,13 +386,13 @@ export default function Home() {
                   {heroMedia.tag1 && (
                     <div className="absolute top-4 left-4 px-3 py-1 rounded bg-surface-container-lowest/80 backdrop-blur-md flex items-center gap-2 border border-white/10">
                       <span className="w-2 h-2 rounded-full bg-primary-container animate-pulse" />
-                      <span className="font-mono text-xs font-semibold text-white">{heroMedia.tag1}</span>
+                      <span className="text-xs font-semibold text-white">{heroMedia.tag1}</span>
                     </div>
                   )}
                   {heroMedia.tag2 && (
                     <div className="absolute bottom-4 right-4 px-3 py-1 rounded bg-surface-container-lowest/80 backdrop-blur-md flex items-center gap-1.5 border border-white/10">
                       <Layers className="w-3.5 h-3.5 text-primary" />
-                      <span className="font-mono text-xs font-semibold text-white">{heroMedia.tag2}</span>
+                      <span className="text-xs font-semibold text-white">{heroMedia.tag2}</span>
                     </div>
                   )}
                 </div>
@@ -404,11 +404,11 @@ export default function Home() {
                     <div className="text-xs text-secondary">Pocket-Size Handheld Optical Projector</div>
                   </div>
                   <div className="text-right">
-                    <div className="font-mono text-[10px] text-primary uppercase font-bold tracking-wider">
+                    <div className="text-[11px] text-primary uppercase font-bold tracking-wider">
                       Starting From
                     </div>
                     <div className="font-bold text-lg text-white">
-                      ₹{heroStartingPrice.toLocaleString()} <span className="text-xs text-secondary line-through ml-1">₹{heroStartingMrp.toLocaleString()}</span>
+                      ₹{heroStartingPrice.toLocaleString("en-IN")}{heroStartingMrp > heroStartingPrice && (<span className="text-xs text-secondary line-through ml-1">₹{heroStartingMrp.toLocaleString("en-IN")}</span>)}
                     </div>
                   </div>
                 </div>
@@ -424,7 +424,7 @@ export default function Home() {
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 flex flex-col gap-12">
           
           <div className="flex flex-col gap-2 max-w-2xl">
-            <span className="font-mono text-xs uppercase text-primary tracking-widest font-semibold">
+            <span className="text-xs uppercase text-primary tracking-widest font-semibold">
               Architectural Lighting
             </span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
@@ -448,7 +448,7 @@ export default function Home() {
                   20 included precision GOBO projection plates turn any blank drywall into textured Venetian blinds, tree canopies, architectural arches, and studio windows. Zero post-production masks required.
                 </p>
               </div>
-              <div className="mt-auto pt-4 flex items-center gap-2 text-primary font-mono text-xs font-semibold">
+              <div className="mt-auto pt-4 flex items-center gap-2 text-primary text-xs font-semibold">
                 <span>20 SHADOW DISCS INCLUDED</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </div>
@@ -465,7 +465,7 @@ export default function Home() {
                   Ultra-high density lithium core yields up to 350 continuous minutes of run time. Complete Type-C USB-PD pass-through power allows non-stop continuous podcast and YouTube filming.
                 </p>
               </div>
-              <div className="mt-auto pt-4 flex items-center gap-2 text-primary font-mono text-xs font-semibold">
+              <div className="mt-auto pt-4 flex items-center gap-2 text-primary text-xs font-semibold">
                 <span>UP TO 350 MIN RUNTIME</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </div>
@@ -482,7 +482,7 @@ export default function Home() {
                   CRI 98+ and TLCI 99 color rendering metrics guarantee faithful melanin rendering and crisp color separation. Integrated active silent fans prevent thermal throttling during marathon studio takes.
                 </p>
               </div>
-              <div className="mt-auto pt-4 flex items-center gap-2 text-primary font-mono text-xs font-semibold">
+              <div className="mt-auto pt-4 flex items-center gap-2 text-primary text-xs font-semibold">
                 <span>CRI 98+ / TLCI 99 ACCURACY</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </div>
@@ -521,7 +521,7 @@ export default function Home() {
             </blockquote>
             <div className="flex flex-col items-center">
               <div className="font-bold text-base text-white">Bhumika Malik</div>
-              <div className="font-mono text-xs text-primary font-semibold">Commercial Director & G-Flash PRO User</div>
+              <div className="text-xs text-primary font-semibold">Commercial Director & G-Flash PRO User</div>
             </div>
           </div>
 
@@ -539,7 +539,7 @@ export default function Home() {
               </p>
               <div className="mt-auto pt-3 flex items-center justify-between border-t border-white/5">
                 <span className="font-semibold text-sm text-white">Harshleen K.</span>
-                <span className="font-mono text-xs text-primary">G-Flash 10W RGB</span>
+                <span className="text-xs text-primary">G-Flash 10W RGB</span>
               </div>
             </div>
 
@@ -554,7 +554,7 @@ export default function Home() {
               </p>
               <div className="mt-auto pt-3 flex items-center justify-between border-t border-white/5">
                 <span className="font-semibold text-sm text-white">Pankaj Bhatt</span>
-                <span className="font-mono text-xs text-primary">G-Flash 10W RGB</span>
+                <span className="text-xs text-primary">G-Flash 10W RGB</span>
               </div>
             </div>
 
@@ -569,7 +569,7 @@ export default function Home() {
               </p>
               <div className="mt-auto pt-3 flex items-center justify-between border-t border-white/5">
                 <span className="font-semibold text-sm text-white">Arpit S.</span>
-                <span className="font-mono text-xs text-primary">G-Flash PRO 30W</span>
+                <span className="text-xs text-primary">G-Flash PRO 30W</span>
               </div>
             </div>
 
@@ -582,7 +582,7 @@ export default function Home() {
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 flex flex-col gap-12">
           
           <div className="text-center flex flex-col gap-2 max-w-xl mx-auto">
-            <span className="font-mono text-xs uppercase text-primary tracking-widest font-semibold">
+            <span className="text-xs uppercase text-primary tracking-widest font-semibold">
               Hardware Lineup
             </span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
@@ -605,7 +605,7 @@ export default function Home() {
                     alt={slot1.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute top-4 left-4 px-3 py-1 rounded bg-surface-container-high/90 text-secondary font-mono text-xs border border-white/10 uppercase font-semibold">
+                  <div className="absolute top-4 left-4 px-3 py-1 rounded bg-surface-container-high/90 text-secondary text-xs border border-white/10 uppercase font-semibold">
                     {slot1.slotLabel}
                   </div>
                 </div>
@@ -614,7 +614,7 @@ export default function Home() {
                   <div className="flex items-center justify-between">
                     <h3 className="text-xl sm:text-2xl font-bold text-white">{slot1.name}</h3>
                     {slot1.discount > 0 && (
-                      <span className="px-2.5 py-0.5 rounded-full bg-primary-container/20 text-primary-container font-mono text-xs uppercase font-bold border border-primary-container/30">
+                      <span className="px-2.5 py-0.5 rounded-full bg-primary-container/20 text-primary text-xs uppercase font-bold border border-primary-container/30">
                         Save {slot1.discount}%
                       </span>
                     )}
@@ -625,16 +625,16 @@ export default function Home() {
                         <Star key={i} className="w-3.5 h-3.5 fill-primary-container text-primary-container" />
                       ))}
                     </div>
-                    <span className="font-mono text-xs text-secondary">{slot1.rating} ({slot1.numReviews} verified reviews)</span>
+                    <span className="text-xs text-secondary">{slot1.rating} ({slot1.numReviews} verified reviews)</span>
                   </div>
                 </div>
 
                 <div className="flex items-baseline gap-3">
-                  <span className="text-3xl sm:text-4xl font-extrabold text-white">₹{slot1.price.toLocaleString()}</span>
+                  <span className="text-3xl sm:text-4xl font-extrabold text-white">₹{slot1.price.toLocaleString("en-IN")}</span>
                   {slot1.mrp > slot1.price && (
-                    <span className="text-lg text-secondary line-through">₹{slot1.mrp.toLocaleString()}</span>
+                    <span className="text-lg text-secondary line-through">₹{slot1.mrp.toLocaleString("en-IN")}</span>
                   )}
-                  <span className="font-mono text-xs text-primary-container font-semibold">
+                  <span className="text-xs text-primary font-semibold">
                     {slot1.stock > 0 ? `Limited Stock (${slot1.stock} Left)` : "In Stock"}
                   </span>
                 </div>
@@ -673,7 +673,7 @@ export default function Home() {
                       : `Add ${slot1.name} — ₹${slot1.price.toLocaleString()}`}
                   </span>
                 </button>
-                <div className="font-mono text-[11px] text-center text-slate-400">
+                <div className="text-[11px] text-center text-slate-400">
                   Free Express Shipping Across India • 30-Day Studio Guarantee
                 </div>
               </div>
@@ -690,7 +690,7 @@ export default function Home() {
                       alt={slot2.name}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute top-4 left-4 px-3 py-1 rounded bg-primary-container text-white font-mono text-xs uppercase font-bold tracking-wider shadow-[0_0_12px_rgba(229,26,52,0.6)]">
+                    <div className="absolute top-4 left-4 px-3 py-1 rounded bg-primary-container text-white text-xs uppercase font-bold tracking-wider shadow-[0_0_12px_rgba(229,26,52,0.6)]">
                       {slot2.slotLabel}
                     </div>
                   </div>
@@ -699,7 +699,7 @@ export default function Home() {
                     <div className="flex items-center justify-between">
                       <h3 className="text-xl sm:text-2xl font-bold text-white">{slot2.name}</h3>
                       {slot2.discount > 0 && (
-                        <span className="px-2.5 py-0.5 rounded-full bg-primary-container/20 text-primary-container font-mono text-xs uppercase font-bold border border-primary-container/30">
+                        <span className="px-2.5 py-0.5 rounded-full bg-primary-container/20 text-primary text-xs uppercase font-bold border border-primary-container/30">
                           Save {slot2.discount}%
                         </span>
                       )}
@@ -710,16 +710,16 @@ export default function Home() {
                           <Star key={i} className="w-3.5 h-3.5 fill-primary-container text-primary-container" />
                         ))}
                       </div>
-                      <span className="font-mono text-xs text-secondary">{slot2.rating} ({slot2.numReviews} verified studio reviews)</span>
+                      <span className="text-xs text-secondary">{slot2.rating} ({slot2.numReviews} verified studio reviews)</span>
                     </div>
                   </div>
 
                   <div className="flex items-baseline gap-3">
                     <span className="text-3xl sm:text-4xl font-extrabold text-white">₹{slot2.price.toLocaleString()}</span>
                     {slot2.mrp > slot2.price && (
-                      <span className="text-lg text-secondary line-through">₹{slot2.mrp.toLocaleString()}</span>
+                      <span className="text-lg text-secondary line-through">₹{slot2.mrp.toLocaleString("en-IN")}</span>
                     )}
-                    <span className="font-mono text-xs text-primary font-semibold">
+                    <span className="text-xs text-primary font-semibold">
                       {slot2.stock > 0 ? "In Stock — Ships in 24 Hours" : "Available on Order"}
                     </span>
                   </div>
@@ -727,12 +727,12 @@ export default function Home() {
                   {/* Coupon Promo Banner */}
                   <div className="p-3 rounded-xl bg-surface-container-high flex items-center justify-between border border-white/5">
                     <div className="flex items-center gap-2">
-                      <span className="text-primary font-mono text-xs">🎟️</span>
-                      <span className="font-mono text-xs text-secondary">
+                      <span className="text-primary text-xs">🎟️</span>
+                      <span className="text-xs text-secondary">
                         VIP Coupon applied: <strong className="text-white">STUDIO20</strong>
                       </span>
                     </div>
-                    <span className="font-mono text-xs text-primary uppercase font-bold">Active</span>
+                    <span className="text-xs text-primary uppercase font-bold">Active</span>
                   </div>
 
                   {/* Spec Bullets */}
@@ -772,7 +772,7 @@ export default function Home() {
                         : `Add ${slot2.name} — ₹${slot2.price.toLocaleString()}`}
                     </span>
                   </button>
-                  <div className="font-mono text-[11px] text-center text-slate-400">
+                  <div className="text-[11px] text-center text-slate-400">
                     Free Express Priority Shipping • 1-Year Comprehensive Warranty
                   </div>
                 </div>
@@ -789,7 +789,7 @@ export default function Home() {
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 flex flex-col gap-12">
           
           <div className="text-center flex flex-col gap-2 max-w-xl mx-auto">
-            <span className="font-mono text-xs uppercase text-primary tracking-widest font-semibold">
+            <span className="text-xs uppercase text-primary tracking-widest font-semibold">
               Ocular Matrix
             </span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
@@ -800,45 +800,45 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl">
+          <div className="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl" tabIndex={0} role="region" aria-label="G-Flash model comparison table">
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="bg-surface-container-high text-white border-b border-white/10">
-                  <th className="py-4 px-6 font-mono text-xs uppercase tracking-wider">Specifications</th>
-                  <th className="py-4 px-6 font-mono text-xs uppercase tracking-wider text-secondary">G-Flash 10W RGB</th>
-                  <th className="py-4 px-6 font-mono text-xs uppercase tracking-wider text-primary font-bold">G-Flash PRO 30W</th>
+                  <th className="py-4 px-6 text-xs uppercase tracking-wider">Specifications</th>
+                  <th className="py-4 px-6 text-xs uppercase tracking-wider text-secondary">G-Flash 10W RGB</th>
+                  <th className="py-4 px-6 text-xs uppercase tracking-wider text-primary font-bold">G-Flash PRO 30W</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/5">
                 <tr className="bg-surface-container-low hover:bg-surface-container transition-colors">
                   <td className="py-4 px-6 font-semibold text-white">Light Output</td>
-                  <td className="py-4 px-6 font-mono text-xs text-secondary">10W Standard Core</td>
-                  <td className="py-4 px-6 font-mono text-xs text-primary font-bold">30W — 3× Luminance Boost</td>
+                  <td className="py-4 px-6 text-sm text-secondary">10W Standard Core</td>
+                  <td className="py-4 px-6 text-sm text-primary font-bold">30W — 3× Luminance Boost</td>
                 </tr>
                 <tr className="bg-surface-container hover:bg-surface-container-high transition-colors">
                   <td className="py-4 px-6 font-semibold text-white">Battery Architecture</td>
-                  <td className="py-4 px-6 font-mono text-xs text-secondary">7500mAh — Up to 350 min</td>
-                  <td className="py-4 px-6 font-mono text-xs text-white">5000mAh High-Discharge USB-C PD</td>
+                  <td className="py-4 px-6 text-sm text-secondary">7500mAh — Up to 350 min</td>
+                  <td className="py-4 px-6 text-sm text-white">5000mAh High-Discharge USB-C PD</td>
                 </tr>
                 <tr className="bg-surface-container-low hover:bg-surface-container transition-colors">
                   <td className="py-4 px-6 font-semibold text-white">Projection Effects</td>
-                  <td className="py-4 px-6 font-mono text-xs text-secondary">20 GOBO Patterns Included</td>
-                  <td className="py-4 px-6 font-mono text-xs text-white">20 GOBO Patterns + 4 Color Filters</td>
+                  <td className="py-4 px-6 text-sm text-secondary">20 GOBO Patterns Included</td>
+                  <td className="py-4 px-6 text-sm text-white">20 GOBO Patterns + 4 Color Filters</td>
                 </tr>
                 <tr className="bg-surface-container hover:bg-surface-container-high transition-colors">
                   <td className="py-4 px-6 font-semibold text-white">Color Fidelity</td>
-                  <td className="py-4 px-6 font-mono text-xs text-secondary">Full RGB Colour Array</td>
-                  <td className="py-4 px-6 font-mono text-xs text-primary font-bold">CRI 98+ Cinema True-Colour</td>
+                  <td className="py-4 px-6 text-sm text-secondary">Full RGB Colour Array</td>
+                  <td className="py-4 px-6 text-sm text-primary font-bold">CRI 98+ Cinema True-Colour</td>
                 </tr>
                 <tr className="bg-surface-container-low hover:bg-surface-container transition-colors">
                   <td className="py-4 px-6 font-semibold text-white">Cooling Engine</td>
-                  <td className="py-4 px-6 font-mono text-xs text-secondary">Passive Heatsink (Silent)</td>
-                  <td className="py-4 px-6 font-mono text-xs text-white">Active Ultra-Quiet Hydro Bearing Fan</td>
+                  <td className="py-4 px-6 text-sm text-secondary">Passive Heatsink (Silent)</td>
+                  <td className="py-4 px-6 text-sm text-white">Active Ultra-Quiet Hydro Bearing Fan</td>
                 </tr>
                 <tr className="bg-surface-container hover:bg-surface-container-high transition-colors">
                   <td className="py-4 px-6 font-semibold text-white">Best Suited For</td>
-                  <td className="py-4 px-6 text-xs text-secondary">Reels, Vlogs, TikTok, Mobile Travel</td>
-                  <td className="py-4 px-6 text-xs text-white">Pro Video, Studio Commercials, YouTube Keylight</td>
+                  <td className="py-4 px-6 text-sm text-secondary">Reels, Vlogs, TikTok, Mobile Travel</td>
+                  <td className="py-4 px-6 text-sm text-white">Pro Video, Studio Commercials, YouTube Keylight</td>
                 </tr>
                 <tr className="bg-surface-container-low hover:bg-surface-container transition-colors">
                   <td className="py-4 px-6 font-semibold text-white">Price</td>
@@ -858,7 +858,7 @@ export default function Home() {
           
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <span className="font-mono text-xs uppercase text-primary tracking-widest font-semibold">
+              <span className="text-xs uppercase text-primary tracking-widest font-semibold">
                 In the Wild
               </span>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
@@ -896,6 +896,9 @@ export default function Home() {
           {/* Horizontal Snap-Scroll Carousel Track */}
           <div
             ref={reelsScrollRef}
+            tabIndex={0}
+            role="region"
+            aria-label="Creator video reels"
             className="flex gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4 pt-1 -mx-4 px-4 sm:mx-0 sm:px-0"
             style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
@@ -919,7 +922,7 @@ export default function Home() {
                 <div className="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-black/20 to-black/40 pointer-events-none" />
 
                 {/* Badge Tag with Red Recording Dot */}
-                <div className="absolute top-3 left-3 px-2 py-0.5 rounded bg-black/60 backdrop-blur-md text-white font-mono text-[10px] border border-white/10 uppercase tracking-wide flex items-center gap-1.5">
+                <div className="absolute top-3 left-3 px-2 py-0.5 rounded bg-black/60 backdrop-blur-md text-white text-[11px] border border-white/10 uppercase tracking-wide flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
                   <span>{reel.badgeText}</span>
                 </div>
@@ -936,7 +939,7 @@ export default function Home() {
                   <div className="font-semibold text-xs text-white truncate drop-shadow">
                     {reel.title}
                   </div>
-                  <div className="font-mono text-[10px] text-secondary truncate mt-0.5">
+                  <div className="text-[11px] text-secondary truncate mt-0.5">
                     {reel.creatorHandle || "@creator"}
                   </div>
                 </div>
@@ -979,7 +982,7 @@ export default function Home() {
             {/* Camera HUD Header Overlay */}
             <div className="absolute top-4 inset-x-4 flex items-center justify-between z-20 pointer-events-none">
               <div className="flex flex-col gap-1.5">
-                <div className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-black/60 backdrop-blur-md border border-white/10 w-fit text-[10px] font-mono font-bold text-white">
+                <div className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-black/60 backdrop-blur-md border border-white/10 w-fit text-[11px] font-bold text-white">
                   <span>00:18</span>
                   <span className="text-white/40">|</span>
                   <span className="text-red-500 flex items-center gap-1">
@@ -987,13 +990,13 @@ export default function Home() {
                     REC
                   </span>
                 </div>
-                <span className="px-2 py-0.5 rounded bg-black/70 backdrop-blur-md text-white font-mono text-[9px] border border-white/10 uppercase tracking-wide w-fit">
+                <span className="px-2 py-0.5 rounded bg-black/70 backdrop-blur-md text-white text-[11px] border border-white/10 uppercase tracking-wide w-fit">
                   {selectedReelModal.badgeText}
                 </span>
               </div>
 
               <div className="flex items-center gap-3 pointer-events-auto">
-                <span className="font-mono text-xs font-bold tracking-widest text-white/70 uppercase">
+                <span className="text-xs font-bold tracking-widest text-white/70 uppercase">
                   XEVORA
                 </span>
                 <button
@@ -1012,7 +1015,7 @@ export default function Home() {
                 <h3 className="font-bold text-sm text-white drop-shadow">
                   {selectedReelModal.title}
                 </h3>
-                <p className="font-mono text-xs text-red-400 font-semibold">
+                <p className="text-xs text-red-400 font-semibold">
                   {selectedReelModal.creatorHandle || "@creator"}
                 </p>
 
@@ -1022,7 +1025,7 @@ export default function Home() {
                       <p className="text-xs font-semibold text-white truncate">
                         {selectedReelModal.product.name}
                       </p>
-                      <p className="text-xs font-mono font-bold text-primary">
+                      <p className="text-xs font-bold text-primary">
                         ₹{(selectedReelModal.product.salePrice || selectedReelModal.product.basePrice).toLocaleString()}
                       </p>
                     </div>
@@ -1055,7 +1058,7 @@ export default function Home() {
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 flex flex-col gap-24">
           
           <div className="text-center flex flex-col gap-2 max-w-xl mx-auto">
-            <span className="font-mono text-xs uppercase text-primary tracking-widest font-semibold">
+            <span className="text-xs uppercase text-primary tracking-widest font-semibold">
               Engineering Highlights
             </span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
@@ -1076,7 +1079,7 @@ export default function Home() {
               />
             </div>
             <div className="lg:col-span-6 flex flex-col gap-5">
-              <span className="inline-flex px-3 py-1 rounded bg-surface-container text-primary font-mono text-xs uppercase font-semibold w-fit border border-white/5">
+              <span className="inline-flex px-3 py-1 rounded bg-surface-container text-primary text-xs uppercase font-semibold w-fit border border-white/5">
                 G-Flash Standard & Pro
               </span>
               <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
@@ -1101,7 +1104,7 @@ export default function Home() {
           {/* Deep Dive 2: 350-Minute Battery */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 order-2 lg:order-1 flex flex-col gap-5">
-              <span className="inline-flex px-3 py-1 rounded bg-surface-container text-primary font-mono text-xs uppercase font-semibold w-fit border border-white/5">
+              <span className="inline-flex px-3 py-1 rounded bg-surface-container text-primary text-xs uppercase font-semibold w-fit border border-white/5">
                 Power Endurance
               </span>
               <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
@@ -1117,7 +1120,7 @@ export default function Home() {
                   </div>
                   <div>
                     <div className="font-bold text-sm text-white">350 Minutes</div>
-                    <div className="font-mono text-xs text-secondary">Continuous runtime</div>
+                    <div className="text-xs text-secondary">Continuous runtime</div>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
@@ -1126,7 +1129,7 @@ export default function Home() {
                   </div>
                   <div>
                     <div className="font-bold text-sm text-white">Pass-Through</div>
-                    <div className="font-mono text-xs text-secondary">Charge while shooting</div>
+                    <div className="text-xs text-secondary">Charge while shooting</div>
                   </div>
                 </div>
               </div>
@@ -1150,7 +1153,7 @@ export default function Home() {
               />
             </div>
             <div className="lg:col-span-6 flex flex-col gap-5">
-              <span className="inline-flex px-3 py-1 rounded bg-surface-container text-primary font-mono text-xs uppercase font-semibold w-fit border border-white/5">
+              <span className="inline-flex px-3 py-1 rounded bg-surface-container text-primary text-xs uppercase font-semibold w-fit border border-white/5">
                 Ready Out Of The Box
               </span>
               <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
@@ -1180,7 +1183,7 @@ export default function Home() {
           {/* Deep Dive 4: 30W Spotlight Beam */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 order-2 lg:order-1 flex flex-col gap-5">
-              <span className="inline-flex px-3 py-1 rounded bg-surface-container text-primary font-mono text-xs uppercase font-semibold w-fit border border-white/5">
+              <span className="inline-flex px-3 py-1 rounded bg-surface-container text-primary text-xs uppercase font-semibold w-fit border border-white/5">
                 G-Flash PRO Exclusive
               </span>
               <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
@@ -1192,15 +1195,15 @@ export default function Home() {
               <div className="p-6 rounded-2xl bg-surface-container flex items-center justify-between border border-white/5">
                 <div>
                   <div className="text-2xl font-bold text-primary-container">4,800 LUX</div>
-                  <div className="font-mono text-xs text-secondary">At 1 Meter (Spot Focused)</div>
+                  <div className="text-xs text-secondary">At 1 Meter (Spot Focused)</div>
                 </div>
                 <div>
                   <div className="text-2xl font-bold text-white">5,600K</div>
-                  <div className="font-mono text-xs text-secondary">Daylight Balanced</div>
+                  <div className="text-xs text-secondary">Daylight Balanced</div>
                 </div>
                 <div>
                   <div className="text-2xl font-bold text-white">98+</div>
-                  <div className="font-mono text-xs text-secondary">CRI Index</div>
+                  <div className="text-xs text-secondary">CRI Index</div>
                 </div>
               </div>
             </div>
@@ -1223,7 +1226,7 @@ export default function Home() {
               />
             </div>
             <div className="lg:col-span-6 flex flex-col gap-5">
-              <span className="inline-flex px-3 py-1 rounded bg-surface-container text-primary font-mono text-xs uppercase font-semibold w-fit border border-white/5">
+              <span className="inline-flex px-3 py-1 rounded bg-surface-container text-primary text-xs uppercase font-semibold w-fit border border-white/5">
                 Optic Zoom Control
               </span>
               <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
@@ -1253,7 +1256,7 @@ export default function Home() {
         <div className="max-w-[880px] mx-auto px-4 sm:px-6 lg:px-12 flex flex-col gap-12">
           
           <div className="text-center flex flex-col gap-2">
-            <span className="font-mono text-xs uppercase text-primary tracking-widest font-semibold">
+            <span className="text-xs uppercase text-primary tracking-widest font-semibold">
               Questions & Answers
             </span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
@@ -1304,7 +1307,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary-container/5 to-transparent pointer-events-none" />
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 relative z-10 text-center flex flex-col items-center gap-8">
           
-          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-container text-primary font-mono text-xs uppercase border border-white/5">
+          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-container text-primary text-xs uppercase border border-white/5">
             <span className="w-2 h-2 rounded-full bg-primary-container animate-ping" />
             Limited Launch Units Remaining
           </div>
@@ -1337,7 +1340,7 @@ export default function Home() {
             </a>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-6 pt-4 text-secondary font-mono text-xs">
+          <div className="flex flex-wrap items-center justify-center gap-6 pt-4 text-secondary text-xs">
             <span className="flex items-center gap-1.5">
               <Check className="w-4 h-4 text-primary" />
               No Risk 30-Day Trial
