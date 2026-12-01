@@ -8,6 +8,7 @@ import { getPhonePeClient } from "@/utils/phonepe";
 import { calculateShippingFee } from "@/utils/shipping";
 import { getShippingConfig } from "@/utils/shipping-server";
 import { StandardCheckoutPayRequest } from "@phonepe-pg/pg-sdk-node";
+import { priceCartItems } from "@/utils/pricing";
 
 export async function POST(req: Request) {
   try {
@@ -20,23 +21,24 @@ export async function POST(req: Request) {
       );
     }
 
-    const { items, totalAmount, shippingAddress, couponCode } = await req.json();
+    const { items: rawItems, totalAmount, shippingAddress, couponCode } = await req.json();
 
-    if (!items || !Array.isArray(items) || items.length === 0) {
-      return NextResponse.json(
-        { success: false, error: "Cart items are required" },
-        { status: 400 }
-      );
-    }
-
-    if (!shippingAddress) {
+    if (!shippingAddress || typeof shippingAddress !== "string") {
       return NextResponse.json(
         { success: false, error: "Shipping address is required" },
         { status: 400 }
       );
     }
 
-    // Validate Coupon securely if provided
+    // Re-price every item from the database; client-sent prices are never charged
+    const pricing = await priceCartItems(rawItems);
+    if (!pricing.ok) {
+      return NextResponse.json({ success: false, error: pricing.error }, { status: 400 });
+    }
+    const items = pricing.items;
+    const subtotal = pricing.subtotal;
+
+    // Validate Coupon securely if provided (against database prices)
     let discountAmount = 0;
     if (couponCode) {
       const couponValidation = await validateAndCalculateCoupon(
@@ -53,16 +55,19 @@ export async function POST(req: Request) {
       discountAmount = couponValidation.discountAmount;
     }
 
-    // Recalculate subtotal and verify expected total including admin-managed domestic express courier
-    const subtotal = items.reduce(
-      (sum: number, item: { price: number; quantity: number }) => sum + item.price * item.quantity,
-      0
-    );
+    // Verify expected total including admin-managed domestic express courier
     const shippingConfig = await getShippingConfig();
     const domesticShippingFee = calculateShippingFee(subtotal, items.length, shippingConfig);
     const expectedTotal = Math.max(0, subtotal + domesticShippingFee - discountAmount);
 
-    if (totalAmount !== undefined && Math.abs(totalAmount - expectedTotal) > 1.0) {
+    if (!(expectedTotal > 0)) {
+      return NextResponse.json(
+        { success: false, error: "Order total must be greater than zero" },
+        { status: 400 }
+      );
+    }
+
+    if (totalAmount !== undefined && Math.abs(Number(totalAmount) - expectedTotal) > 1.0) {
       return NextResponse.json(
         {
           success: false,
@@ -116,11 +121,12 @@ export async function POST(req: Request) {
     for (const item of items) {
       await db.insert(orderItems).values({
         orderId: newOrder.id,
-        productId: Number(item.productId),
+        productId: item.productId,
+        variationId: item.variationId,
         quantity: item.quantity,
         price: item.price,
-        size: item.size || "Standard Kit",
-        color: item.color || null,
+        size: item.size,
+        color: item.color,
         customizations: item.customizations
           ? JSON.stringify(item.customizations)
           : null,
