@@ -141,27 +141,27 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
   const galleryImages = [
     {
       src: "/images/product/hero-main.jpg",
-      tag: "LENS",
-      label: "Aspheric Dual Quartz Lens",
-      alt: "Front projection lens with multi-coated glass elements reflecting red and violet optical flares",
+      tag: "RGB",
+      label: "RGB Colour Light",
+      alt: "Xevora RGB light standing upright with red, green and blue beams (illustration)",
     },
     {
       src: "/images/product/thumb-profile.jpg",
       tag: "PROFILE",
-      label: "CNC Aerospace Barrel & Knurling",
-      alt: "Side profile highlighting diamond knurled focus adjustment barrel and cooling slits",
+      label: "Aluminium Body with Gobo Holder",
+      alt: "Side view of the Xevora light with the gobo holder fitted",
     },
     {
       src: "/images/product/thumb-kit-knolling.jpg",
-      tag: "KIT EXP",
-      label: "Pro Master Knolling Display",
-      alt: "Unboxing display of complete kit with GOBO discs, silicone gel filters, and EVA case",
+      tag: "IN THE BOX",
+      label: "Light, Gobo Holder & 20 Gobos",
+      alt: "Xevora kit: the light, the gobo holder and 20 gobo filters",
     },
     {
       src: "/images/product/thumb-studio.jpg",
       tag: "STUDIO",
-      label: "Cinematic Volumetric Projection",
-      alt: "Behind-the-scenes cinematography showing model with patterned window blind GOBO projection",
+      label: "Real Gobo Projection",
+      alt: "The Xevora light on a stand projecting a gobo pattern onto a wall",
     },
   ];
 
