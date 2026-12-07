@@ -131,7 +131,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
       src: "/images/product/hero-main.jpg",
       tag: "PRODUCT",
       label: "Xevora QuadBeam Pro",
-      alt: "Xevora QuadBeam Pro on a stand, showing the Xevora logo and red rings",
+      alt: "The Xevora QuadBeam Pro on a dark studio background",
     },
     {
       src: "/images/product/thumb-studio.jpg",
@@ -141,27 +141,39 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
     },
     {
       src: "/images/product/thumb-profile.jpg",
-      tag: "HOLDER",
-      label: "Gobo Holder Fitted",
-      alt: "Side view of the QuadBeam Pro with the gobo holder fitted",
+      tag: "FEATURES",
+      label: "Holder, Button & Mount",
+      alt: "QuadBeam Pro features: gobo holder, aluminium body, power button and mounting plate",
+    },
+    {
+      src: "/images/product/thumb-features-usb.jpg",
+      tag: "USB",
+      label: "Charge & Power Bank",
+      alt: "QuadBeam Pro features: gobo holder, grip rings, Xevora head and USB port",
     },
     {
       src: "/images/product/thumb-kit-knolling.jpg",
+      tag: "IN THE BOX",
+      label: "Light, Holder & 20 Gobos",
+      alt: "What is in the box: the QuadBeam Pro with gobo holder and 20 gobo patterns",
+    },
+    {
+      src: "/images/product/thumb-gobos.jpg",
       tag: "20 GOBOS",
-      label: "20 Gobo Patterns Included",
+      label: "20 Gobo Patterns",
       alt: "The 20 gobo patterns included with the QuadBeam Pro",
     },
     {
       src: "/images/product/thumb-in-hand.jpg",
       tag: "IN HAND",
-      label: "Handheld Size",
+      label: "Fits in One Hand",
       alt: "The QuadBeam Pro held in one hand",
     },
     {
       src: "/images/product/thumb-usb-side.jpg",
-      tag: "USB",
-      label: "USB Charging Port",
-      alt: "Side view of the QuadBeam Pro showing the USB port cover",
+      tag: "DETAILS",
+      label: "Close-up Details",
+      alt: "Close-ups of the Xevora head, power button, USB port and grip rings",
     },
   ];
 
@@ -346,7 +358,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
             </div>
 
             {/* Thumbnail Carousel Strip */}
-            <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
+            <div className="grid grid-cols-4 gap-3">
               {galleryImages.map((img, idx) => {
                 const isActive = currentImgIdx === idx;
                 return (

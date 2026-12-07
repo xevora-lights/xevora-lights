@@ -889,8 +889,8 @@ export default function Home() {
             <div className="lg:col-span-6 rounded-3xl bg-surface-container overflow-hidden border border-white/10 shadow-xl group">
               <img
                 src="/images/landing/gobo-scenarios.jpg"
-                alt="The 20 gobo patterns included with the QuadBeam Pro"
-                className="w-full h-[400px] sm:h-[440px] object-cover group-hover:scale-102 transition-transform duration-500"
+                alt="The 20 gobo patterns included with the QuadBeam Pro, laid out on a dark surface"
+                className="w-full aspect-[4/3] object-cover group-hover:scale-102 transition-transform duration-500"
               />
             </div>
             <div className="lg:col-span-6 flex flex-col gap-5">
@@ -953,7 +953,7 @@ export default function Home() {
               <img
                 src="/images/landing/battery-architecture.jpg"
                 alt="The QuadBeam Pro held in one hand"
-                className="w-full h-[400px] sm:h-[440px] object-cover group-hover:scale-102 transition-transform duration-500"
+                className="w-full aspect-[4/3] object-cover group-hover:scale-102 transition-transform duration-500"
               />
             </div>
           </div>
@@ -963,8 +963,8 @@ export default function Home() {
             <div className="lg:col-span-6 rounded-3xl bg-surface-container overflow-hidden border border-white/10 shadow-xl group">
               <img
                 src="/images/landing/box-contents.jpg"
-                alt="The QuadBeam Pro with its gobo holder fitted"
-                className="w-full h-[400px] sm:h-[440px] object-cover group-hover:scale-102 transition-transform duration-500"
+                alt="What is in the box: the QuadBeam Pro with gobo holder and 20 gobo patterns"
+                className="w-full aspect-[4/3] object-cover group-hover:scale-102 transition-transform duration-500"
               />
             </div>
             <div className="lg:col-span-6 flex flex-col gap-5">
@@ -1026,7 +1026,7 @@ export default function Home() {
               <img
                 src="/images/landing/beam-power-30w.jpg"
                 alt="The Xevora QuadBeam Pro on a stand projecting a gobo pattern onto a wall"
-                className="w-full h-[400px] sm:h-[440px] object-cover group-hover:scale-102 transition-transform duration-500"
+                className="w-full aspect-[4/3] object-cover group-hover:scale-102 transition-transform duration-500"
               />
             </div>
           </div>
@@ -1036,8 +1036,8 @@ export default function Home() {
             <div className="lg:col-span-6 rounded-3xl bg-surface-container overflow-hidden border border-white/10 shadow-xl group">
               <img
                 src="/images/landing/flexible-beam-zoom.jpg"
-                alt="Diagram showing sliding push-pull head transitioning from narrow 15 degree spot to wide 60 degree flood"
-                className="w-full h-[400px] sm:h-[440px] object-cover group-hover:scale-102 transition-transform duration-500"
+                alt="QuadBeam Pro features: gobo holder, aluminium body, power button and mounting plate"
+                className="w-full aspect-[4/3] object-cover group-hover:scale-102 transition-transform duration-500"
               />
             </div>
             <div className="lg:col-span-6 flex flex-col gap-5">
