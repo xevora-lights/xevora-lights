@@ -345,7 +345,7 @@ export default function Home() {
                   ) : (
                     <img
                       src={heroMedia.mediaUrl || "/images/landing/hero-gflash.jpg"}
-                      alt="Xevora RGB light standing upright with red, green and blue beams (illustration)"
+                      alt="The Xevora QuadBeam Pro on a stand projecting a gobo pattern onto a dark wall"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   )}
@@ -889,7 +889,7 @@ export default function Home() {
             <div className="lg:col-span-6 rounded-3xl bg-surface-container overflow-hidden border border-white/10 shadow-xl group">
               <img
                 src="/images/landing/gobo-scenarios.jpg"
-                alt="The same gobo pattern projected in white, red, green and blue by the Xevora light"
+                alt="The 20 gobo patterns included with the QuadBeam Pro"
                 className="w-full h-[400px] sm:h-[440px] object-cover group-hover:scale-102 transition-transform duration-500"
               />
             </div>
@@ -952,7 +952,7 @@ export default function Home() {
             <div className="lg:col-span-6 order-1 lg:order-2 rounded-3xl bg-surface-container overflow-hidden border border-white/10 shadow-xl group">
               <img
                 src="/images/landing/battery-architecture.jpg"
-                alt="Side view of the Xevora light showing the USB port and red-ringed aluminium body"
+                alt="The QuadBeam Pro held in one hand"
                 className="w-full h-[400px] sm:h-[440px] object-cover group-hover:scale-102 transition-transform duration-500"
               />
             </div>
@@ -963,7 +963,7 @@ export default function Home() {
             <div className="lg:col-span-6 rounded-3xl bg-surface-container overflow-hidden border border-white/10 shadow-xl group">
               <img
                 src="/images/landing/box-contents.jpg"
-                alt="Xevora kit: the light, the gobo holder and 20 gobo filters"
+                alt="The QuadBeam Pro with its gobo holder fitted"
                 className="w-full h-[400px] sm:h-[440px] object-cover group-hover:scale-102 transition-transform duration-500"
               />
             </div>

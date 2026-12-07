@@ -129,27 +129,39 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
   const galleryImages = [
     {
       src: "/images/product/hero-main.jpg",
-      tag: "RGB",
-      label: "RGB Colour Light",
-      alt: "Xevora RGB light standing upright with red, green and blue beams (illustration)",
-    },
-    {
-      src: "/images/product/thumb-profile.jpg",
-      tag: "PROFILE",
-      label: "Aluminium Body with Gobo Holder",
-      alt: "Side view of the Xevora light with the gobo holder fitted",
-    },
-    {
-      src: "/images/product/thumb-kit-knolling.jpg",
-      tag: "IN THE BOX",
-      label: "Light, Gobo Holder & 20 Gobos",
-      alt: "Xevora kit: the light, the gobo holder and 20 gobo filters",
+      tag: "PRODUCT",
+      label: "Xevora QuadBeam Pro",
+      alt: "Xevora QuadBeam Pro on a stand, showing the Xevora logo and red rings",
     },
     {
       src: "/images/product/thumb-studio.jpg",
-      tag: "STUDIO",
+      tag: "GOBO",
       label: "Real Gobo Projection",
-      alt: "The Xevora light on a stand projecting a gobo pattern onto a wall",
+      alt: "The QuadBeam Pro on a stand projecting a gobo pattern onto a wall",
+    },
+    {
+      src: "/images/product/thumb-profile.jpg",
+      tag: "HOLDER",
+      label: "Gobo Holder Fitted",
+      alt: "Side view of the QuadBeam Pro with the gobo holder fitted",
+    },
+    {
+      src: "/images/product/thumb-kit-knolling.jpg",
+      tag: "20 GOBOS",
+      label: "20 Gobo Patterns Included",
+      alt: "The 20 gobo patterns included with the QuadBeam Pro",
+    },
+    {
+      src: "/images/product/thumb-in-hand.jpg",
+      tag: "IN HAND",
+      label: "Handheld Size",
+      alt: "The QuadBeam Pro held in one hand",
+    },
+    {
+      src: "/images/product/thumb-usb-side.jpg",
+      tag: "USB",
+      label: "USB Charging Port",
+      alt: "Side view of the QuadBeam Pro showing the USB port cover",
     },
   ];
 
@@ -334,7 +346,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
             </div>
 
             {/* Thumbnail Carousel Strip */}
-            <div className="grid grid-cols-4 gap-3">
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
               {galleryImages.map((img, idx) => {
                 const isActive = currentImgIdx === idx;
                 return (
