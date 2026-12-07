@@ -378,7 +378,7 @@ export default function Home() {
                   ) : (
                     <img
                       src={heroMedia.mediaUrl || "/images/landing/hero-gflash.jpg"}
-                      alt="Dark cyber cinematic studio shot of the Xevora handheld spotlight cylinder casting a crisp geometric warm projection"
+                      alt="Xevora RGB light standing upright with red, green and blue beams (illustration)"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   )}
@@ -1074,7 +1074,7 @@ export default function Home() {
             <div className="lg:col-span-6 rounded-3xl bg-surface-container overflow-hidden border border-white/10 shadow-xl group">
               <img
                 src="/images/landing/gobo-scenarios.jpg"
-                alt="Collage showcasing 4 dramatic projection scenarios created by Xevora GOBO discs"
+                alt="The same gobo pattern projected in white, red, green and blue by the Xevora light"
                 className="w-full h-[400px] sm:h-[440px] object-cover group-hover:scale-102 transition-transform duration-500"
               />
             </div>
@@ -1137,7 +1137,7 @@ export default function Home() {
             <div className="lg:col-span-6 order-1 lg:order-2 rounded-3xl bg-surface-container overflow-hidden border border-white/10 shadow-xl group">
               <img
                 src="/images/landing/battery-architecture.jpg"
-                alt="Technical schematic render of the Xevora G-Flash internal high-capacity battery cell"
+                alt="Side view of the Xevora light showing the USB port and red-ringed aluminium body"
                 className="w-full h-[400px] sm:h-[440px] object-cover group-hover:scale-102 transition-transform duration-500"
               />
             </div>
@@ -1148,7 +1148,7 @@ export default function Home() {
             <div className="lg:col-span-6 rounded-3xl bg-surface-container overflow-hidden border border-white/10 shadow-xl group">
               <img
                 src="/images/landing/box-contents.jpg"
-                alt="Knolling layout of the complete Xevora G-Flash creator kit"
+                alt="Xevora kit: the light, the gobo holder and 20 gobo filters"
                 className="w-full h-[400px] sm:h-[440px] object-cover group-hover:scale-102 transition-transform duration-500"
               />
             </div>
