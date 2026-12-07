@@ -154,7 +154,7 @@ async function seedXevora() {
         creatorHandle: "@studio_claire",
         videoUrl: "/videos/reels/reel-2.mp4",
         thumbnailUrl: "/images/landing/reel-2.jpg",
-        badgeText: "QUADBEAM PRO 10W",
+        badgeText: "QUADBEAM PRO",
         viewsCount: "1.9M",
         displayOrder: 2,
         isActive: true,

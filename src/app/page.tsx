@@ -34,42 +34,22 @@ import { useCartStore } from "@/store/useCartStore";
 import { isVideoUrl } from "@/utils/product";
 
 
-const DEFAULT_SLOT1 = {
-  id: 14,
-  variationId: 1,
-  name: "Xevora QuadBeam Pro 10W RGB",
-  price: 4999,
-  mrp: 7999,
-  discount: 38,
-  image: "/images/landing/product-10w-rgb.jpg",
-  stock: 22,
-  rating: 4.9,
-  numReviews: 110,
-  size: "Standard Edition",
-  slotLabel: "CREATOR ESSENTIAL",
-  specBullets: [
-    "7500mAh Lithium Cell — Up to 350 min continuous runtime",
-    "20 GOBO precision projection plates included in box",
-    "4 lighting modes, fully dimmable 1% – 100% dial",
-    "USB-C Fast charging with handheld pocket portability"
-  ]
-};
-
-const DEFAULT_SLOT2 = {
+// Xevora sells a single product: the QuadBeam Pro.
+const DEFAULT_PRODUCT = {
   id: 15,
   variationId: 1,
-  name: "Xevora QuadBeam Pro 30W",
+  name: "Xevora QuadBeam Pro",
   price: 7499,
   mrp: 10999,
   discount: 32,
-  image: "/images/landing/product-30w-pro.jpg",
+  image: "/images/landing/quadbeam-pro.jpg",
   stock: 18,
   rating: 4.9,
   numReviews: 341,
   size: "Studio Pro Edition",
-  slotLabel: "MOST POWERFUL FLAGSHIP",
+  slotLabel: "XEVORA FLAGSHIP",
   specBullets: [
-    "30W Ultra-High Output — 3x brighter than 10W standard",
+    "30W ultra-high output spotlight",
     "CRI 98+ True-to-life studio color rendering fidelity",
     "Silent active internal cooling fan for marathon long shoots",
     "Push-pull zoom barrel + 4 magnetic diffusion gels included"
@@ -91,7 +71,7 @@ const DEFAULT_REELS = [
     creatorHandle: "@studio_claire",
     videoUrl: "/videos/reels/reel-2.mp4",
     thumbnailUrl: "/images/landing/reel-2.jpg",
-    badgeText: "QUADBEAM PRO 10W",
+    badgeText: "QUADBEAM PRO",
   },
   {
     id: 3,
@@ -126,10 +106,9 @@ export default function Home() {
   // Cart button interaction states
   const [addedItem, setAddedItem] = useState<string | null>(null);
 
-  const [slot1, setSlot1] = useState(DEFAULT_SLOT1);
-  const [slot2, setSlot2] = useState<typeof DEFAULT_SLOT2 | null>(DEFAULT_SLOT2);
-  const [heroStartingPrice, setHeroStartingPrice] = useState(4999);
-  const [heroStartingMrp, setHeroStartingMrp] = useState(7999);
+  const [product, setProduct] = useState(DEFAULT_PRODUCT);
+  const [heroStartingPrice, setHeroStartingPrice] = useState(DEFAULT_PRODUCT.price);
+  const [heroStartingMrp, setHeroStartingMrp] = useState(DEFAULT_PRODUCT.mrp);
   const [heroMedia, setHeroMedia] = useState({
     mediaUrl: "/images/landing/hero-gflash.jpg",
     tag1: "TYPE-C FAST CHARGING",
@@ -155,28 +134,20 @@ export default function Home() {
       .then(res => res.json())
       .then(res => {
         if (res.success && res.data) {
-          if (res.data.slot1) {
-            setSlot1(prev => ({
+          // Only one product is sold. Prefer the flagship slot so a retired
+          // model still assigned to slot 1 in the admin never shows here.
+          const featured = res.data.slot2 || res.data.slot1;
+          if (featured) {
+            setProduct(prev => ({
               ...prev,
-              ...res.data.slot1,
-              specBullets: (res.data.slot1.specBullets && res.data.slot1.specBullets.length > 0)
-                ? res.data.slot1.specBullets
+              ...featured,
+              specBullets: (featured.specBullets && featured.specBullets.length > 0)
+                ? featured.specBullets
                 : prev.specBullets
             }));
+            if (featured.price) setHeroStartingPrice(featured.price);
+            if (featured.mrp) setHeroStartingMrp(featured.mrp);
           }
-          if (res.data.slot2) {
-            setSlot2(prev => ({
-              ...(prev || DEFAULT_SLOT2),
-              ...res.data.slot2,
-              specBullets: (res.data.slot2.specBullets && res.data.slot2.specBullets.length > 0)
-                ? res.data.slot2.specBullets
-                : (prev?.specBullets || DEFAULT_SLOT2.specBullets)
-            }));
-          } else if (!res.data.slot2 && res.data.slot1) {
-            setSlot2(null);
-          }
-          if (res.data.heroStartingPrice) setHeroStartingPrice(res.data.heroStartingPrice);
-          if (res.data.heroStartingMrp) setHeroStartingMrp(res.data.heroStartingMrp);
           if (res.data.heroMedia) setHeroMedia(res.data.heroMedia);
         }
       })
@@ -258,12 +229,8 @@ export default function Home() {
       a: "Every Xevora QuadBeam Pro spotlight comes standard with our 1-Year Comprehensive Replacement Warranty covering internal optical glass, LED emitters, internal battery cells, and CNC casing components.",
     },
     {
-      q: "Which model should I buy: 10W RGB or 30W PRO?",
-      a: "If you shoot mainly TikTok, Reels, mobile vlogs, or travel content, the 10W RGB is ideal due to its ultra-compact size and full-spectrum color palettes. If you run a YouTube studio, shoot commercial interviews, or need your spotlight to overpower ambient studio daylight, choose the 30W PRO for 3x the photometric luminance.",
-    },
-    {
       q: "Does the QuadBeam Pro operate while charging?",
-      a: "Yes. Both the 10W RGB and 30W PRO support simultaneous pass-through charging via USB-C PD. You can plug it directly into a wall adapter or external power bank for infinite studio shoot durations.",
+      a: "Yes. The QuadBeam Pro supports simultaneous pass-through charging via USB-C PD. You can plug it directly into a wall adapter or external power bank for infinite studio shoot durations.",
     },
     {
       q: "Can I exchange or return it if it doesn't fit my studio setup?",
@@ -333,11 +300,11 @@ export default function Home() {
                 </a>
 
                 <a
-                  href="#comparison"
+                  href="/product/15"
                   className="w-full sm:w-auto justify-center px-7 py-3.5 rounded-lg bg-surface-container text-white hover:bg-surface-container-high font-semibold text-sm transition-colors flex items-center gap-2 border border-white/5"
                 >
                   <Sliders className="w-4 h-4 text-slate-400" />
-                  <span>Compare Models</span>
+                  <span>View Full Specs</span>
                 </a>
               </div>
 
@@ -539,7 +506,7 @@ export default function Home() {
               </p>
               <div className="mt-auto pt-3 flex items-center justify-between border-t border-white/5">
                 <span className="font-semibold text-sm text-white">Harshleen K.</span>
-                <span className="text-xs text-primary">QuadBeam Pro 10W RGB</span>
+                <span className="text-xs text-primary">QuadBeam Pro</span>
               </div>
             </div>
 
@@ -554,7 +521,7 @@ export default function Home() {
               </p>
               <div className="mt-auto pt-3 flex items-center justify-between border-t border-white/5">
                 <span className="font-semibold text-sm text-white">Pankaj Bhatt</span>
-                <span className="text-xs text-primary">QuadBeam Pro 10W RGB</span>
+                <span className="text-xs text-primary">QuadBeam Pro</span>
               </div>
             </div>
 
@@ -565,11 +532,11 @@ export default function Home() {
                 ))}
               </div>
               <p className="text-sm text-secondary leading-relaxed">
-                &ldquo;The 30W PRO output is intense. I use the Venetian blinds GOBO behind my key light on every interview. Clients constantly ask how I got that Hollywood window pattern.&rdquo;
+                &ldquo;The QuadBeam Pro output is intense. I use the Venetian blinds GOBO behind my key light on every interview. Clients constantly ask how I got that Hollywood window pattern.&rdquo;
               </p>
               <div className="mt-auto pt-3 flex items-center justify-between border-t border-white/5">
                 <span className="font-semibold text-sm text-white">Arpit S.</span>
-                <span className="text-xs text-primary">QuadBeam Pro 30W</span>
+                <span className="text-xs text-primary">QuadBeam Pro</span>
               </div>
             </div>
 
@@ -583,124 +550,40 @@ export default function Home() {
           
           <div className="text-center flex flex-col gap-2 max-w-xl mx-auto">
             <span className="text-xs uppercase text-primary tracking-widest font-semibold">
-              Hardware Lineup
+              The Light
             </span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
-              Choose Your Xevora QuadBeam Pro
+              Meet the Xevora QuadBeam Pro
             </h2>
             <p className="text-sm sm:text-base text-secondary">
-              Select the pocket powerhouse or the 30W studio flagship spotlight.
+              One spotlight with 20 gobos in the box.
             </p>
           </div>
 
-          <div className={`grid grid-cols-1 ${slot2 ? "lg:grid-cols-2" : "max-w-xl mx-auto"} gap-8 items-stretch`}>
+          <div className="grid grid-cols-1 max-w-xl mx-auto w-full gap-8 items-stretch">
             
-            {/* Model 1: Slot 1 (Creator / Essential) */}
-            <div className="rounded-3xl bg-surface-container-low p-6 sm:p-8 flex flex-col justify-between gap-8 hover:bg-surface-container transition-all shadow-[0_8px_32px_rgba(0,0,0,0.6)] border border-white/5">
-              <div className="flex flex-col gap-6">
-                
-                <div className="h-64 sm:h-72 rounded-2xl bg-surface-container-lowest overflow-hidden relative border border-white/5 group">
-                  <img
-                    src={slot1.image}
-                    alt={slot1.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute top-4 left-4 px-3 py-1 rounded bg-surface-container-high/90 text-secondary text-xs border border-white/10 uppercase font-semibold">
-                    {slot1.slotLabel}
-                  </div>
-                </div>
-
-                <div className="flex flex-col gap-2">
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-xl sm:text-2xl font-bold text-white">{slot1.name}</h3>
-                    {slot1.discount > 0 && (
-                      <span className="px-2.5 py-0.5 rounded-full bg-primary-container/20 text-primary text-xs uppercase font-bold border border-primary-container/30">
-                        Save {slot1.discount}%
-                      </span>
-                    )}
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="flex text-primary-container">
-                      {[...Array(5)].map((_, i) => (
-                        <Star key={i} className="w-3.5 h-3.5 fill-primary-container text-primary-container" />
-                      ))}
-                    </div>
-                    <span className="text-xs text-secondary">{slot1.rating} ({slot1.numReviews} verified reviews)</span>
-                  </div>
-                </div>
-
-                <div className="flex items-baseline gap-3">
-                  <span className="text-3xl sm:text-4xl font-extrabold text-white">₹{slot1.price.toLocaleString("en-IN")}</span>
-                  {slot1.mrp > slot1.price && (
-                    <span className="text-lg text-secondary line-through">₹{slot1.mrp.toLocaleString("en-IN")}</span>
-                  )}
-                  <span className="text-xs text-primary font-semibold">
-                    {slot1.stock > 0 ? `Limited Stock (${slot1.stock} Left)` : "In Stock"}
-                  </span>
-                </div>
-
-                {/* Spec bullets */}
-                <ul className="flex flex-col gap-3 text-sm text-secondary">
-                  {slot1.specBullets.map((bullet, idx) => (
-                    <li key={idx} className="flex items-center gap-2.5">
-                      <CheckCircle className="w-4 h-4 text-primary shrink-0" />
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-
-              </div>
-
-              <div className="flex flex-col gap-3 pt-4">
-                <button
-                  type="button"
-                  onClick={() =>
-                    handleAddToCart({
-                      id: slot1.id,
-                      variationId: slot1.variationId,
-                      name: slot1.name,
-                      price: slot1.price,
-                      image: slot1.image,
-                      size: slot1.size,
-                    })
-                  }
-                  className="w-full py-4 rounded-xl bg-surface-container-high hover:bg-surface-bright text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 border border-white/10 active:scale-98 shadow-md"
-                >
-                  <ShoppingBag className="w-4 h-4 text-primary" />
-                  <span>
-                    {addedItem === slot1.name
-                      ? "Added to Cart! ✓"
-                      : `Add ${slot1.name} — ₹${slot1.price.toLocaleString()}`}
-                  </span>
-                </button>
-                <div className="text-[11px] text-center text-slate-400">
-                  Free Express Shipping Across India • 30-Day Studio Guarantee
-                </div>
-              </div>
-            </div>
-
-            {/* Model 2: Slot 2 (Flagship Pro) */}
-            {slot2 && (
+            {/* The QuadBeam Pro */}
+            {product && (
               <div className="rounded-3xl bg-surface-container p-6 sm:p-8 flex flex-col justify-between gap-8 relative shadow-[0_16px_48px_rgba(229,26,52,0.18)] border border-primary-container/30">
                 
                 <div className="flex flex-col gap-6">
                   <div className="h-64 sm:h-72 rounded-2xl bg-surface-container-lowest overflow-hidden relative border border-white/10 group">
                     <img
-                      src={slot2.image}
-                      alt={slot2.name}
+                      src={product.image}
+                      alt={product.name}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute top-4 left-4 px-3 py-1 rounded bg-primary-container text-white text-xs uppercase font-bold tracking-wider shadow-[0_0_12px_rgba(229,26,52,0.6)]">
-                      {slot2.slotLabel}
+                      {product.slotLabel}
                     </div>
                   </div>
 
                   <div className="flex flex-col gap-2">
                     <div className="flex items-center justify-between">
-                      <h3 className="text-xl sm:text-2xl font-bold text-white">{slot2.name}</h3>
-                      {slot2.discount > 0 && (
+                      <h3 className="text-xl sm:text-2xl font-bold text-white">{product.name}</h3>
+                      {product.discount > 0 && (
                         <span className="px-2.5 py-0.5 rounded-full bg-primary-container/20 text-primary text-xs uppercase font-bold border border-primary-container/30">
-                          Save {slot2.discount}%
+                          Save {product.discount}%
                         </span>
                       )}
                     </div>
@@ -710,17 +593,17 @@ export default function Home() {
                           <Star key={i} className="w-3.5 h-3.5 fill-primary-container text-primary-container" />
                         ))}
                       </div>
-                      <span className="text-xs text-secondary">{slot2.rating} ({slot2.numReviews} verified studio reviews)</span>
+                      <span className="text-xs text-secondary">{product.rating} ({product.numReviews} verified studio reviews)</span>
                     </div>
                   </div>
 
                   <div className="flex items-baseline gap-3">
-                    <span className="text-3xl sm:text-4xl font-extrabold text-white">₹{slot2.price.toLocaleString()}</span>
-                    {slot2.mrp > slot2.price && (
-                      <span className="text-lg text-secondary line-through">₹{slot2.mrp.toLocaleString("en-IN")}</span>
+                    <span className="text-3xl sm:text-4xl font-extrabold text-white">₹{product.price.toLocaleString()}</span>
+                    {product.mrp > product.price && (
+                      <span className="text-lg text-secondary line-through">₹{product.mrp.toLocaleString("en-IN")}</span>
                     )}
                     <span className="text-xs text-primary font-semibold">
-                      {slot2.stock > 0 ? "In Stock — Ships in 24 Hours" : "Available on Order"}
+                      {product.stock > 0 ? "In Stock — Ships in 24 Hours" : "Available on Order"}
                     </span>
                   </div>
 
@@ -737,7 +620,7 @@ export default function Home() {
 
                   {/* Spec Bullets */}
                   <ul className="flex flex-col gap-3 text-sm text-secondary">
-                    {slot2.specBullets.map((bullet, idx) => (
+                    {product.specBullets.map((bullet, idx) => (
                       <li key={idx} className="flex items-center gap-2.5">
                         {idx === 0 ? (
                           <Zap className="w-4 h-4 text-primary shrink-0" />
@@ -755,21 +638,21 @@ export default function Home() {
                     type="button"
                     onClick={() =>
                       handleAddToCart({
-                        id: slot2.id,
-                        variationId: slot2.variationId,
-                        name: slot2.name,
-                        price: slot2.price,
-                        image: slot2.image,
-                        size: slot2.size,
+                        id: product.id,
+                        variationId: product.variationId,
+                        name: product.name,
+                        price: product.price,
+                        image: product.image,
+                        size: product.size,
                       })
                     }
                     className="w-full py-4 rounded-xl bg-primary-container hover:bg-tertiary-container text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-[0_0_24px_rgba(229,26,52,0.4)] active:scale-98"
                   >
                     <ShoppingBag className="w-4 h-4" />
                     <span>
-                      {addedItem === slot2.name
+                      {addedItem === product.name
                         ? "Added to Cart! ✓"
-                        : `Add ${slot2.name} — ₹${slot2.price.toLocaleString()}`}
+                        : `Add ${product.name} — ₹${product.price.toLocaleString()}`}
                     </span>
                   </button>
                   <div className="text-[11px] text-center text-slate-400">
@@ -781,74 +664,6 @@ export default function Home() {
             )}
 
           </div>
-        </div>
-      </section>
-
-      {/* ── 5. DETAILED TECHNICAL COMPARISON TABLE ───────────────────────── */}
-      <section className="w-full bg-surface-container-lowest py-20 scroll-mt-28 border-b border-white/5" id="comparison">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 flex flex-col gap-12">
-          
-          <div className="text-center flex flex-col gap-2 max-w-xl mx-auto">
-            <span className="text-xs uppercase text-primary tracking-widest font-semibold">
-              Ocular Matrix
-            </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
-              QuadBeam Pro 10W vs. 30W
-            </h2>
-            <p className="text-sm sm:text-base text-secondary">
-              Detailed optical specifications compared side-by-side.
-            </p>
-          </div>
-
-          <div className="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl" tabIndex={0} role="region" aria-label="QuadBeam Pro model comparison table">
-            <table className="w-full text-left text-sm">
-              <thead>
-                <tr className="bg-surface-container-high text-white border-b border-white/10">
-                  <th className="py-4 px-6 text-xs uppercase tracking-wider">Specifications</th>
-                  <th className="py-4 px-6 text-xs uppercase tracking-wider text-secondary">QuadBeam Pro 10W RGB</th>
-                  <th className="py-4 px-6 text-xs uppercase tracking-wider text-primary font-bold">QuadBeam Pro 30W</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-white/5">
-                <tr className="bg-surface-container-low hover:bg-surface-container transition-colors">
-                  <td className="py-4 px-6 font-semibold text-white">Light Output</td>
-                  <td className="py-4 px-6 text-sm text-secondary">10W Standard Core</td>
-                  <td className="py-4 px-6 text-sm text-primary font-bold">30W — 3× Luminance Boost</td>
-                </tr>
-                <tr className="bg-surface-container hover:bg-surface-container-high transition-colors">
-                  <td className="py-4 px-6 font-semibold text-white">Battery Architecture</td>
-                  <td className="py-4 px-6 text-sm text-secondary">7500mAh — Up to 350 min</td>
-                  <td className="py-4 px-6 text-sm text-white">5000mAh High-Discharge USB-C PD</td>
-                </tr>
-                <tr className="bg-surface-container-low hover:bg-surface-container transition-colors">
-                  <td className="py-4 px-6 font-semibold text-white">Projection Effects</td>
-                  <td className="py-4 px-6 text-sm text-secondary">20 GOBO Patterns Included</td>
-                  <td className="py-4 px-6 text-sm text-white">20 GOBO Patterns + 4 Color Filters</td>
-                </tr>
-                <tr className="bg-surface-container hover:bg-surface-container-high transition-colors">
-                  <td className="py-4 px-6 font-semibold text-white">Color Fidelity</td>
-                  <td className="py-4 px-6 text-sm text-secondary">Full RGB Colour Array</td>
-                  <td className="py-4 px-6 text-sm text-primary font-bold">CRI 98+ Cinema True-Colour</td>
-                </tr>
-                <tr className="bg-surface-container-low hover:bg-surface-container transition-colors">
-                  <td className="py-4 px-6 font-semibold text-white">Cooling Engine</td>
-                  <td className="py-4 px-6 text-sm text-secondary">Passive Heatsink (Silent)</td>
-                  <td className="py-4 px-6 text-sm text-white">Active Ultra-Quiet Hydro Bearing Fan</td>
-                </tr>
-                <tr className="bg-surface-container hover:bg-surface-container-high transition-colors">
-                  <td className="py-4 px-6 font-semibold text-white">Best Suited For</td>
-                  <td className="py-4 px-6 text-sm text-secondary">Reels, Vlogs, TikTok, Mobile Travel</td>
-                  <td className="py-4 px-6 text-sm text-white">Pro Video, Studio Commercials, YouTube Keylight</td>
-                </tr>
-                <tr className="bg-surface-container-low hover:bg-surface-container transition-colors">
-                  <td className="py-4 px-6 font-semibold text-white">Price</td>
-                  <td className="py-4 px-6 text-lg font-bold text-white">₹4,999</td>
-                  <td className="py-4 px-6 text-lg font-bold text-primary">₹7,499</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
         </div>
       </section>
 
@@ -1080,7 +895,7 @@ export default function Home() {
             </div>
             <div className="lg:col-span-6 flex flex-col gap-5">
               <span className="inline-flex px-3 py-1 rounded bg-surface-container text-primary text-xs uppercase font-semibold w-fit border border-white/5">
-                QuadBeam Pro 10W & 30W
+                QuadBeam Pro
               </span>
               <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
                 20 GOBO Effects — Any Wall Becomes a Film Set
@@ -1184,10 +999,10 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 order-2 lg:order-1 flex flex-col gap-5">
               <span className="inline-flex px-3 py-1 rounded bg-surface-container text-primary text-xs uppercase font-semibold w-fit border border-white/5">
-                QuadBeam Pro 30W Exclusive
+                QuadBeam Pro Power
               </span>
               <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                30W Spotlight Beam — 3× The Power
+                30W Spotlight Beam
               </h3>
               <p className="text-base text-secondary leading-relaxed">
                 A concentrated, high-intensity beam strong enough to serve as your primary key light for YouTube and commercial interviews — making it the most potent 30W light in its weight class.
@@ -1210,7 +1025,7 @@ export default function Home() {
             <div className="lg:col-span-6 order-1 lg:order-2 rounded-3xl bg-surface-container overflow-hidden border border-white/10 shadow-xl group">
               <img
                 src="/images/landing/beam-power-30w.jpg"
-                alt="Dramatic volumetric golden beam of light cutting through haze in a dark cinematography studio"
+                alt="The Xevora QuadBeam Pro on a stand projecting a gobo pattern onto a wall"
                 className="w-full h-[400px] sm:h-[440px] object-cover group-hover:scale-102 transition-transform duration-500"
               />
             </div>
@@ -1333,10 +1148,10 @@ export default function Home() {
             </a>
 
             <a
-              href="#comparison"
+              href="/product/15"
               className="px-8 py-4 rounded-xl bg-surface-container text-white hover:bg-surface-container-high font-semibold text-sm transition-colors border border-white/5"
             >
-              View Technical Matrix
+              View Full Specs
             </a>
           </div>
 

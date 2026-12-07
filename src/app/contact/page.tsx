@@ -76,7 +76,7 @@ export default function ContactPage() {
   const guides = [
     {
       title: "Eliminating Thermal Warnings under Continuous 100% Beam Output",
-      appliesTo: "QuadBeam Pro 30W",
+      appliesTo: "QuadBeam Pro",
       updated: "Updated 4 days ago",
       content:
         "When firing continuous high-output in ambient sets above 32°C (90°F), ensure the rear aerodynamic intake is unobstructed by cable wraps. Update to firmware v2.4+ to engage active dynamic frequency pacing, which prevents abrupt cutoffs and gradually maintains a safe 78°C diode threshold.",
@@ -534,40 +534,7 @@ export default function ContactPage() {
                 <span>Downloadable Field Manuals (PDF)</span>
               </div>
 
-              {/* PDF Card 1: QuadBeam Pro 10W */}
-              <div className="p-6 rounded-2xl bg-surface-container-low hover:bg-surface-container transition-all flex flex-col justify-between shadow-lg border border-white/5 gap-4">
-                <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-xl bg-surface-container-high text-primary border border-white/5">
-                    <FileText className="w-6 h-6 text-primary-container" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-base text-white">QuadBeam Pro 10W Pocket User Manual</h4>
-                    <div className="font-mono text-xs text-secondary mt-0.5">
-                      REV 3.2 • ENGLISH &amp; DEUTSCH • 8.4 MB
-                    </div>
-                  </div>
-                </div>
-
-                <p className="text-xs text-secondary leading-relaxed">
-                  Complete setup guide covering magnetic diffuser snap-on tolerances, battery conservation protocols, and optical beam spreads.
-                </p>
-
-                <div className="flex items-center justify-between pt-2 border-t border-white/5">
-                  <span className="font-mono text-xs text-primary flex items-center gap-1 font-semibold">
-                    <Check className="w-3.5 h-3.5" /> VERIFIED FACTORY COPY
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => showToast("Downloading Xevora_QuadBeam_Pro_10W_Manual_Rev3.2.pdf")}
-                    className="px-4 py-2 rounded-xl bg-surface-container-high hover:bg-primary-container hover:text-white text-white font-semibold text-xs transition-colors flex items-center gap-2 border border-white/5"
-                  >
-                    <Download className="w-3.5 h-3.5" />
-                    <span>Download PDF</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* PDF Card 2: QuadBeam Pro 30W */}
+              {/* PDF Card: QuadBeam Pro */}
               <div className="p-6 rounded-2xl bg-surface-container-low hover:bg-surface-container transition-all flex flex-col justify-between shadow-lg border border-white/5 gap-4">
                 <div className="flex items-start gap-4">
                   <div className="p-3 rounded-xl bg-primary-container text-white">
@@ -577,7 +544,7 @@ export default function ContactPage() {
                     <span className="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-high text-primary font-mono text-[10px] uppercase font-bold tracking-wider mb-1 border border-white/5">
                       FLAGSHIP
                     </span>
-                    <h4 className="font-bold text-base text-white">QuadBeam Pro 30W Studio Guide</h4>
+                    <h4 className="font-bold text-base text-white">QuadBeam Pro User Guide</h4>
                     <div className="font-mono text-xs text-secondary mt-0.5">
                       REV 4.8 • GLOBAL MULTI-LANG • 14.2 MB
                     </div>

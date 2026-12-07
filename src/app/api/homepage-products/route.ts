@@ -17,7 +17,7 @@ export async function GET() {
     // Helper to format a product for homepage card
     const formatHomepageProduct = (p: any, defaultSlotLabel: string) => {
       // Parse images
-      let img = "/images/landing/product-10w-rgb.jpg";
+      let img = "/images/landing/quadbeam-pro.jpg";
       if (p.images) {
         try {
           const parsed = typeof p.images === "string" ? JSON.parse(p.images) : p.images;

@@ -40,18 +40,13 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
   const router = useRouter();
   const addItem = useCartStore((state) => state.addItem);
 
-  // Engine model selection: '10w' or '30w'
-  const isInitial10W = id === "14";
-  const [model, setModel] = useState<"10w" | "30w">(isInitial10W ? "10w" : "30w");
-
-  // Synchronize model if URL param changes
+  // Xevora sells a single product (QuadBeam Pro, id 15). Old links to the
+  // retired 10W RGB model (id 14) are sent to it.
   useEffect(() => {
     if (id === "14") {
-      setModel("10w");
-    } else {
-      setModel("30w");
+      router.replace("/product/15", { scroll: false });
     }
-  }, [id]);
+  }, [id, router]);
 
   // Finish / Colorway selection
   const [finish, setFinish] = useState<"Stealth Matte Black" | "Titanium Slate Grey">("Stealth Matte Black");
@@ -122,20 +117,13 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
   };
 
   // Pricing calculations
-  const basePrice = model === "10w" ? 4999 : 7499;
-  const mrpPrice = model === "10w" ? 7999 : 10999;
+  const basePrice = 7499;
+  const mrpPrice = 10999;
   const bundleAddon = bundle === "Solo Creator Kit" ? 0 : bundle === "Pro Master Kit" ? 1999 : 6999;
   const unitPrice = basePrice + bundleAddon;
   const unitMrp = mrpPrice + bundleAddon;
   const totalPrice = unitPrice * quantity;
   const totalSavings = (unitMrp - unitPrice) * quantity;
-
-  // Handle Model Switching
-  const handleModelChange = (newModel: "10w" | "30w") => {
-    setModel(newModel);
-    const targetId = newModel === "10w" ? "14" : "15";
-    router.replace(`/product/${targetId}`, { scroll: false });
-  };
 
   // Gallery items
   const galleryImages = [
@@ -167,9 +155,9 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
 
   // Cart operations
   const handleAddToCart = () => {
-    const activeProductId = model === "10w" ? 14 : 15;
-    const variantId = (model === "10w" ? 1400 : 1500) + (bundle === "Pro Master Kit" ? 1 : bundle === "Cinema Duo Kit" ? 2 : 0);
-    const productName = model === "10w" ? "Xevora QuadBeam Pro 10W RGB Spotlight" : "Xevora QuadBeam Pro 30W Spotlight";
+    const activeProductId = 15;
+    const variantId = (1500) + (bundle === "Pro Master Kit" ? 1 : bundle === "Cinema Duo Kit" ? 2 : 0);
+    const productName = "Xevora QuadBeam Pro";
 
     addItem({
       id: `${activeProductId}-${bundle}-${finish}`,
@@ -283,7 +271,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
           <span className="text-secondary/70">Optical Projectors</span>
           <span>/</span>
           <span className="text-white font-semibold">
-            {model === "10w" ? "Xevora QuadBeam Pro 10W RGB" : "Xevora QuadBeam Pro 30W Spotlight"}
+            Xevora QuadBeam Pro
           </span>
         </div>
       </div>
@@ -311,7 +299,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                   OPTICAL APERTURE f/1.4
                 </span>
                 <span className="px-3 py-1 rounded bg-primary-container text-white text-[11px] font-bold w-fit uppercase shadow-sm">
-                  {model === "10w" ? "10W RGB Pocket" : "30W High-Output PRO"}
+                  30W High-Output PRO
                 </span>
               </div>
 
@@ -336,7 +324,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                   </span>
                   <span className="hidden sm:inline text-secondary/70">•</span>
                   <span className="hidden sm:inline">
-                    {model === "10w" ? "BEAM: 20°–50° CONTINUOUS" : "BEAM: 15°–60° STEPLESS"}
+                    BEAM: 15°–60° STEPLESS
                   </span>
                 </div>
                 <div className="font-bold text-white tracking-wider">
@@ -392,7 +380,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
               </div>
               <div className="text-right shrink-0">
                 <div className="text-2xl font-bold text-primary">
-                  {model === "10w" ? "3,100" : "9,450"}
+                  9,450
                 </div>
                 <div className="text-[11px] text-secondary tracking-widest">
                   LUX @ 1.0M
@@ -416,9 +404,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
               </div>
 
               <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1">
-                {model === "10w"
-                  ? "Xevora QuadBeam Pro 10W RGB Optical Spotlight"
-                  : "Xevora QuadBeam Pro 30W Modular Spotlight"}
+                Xevora QuadBeam Pro
               </h1>
 
               {/* Reviews Aggregate */}
@@ -463,59 +449,11 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
               </div>
             </div>
 
-            {/* Selector 1: Power & Engine Variant */}
+            {/* Selector 1: Finish & Colorway */}
             <div className="flex flex-col gap-2.5">
               <div className="flex justify-between items-center">
                 <span className="text-xs font-bold text-white uppercase tracking-wider">
-                  1. Engine Power Output
-                </span>
-                <span className="text-xs text-primary font-semibold">
-                  {model === "10w" ? "10W RGB Standard" : "30W High-Output PRO"}
-                </span>
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                <button
-                  type="button"
-                  onClick={() => handleModelChange("10w")}
-                  className={`text-left p-4 rounded-xl transition-all flex flex-col justify-between border ${
-                    model === "10w"
-                      ? "bg-surface-container-high border-primary-container shadow-md"
-                      : "bg-surface-container border-white/5 hover:border-white/20"
-                  }`}
-                >
-                  <div className="flex items-center justify-between w-full mb-1">
-                    <span className="font-bold text-sm sm:text-base text-white">10W RGB</span>
-                    <span className="text-xs text-secondary font-semibold">₹4,999</span>
-                  </div>
-                  <span className="text-xs text-secondary">3,100 Lux @ 1m • Pocket Engine</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => handleModelChange("30w")}
-                  className={`text-left p-4 rounded-xl transition-all flex flex-col justify-between relative overflow-hidden border ${
-                    model === "30w"
-                      ? "bg-gradient-to-br from-surface-container-high via-surface-container-high to-primary-container/20 border-primary-container shadow-md"
-                      : "bg-surface-container border-white/5 hover:border-white/20"
-                  }`}
-                >
-                  <div className="absolute top-0 right-0 bg-primary-container text-white px-2 py-0.5 text-[11px] font-bold uppercase rounded-bl">
-                    RECOMMENDED
-                  </div>
-                  <div className="flex items-center justify-between w-full mb-1">
-                    <span className="font-bold text-sm sm:text-base text-white">30W PRO</span>
-                    <span className="text-xs text-primary font-bold">₹7,499</span>
-                  </div>
-                  <span className="text-xs text-secondary">9,450 Lux @ 1m • Silent Fan Cooler</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Selector 2: Finish & Colorway */}
-            <div className="flex flex-col gap-2.5">
-              <div className="flex justify-between items-center">
-                <span className="text-xs font-bold text-white uppercase tracking-wider">
-                  2. Chassis Finish
+                  1. Chassis Finish
                 </span>
                 <span className="text-xs text-secondary">{finish}</span>
               </div>
@@ -548,11 +486,11 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
               </div>
             </div>
 
-            {/* Selector 3: Creator Kit Bundles */}
+            {/* Selector 2: Creator Kit Bundles */}
             <div className="flex flex-col gap-2.5">
               <div className="flex justify-between items-center">
                 <span className="text-xs font-bold text-white uppercase tracking-wider">
-                  3. Optical Kit Bundle
+                  2. Optical Kit Bundle
                 </span>
                 <span className="text-xs text-primary font-semibold">
                   {bundleAddon === 0 ? "Included (+₹0)" : `+₹${bundleAddon.toLocaleString("en-IN")}`}
@@ -754,16 +692,16 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
               </div>
               <div>
                 <div className="text-3xl sm:text-4xl font-extrabold text-white font-mono tracking-tight">
-                  {model === "10w" ? "3,100" : "9,450"}
+                  9,450
                 </div>
                 <div className="text-xs text-primary mt-1 font-semibold">
-                  LUX @ 1 METER ({model === "10w" ? "20° CONE" : "15° CONE"})
+                  LUX @ 1 METER (15° CONE)
                 </div>
               </div>
               <div className="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
                 <div
                   className="bg-primary-container h-full transition-all duration-500"
-                  style={{ width: model === "10w" ? "65%" : "92%" }}
+                  style={{ width: "92%" }}
                 />
               </div>
             </div>
@@ -795,7 +733,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
               </div>
               <div>
                 <div className="text-3xl sm:text-4xl font-extrabold text-white font-mono tracking-tight">
-                  {model === "10w" ? "20°–50°" : "15°–60°"}
+                  15°–60°
                 </div>
                 <div className="text-xs text-primary mt-1 font-semibold">
                   SMOOTH ROTARY HELICOID
@@ -814,7 +752,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
               </div>
               <div>
                 <div className="text-3xl sm:text-4xl font-extrabold text-white font-mono tracking-tight">
-                  {model === "10w" ? "30W PD" : "65W PD"}
+                  65W PD
                 </div>
                 <div className="text-xs text-primary mt-1 font-semibold">
                   TYPE-C RUNTIME OR PASS-THROUGH
@@ -911,25 +849,25 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 <div className="flex justify-between items-center p-4 rounded-xl bg-surface-container-low text-xs sm:text-sm border border-white/5">
                   <span className="text-secondary">Internal Battery</span>
                   <span className="font-mono font-semibold text-white">
-                    {model === "10w" ? "Li-Ion 3,600mAh (7.4V)" : "Li-Ion 5,000mAh (7.4V / 37Wh)"}
+                    Li-Ion 5,000mAh (7.4V / 37Wh)
                   </span>
                 </div>
                 <div className="flex justify-between items-center p-4 rounded-xl bg-surface-container-low text-xs sm:text-sm border border-white/5">
                   <span className="text-secondary">Runtime (100% Full Load)</span>
                   <span className="font-mono font-semibold text-white">
-                    {model === "10w" ? "110 Minutes Continuous" : "85 Minutes Continuous"}
+                    85 Minutes Continuous
                   </span>
                 </div>
                 <div className="flex justify-between items-center p-4 rounded-xl bg-surface-container-low text-xs sm:text-sm border border-white/5">
                   <span className="text-secondary">Charging Protocol</span>
                   <span className="font-mono font-semibold text-white">
-                    {model === "10w" ? "USB-PD 20W Fast Charge" : "USB-PD 3.0 (65W Fast Charge: 0-80% in 35m)"}
+                    USB-PD 3.0 (65W Fast Charge: 0-80% in 35m)
                   </span>
                 </div>
                 <div className="flex justify-between items-center p-4 rounded-xl bg-surface-container-low text-xs sm:text-sm border border-white/5">
                   <span className="text-secondary">Active Cooling Level</span>
                   <span className="font-mono font-semibold text-white">
-                    {model === "10w" ? "Passive Graphene Chamber" : "<18dB Hydro-Bearing Ultra-Silent Fan"}
+                    {"<18dB Hydro-Bearing Ultra-Silent Fan"}
                   </span>
                 </div>
               </div>
@@ -945,7 +883,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 <div className="flex justify-between items-center p-4 rounded-xl bg-surface-container-low text-xs sm:text-sm border border-white/5">
                   <span className="text-secondary">Total Weight</span>
                   <span className="font-mono font-semibold text-white">
-                    {model === "10w" ? "280 grams (Body only)" : "420 grams (Body only)"}
+                    420 grams (Body only)
                   </span>
                 </div>
                 <div className="flex justify-between items-center p-4 rounded-xl bg-surface-container-low text-xs sm:text-sm border border-white/5">
@@ -1183,10 +1121,10 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
             </div>
             <div>
               <div className="font-bold text-sm text-white">
-                {model === "10w" ? "Xevora QuadBeam Pro 10W RGB" : "Xevora QuadBeam Pro 30W Spotlight"}
+                Xevora QuadBeam Pro
               </div>
               <div className="text-xs text-primary font-semibold">
-                {model === "10w" ? "10W Pocket" : "30W PRO"} • {finish} • {bundle}
+                30W • {finish} • {bundle}
               </div>
             </div>
           </div>

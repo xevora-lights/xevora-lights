@@ -128,10 +128,7 @@ export default function Footer() {
             Instruments
           </h3>
           <Link href="/#models" className="text-sm text-slate-400 hover:text-white transition-colors">
-            QuadBeam Pro 10W RGB
-          </Link>
-          <Link href="/#models" className="text-sm text-slate-400 hover:text-white transition-colors">
-            QuadBeam Pro 30W
+            QuadBeam Pro
           </Link>
           <Link href="/#gobo" className="text-sm text-slate-400 hover:text-white transition-colors">
             GOBO Optical Barrels
