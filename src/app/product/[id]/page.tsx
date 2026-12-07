@@ -169,7 +169,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
   const handleAddToCart = () => {
     const activeProductId = model === "10w" ? 14 : 15;
     const variantId = (model === "10w" ? 1400 : 1500) + (bundle === "Pro Master Kit" ? 1 : bundle === "Cinema Duo Kit" ? 2 : 0);
-    const productName = model === "10w" ? "Xevora G-Flash 10W RGB Spotlight" : "Xevora G-Flash PRO 30W Spotlight";
+    const productName = model === "10w" ? "Xevora QuadBeam Pro 10W RGB Spotlight" : "Xevora QuadBeam Pro 30W Spotlight";
 
     addItem({
       id: `${activeProductId}-${bundle}-${finish}`,
@@ -194,7 +194,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
   // What's In The Box items
   const boxItems = [
     {
-      title: "G-Flash Spotlight",
+      title: "QuadBeam Pro Spotlight",
       desc: "1x Optical Unit",
       img: "/images/product/box-spotlight.jpg",
     },
@@ -232,7 +232,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
       time: "3 days ago",
       title: "“The optical sharpness of the GOBOs is unbelievable.”",
       content:
-        "“I swapped out my bulky Aputure spotlight adapter for the G-Flash on a high-end commercial. The edge sharpness with zero chromatic fringing cut our setup time in half. USB-C 65W charging via powerbank saved our night shoot.”",
+        "“I swapped out my bulky Aputure spotlight adapter for the QuadBeam Pro on a high-end commercial. The edge sharpness with zero chromatic fringing cut our setup time in half. USB-C 65W charging via powerbank saved our night shoot.”",
       btsImg: "/images/product/review-bts-fx6.jpg",
       btsCaption: "BTS STILL: SONY FX6 LOADOUT",
       author: "Marcus Kane",
@@ -283,7 +283,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
           <span className="text-secondary/70">Optical Projectors</span>
           <span>/</span>
           <span className="text-white font-semibold">
-            {model === "10w" ? "Xevora G-Flash 10W RGB" : "Xevora G-Flash PRO 30W Spotlight"}
+            {model === "10w" ? "Xevora QuadBeam Pro 10W RGB" : "Xevora QuadBeam Pro 30W Spotlight"}
           </span>
         </div>
       </div>
@@ -298,7 +298,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
             <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-surface-container-lowest shadow-2xl flex items-center justify-center group border border-white/5">
               <Image
                 src={galleryImages[currentImgIdx]?.src || "/images/product/hero-main.jpg"}
-                alt={galleryImages[currentImgIdx]?.alt || "Xevora G-Flash Spotlight"}
+                alt={galleryImages[currentImgIdx]?.alt || "Xevora QuadBeam Pro Spotlight"}
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -417,8 +417,8 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
 
               <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1">
                 {model === "10w"
-                  ? "Xevora G-Flash 10W RGB Optical Spotlight"
-                  : "Xevora G-Flash PRO 30W Modular Spotlight"}
+                  ? "Xevora QuadBeam Pro 10W RGB Optical Spotlight"
+                  : "Xevora QuadBeam Pro 30W Modular Spotlight"}
               </h1>
 
               {/* Reviews Aggregate */}
@@ -640,7 +640,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                     <div>
                       <div className="font-bold text-sm text-white">Cinema Duo Kit</div>
                       <div className="text-xs text-secondary mt-0.5">
-                        2x G-Flash Spotlights + Dual Studio Flight Case + Complete Master GOBO Library
+                        2x QuadBeam Pro Spotlights + Dual Studio Flight Case + Complete Master GOBO Library
                       </div>
                     </div>
                   </div>
@@ -974,7 +974,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
             What's In The Box
           </h2>
           <p className="text-xs sm:text-sm text-secondary max-w-xl">
-            Every G-Flash Pro Master Kit arrives pre-calibrated in our rugged custom-molded armor flight case.
+            Every QuadBeam Pro Master Kit arrives pre-calibrated in our rugged custom-molded armor flight case.
           </p>
         </div>
 
@@ -1183,7 +1183,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
             </div>
             <div>
               <div className="font-bold text-sm text-white">
-                {model === "10w" ? "Xevora G-Flash 10W RGB" : "Xevora G-Flash PRO 30W Spotlight"}
+                {model === "10w" ? "Xevora QuadBeam Pro 10W RGB" : "Xevora QuadBeam Pro 30W Spotlight"}
               </div>
               <div className="text-xs text-primary font-semibold">
                 {model === "10w" ? "10W Pocket" : "30W PRO"} • {finish} • {bundle}

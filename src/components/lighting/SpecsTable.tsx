@@ -116,7 +116,7 @@ export default function SpecsTable() {
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-xs sm:text-sm text-slate-300">
             <div className="p-4 rounded-xl bg-black/40 border border-white/5">
-              • 1× Xevora G-Flash Quad-Source LED Light
+              • 1× Xevora QuadBeam Pro LED Light
             </div>
             <div className="p-4 rounded-xl bg-black/40 border border-white/5">
               • 3× 18650 Swappable Cells (10,000 mAh combined)

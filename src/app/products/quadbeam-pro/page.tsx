@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
-export default function GFlashSeriesPage() {
+export default function QuadBeamProPage() {
   redirect("/product/15");
 }

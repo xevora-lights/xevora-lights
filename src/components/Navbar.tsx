@@ -73,7 +73,7 @@ export default function Navbar() {
                 href="/#models"
                 className="text-slate-300 hover:text-white transition-colors"
               >
-                G-Flash
+                QuadBeam Pro
               </Link>
 
               <Link
@@ -158,7 +158,7 @@ export default function Navbar() {
               onClick={() => setIsMobileMenuOpen(false)}
               className="block text-base font-semibold text-white py-2 hover:text-primary transition-colors"
             >
-              G-Flash
+              QuadBeam Pro
             </Link>
             <Link
               href="/#reviews"

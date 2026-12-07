@@ -193,7 +193,7 @@ export default function FAQSettingsPage() {
                   type="text"
                   value={question}
                   onChange={(e) => setQuestion(e.target.value)}
-                  placeholder="e.g. What is the color temperature range of the G-Flash?"
+                  placeholder="e.g. What is the color temperature range of the QuadBeam Pro?"
                   className="w-full bg-white border border-slate-200/15 rounded-xl px-4 py-3 text-xs font-bold text-black focus:outline-none focus:border-brand-accent placeholder:text-slate-900/35 shadow-sm"
                 />
               </div>

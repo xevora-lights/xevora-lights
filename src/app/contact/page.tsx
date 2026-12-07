@@ -76,7 +76,7 @@ export default function ContactPage() {
   const guides = [
     {
       title: "Eliminating Thermal Warnings under Continuous 100% Beam Output",
-      appliesTo: "G-Flash PRO 30W",
+      appliesTo: "QuadBeam Pro 30W",
       updated: "Updated 4 days ago",
       content:
         "When firing continuous high-output in ambient sets above 32°C (90°F), ensure the rear aerodynamic intake is unobstructed by cable wraps. Update to firmware v2.4+ to engage active dynamic frequency pacing, which prevents abrupt cutoffs and gradually maintains a safe 78°C diode threshold.",
@@ -90,14 +90,14 @@ export default function ContactPage() {
     },
     {
       title: "USB-C PD 3.1 100W Handshake Troubleshooting on Location Power Banks",
-      appliesTo: "G-Flash Battery Packs",
+      appliesTo: "QuadBeam Pro Battery Packs",
       updated: "Updated 1 month ago",
       content:
         "Some third-party V-mount batteries negotiate 65W fallback over generic cables. Always use an e-marked 5A/100W EPR cable (supplied with the Xevora Pro Kit). If flashing red indicator persists, perform a 5-second hard power-cycle to clear the cached PD handshake.",
     },
     {
       title: "Activating High-Speed Sync (HSS) with Sony, Canon, and Fuji Hot Shoes",
-      appliesTo: "G-Flash Transceivers",
+      appliesTo: "QuadBeam Pro Transceivers",
       updated: "Updated 3 weeks ago",
       content:
         "Access the multi-controller menu, hold the rear wheel for 2 seconds to toggle from Standard Optical mode to Wireless RF 2.4GHz. Choose your camera manufacturer profile (Profile 01: Sony MI-Shoe, Profile 02: Canon E-TTL, Profile 03: Fujifilm TTL) to achieve up to 1/8000s shutter synchronization.",
@@ -247,7 +247,7 @@ export default function ContactPage() {
                 />
                 <div className="p-6 bg-surface-container flex flex-col gap-2 border-t border-white/5">
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-sm text-white">G-Flash Optical Calibration</span>
+                    <span className="font-semibold text-sm text-white">QuadBeam Pro Optical Calibration</span>
                     <span className="font-mono text-xs text-primary font-bold">FIELD SPEC 99.4%</span>
                   </div>
                   <p className="text-xs text-secondary leading-relaxed">
@@ -534,14 +534,14 @@ export default function ContactPage() {
                 <span>Downloadable Field Manuals (PDF)</span>
               </div>
 
-              {/* PDF Card 1: G-Flash 10W */}
+              {/* PDF Card 1: QuadBeam Pro 10W */}
               <div className="p-6 rounded-2xl bg-surface-container-low hover:bg-surface-container transition-all flex flex-col justify-between shadow-lg border border-white/5 gap-4">
                 <div className="flex items-start gap-4">
                   <div className="p-3 rounded-xl bg-surface-container-high text-primary border border-white/5">
                     <FileText className="w-6 h-6 text-primary-container" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-base text-white">G-Flash 10W Pocket User Manual</h4>
+                    <h4 className="font-bold text-base text-white">QuadBeam Pro 10W Pocket User Manual</h4>
                     <div className="font-mono text-xs text-secondary mt-0.5">
                       REV 3.2 • ENGLISH &amp; DEUTSCH • 8.4 MB
                     </div>
@@ -558,7 +558,7 @@ export default function ContactPage() {
                   </span>
                   <button
                     type="button"
-                    onClick={() => showToast("Downloading Xevora_G-Flash_10W_Manual_Rev3.2.pdf")}
+                    onClick={() => showToast("Downloading Xevora_QuadBeam_Pro_10W_Manual_Rev3.2.pdf")}
                     className="px-4 py-2 rounded-xl bg-surface-container-high hover:bg-primary-container hover:text-white text-white font-semibold text-xs transition-colors flex items-center gap-2 border border-white/5"
                   >
                     <Download className="w-3.5 h-3.5" />
@@ -567,7 +567,7 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              {/* PDF Card 2: G-Flash PRO 30W */}
+              {/* PDF Card 2: QuadBeam Pro 30W */}
               <div className="p-6 rounded-2xl bg-surface-container-low hover:bg-surface-container transition-all flex flex-col justify-between shadow-lg border border-white/5 gap-4">
                 <div className="flex items-start gap-4">
                   <div className="p-3 rounded-xl bg-primary-container text-white">
@@ -577,7 +577,7 @@ export default function ContactPage() {
                     <span className="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-high text-primary font-mono text-[10px] uppercase font-bold tracking-wider mb-1 border border-white/5">
                       FLAGSHIP
                     </span>
-                    <h4 className="font-bold text-base text-white">G-Flash PRO 30W Studio Guide</h4>
+                    <h4 className="font-bold text-base text-white">QuadBeam Pro 30W Studio Guide</h4>
                     <div className="font-mono text-xs text-secondary mt-0.5">
                       REV 4.8 • GLOBAL MULTI-LANG • 14.2 MB
                     </div>
@@ -594,7 +594,7 @@ export default function ContactPage() {
                   </span>
                   <button
                     type="button"
-                    onClick={() => showToast("Downloading Xevora_G-Flash_PRO_30W_Studio_Manual_Rev4.8.pdf")}
+                    onClick={() => showToast("Downloading Xevora_QuadBeam_Pro_30W_Studio_Manual_Rev4.8.pdf")}
                     className="px-4 py-2 rounded-xl bg-primary-container text-white font-semibold text-xs hover:bg-tertiary-container transition-colors flex items-center gap-2 shadow-sm"
                   >
                     <Download className="w-3.5 h-3.5" />

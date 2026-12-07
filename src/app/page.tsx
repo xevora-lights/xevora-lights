@@ -37,7 +37,7 @@ import { isVideoUrl } from "@/utils/product";
 const DEFAULT_SLOT1 = {
   id: 14,
   variationId: 1,
-  name: "Xevora G-Flash 10W RGB",
+  name: "Xevora QuadBeam Pro 10W RGB",
   price: 4999,
   mrp: 7999,
   discount: 38,
@@ -58,7 +58,7 @@ const DEFAULT_SLOT1 = {
 const DEFAULT_SLOT2 = {
   id: 15,
   variationId: 1,
-  name: "Xevora G-Flash PRO 30W",
+  name: "Xevora QuadBeam Pro 30W",
   price: 7499,
   mrp: 10999,
   discount: 32,
@@ -91,7 +91,7 @@ const DEFAULT_REELS = [
     creatorHandle: "@studio_claire",
     videoUrl: "/videos/reels/reel-2.mp4",
     thumbnailUrl: "/images/landing/reel-2.jpg",
-    badgeText: "G-FLASH 10W",
+    badgeText: "QUADBEAM PRO 10W",
   },
   {
     id: 3,
@@ -255,14 +255,14 @@ export default function Home() {
   const faqs = [
     {
       q: "What warranty is included with the hardware?",
-      a: "Every Xevora G-Flash spotlight comes standard with our 1-Year Comprehensive Replacement Warranty covering internal optical glass, LED emitters, internal battery cells, and CNC casing components.",
+      a: "Every Xevora QuadBeam Pro spotlight comes standard with our 1-Year Comprehensive Replacement Warranty covering internal optical glass, LED emitters, internal battery cells, and CNC casing components.",
     },
     {
       q: "Which model should I buy: 10W RGB or 30W PRO?",
       a: "If you shoot mainly TikTok, Reels, mobile vlogs, or travel content, the 10W RGB is ideal due to its ultra-compact size and full-spectrum color palettes. If you run a YouTube studio, shoot commercial interviews, or need your spotlight to overpower ambient studio daylight, choose the 30W PRO for 3x the photometric luminance.",
     },
     {
-      q: "Does the G-Flash operate while charging?",
+      q: "Does the QuadBeam Pro operate while charging?",
       a: "Yes. Both the 10W RGB and 30W PRO support simultaneous pass-through charging via USB-C PD. You can plug it directly into a wall adapter or external power bank for infinite studio shoot durations.",
     },
     {
@@ -328,7 +328,7 @@ export default function Home() {
                   href="#models"
                   className="w-full sm:w-auto justify-center px-8 py-3.5 rounded-lg bg-primary-container text-white font-semibold text-sm hover:bg-tertiary-container shadow-[0_0_28px_rgba(229,26,52,0.4)] transition-all flex items-center gap-2 group"
                 >
-                  <span>Shop Xevora G-Flash</span>
+                  <span>Shop Xevora QuadBeam Pro</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </a>
 
@@ -400,7 +400,7 @@ export default function Home() {
                 {/* Card Bottom Specs Ribbon */}
                 <div className="p-6 bg-surface-container-high flex items-center justify-between border-t border-white/5">
                   <div>
-                    <div className="font-bold text-base text-white">G-Flash Series</div>
+                    <div className="font-bold text-base text-white">QuadBeam Pro Series</div>
                     <div className="text-xs text-secondary">Pocket-Size Handheld Optical Projector</div>
                   </div>
                   <div className="text-right">
@@ -521,7 +521,7 @@ export default function Home() {
             </blockquote>
             <div className="flex flex-col items-center">
               <div className="font-bold text-base text-white">Bhumika Malik</div>
-              <div className="text-xs text-primary font-semibold">Commercial Director & G-Flash PRO User</div>
+              <div className="text-xs text-primary font-semibold">Commercial Director & QuadBeam Pro User</div>
             </div>
           </div>
 
@@ -539,7 +539,7 @@ export default function Home() {
               </p>
               <div className="mt-auto pt-3 flex items-center justify-between border-t border-white/5">
                 <span className="font-semibold text-sm text-white">Harshleen K.</span>
-                <span className="text-xs text-primary">G-Flash 10W RGB</span>
+                <span className="text-xs text-primary">QuadBeam Pro 10W RGB</span>
               </div>
             </div>
 
@@ -554,7 +554,7 @@ export default function Home() {
               </p>
               <div className="mt-auto pt-3 flex items-center justify-between border-t border-white/5">
                 <span className="font-semibold text-sm text-white">Pankaj Bhatt</span>
-                <span className="text-xs text-primary">G-Flash 10W RGB</span>
+                <span className="text-xs text-primary">QuadBeam Pro 10W RGB</span>
               </div>
             </div>
 
@@ -569,7 +569,7 @@ export default function Home() {
               </p>
               <div className="mt-auto pt-3 flex items-center justify-between border-t border-white/5">
                 <span className="font-semibold text-sm text-white">Arpit S.</span>
-                <span className="text-xs text-primary">G-Flash PRO 30W</span>
+                <span className="text-xs text-primary">QuadBeam Pro 30W</span>
               </div>
             </div>
 
@@ -577,7 +577,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── 4. CHOOSE YOUR G-FLASH PRODUCT CARDS ──────────────────────────── */}
+      {/* ── 4. CHOOSE YOUR QUADBEAM PRODUCT CARDS ──────────────────────────── */}
       <section className="w-full bg-surface py-20 scroll-mt-28 border-b border-white/5" id="models">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 flex flex-col gap-12">
           
@@ -586,7 +586,7 @@ export default function Home() {
               Hardware Lineup
             </span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
-              Choose Your Xevora G-Flash
+              Choose Your Xevora QuadBeam Pro
             </h2>
             <p className="text-sm sm:text-base text-secondary">
               Select the pocket powerhouse or the 30W studio flagship spotlight.
@@ -793,20 +793,20 @@ export default function Home() {
               Ocular Matrix
             </span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
-              G-Flash vs. G-Flash PRO
+              QuadBeam Pro 10W vs. 30W
             </h2>
             <p className="text-sm sm:text-base text-secondary">
               Detailed optical specifications compared side-by-side.
             </p>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl" tabIndex={0} role="region" aria-label="G-Flash model comparison table">
+          <div className="overflow-x-auto rounded-2xl border border-white/10 shadow-2xl" tabIndex={0} role="region" aria-label="QuadBeam Pro model comparison table">
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="bg-surface-container-high text-white border-b border-white/10">
                   <th className="py-4 px-6 text-xs uppercase tracking-wider">Specifications</th>
-                  <th className="py-4 px-6 text-xs uppercase tracking-wider text-secondary">G-Flash 10W RGB</th>
-                  <th className="py-4 px-6 text-xs uppercase tracking-wider text-primary font-bold">G-Flash PRO 30W</th>
+                  <th className="py-4 px-6 text-xs uppercase tracking-wider text-secondary">QuadBeam Pro 10W RGB</th>
+                  <th className="py-4 px-6 text-xs uppercase tracking-wider text-primary font-bold">QuadBeam Pro 30W</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/5">
@@ -1080,7 +1080,7 @@ export default function Home() {
             </div>
             <div className="lg:col-span-6 flex flex-col gap-5">
               <span className="inline-flex px-3 py-1 rounded bg-surface-container text-primary text-xs uppercase font-semibold w-fit border border-white/5">
-                G-Flash Standard & Pro
+                QuadBeam Pro 10W & 30W
               </span>
               <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
                 20 GOBO Effects — Any Wall Becomes a Film Set
@@ -1164,7 +1164,7 @@ export default function Home() {
               </p>
               <div className="grid grid-cols-2 gap-3 pt-2">
                 {[
-                  "G-Flash Optical Unit",
+                  "QuadBeam Pro Optical Unit",
                   "20 GOBO Projection Filters",
                   "Silicone Honeycomb Grid",
                   "Braided USB-C Cable",
@@ -1184,7 +1184,7 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 order-2 lg:order-1 flex flex-col gap-5">
               <span className="inline-flex px-3 py-1 rounded bg-surface-container text-primary text-xs uppercase font-semibold w-fit border border-white/5">
-                G-Flash PRO Exclusive
+                QuadBeam Pro 30W Exclusive
               </span>
               <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
                 30W Spotlight Beam — 3× The Power
@@ -1263,7 +1263,7 @@ export default function Home() {
               Frequently Asked Questions
             </h2>
             <p className="text-sm sm:text-base text-secondary">
-              Everything you need to know about the Xevora G-Flash platform.
+              Everything you need to know about the Xevora QuadBeam Pro platform.
             </p>
           </div>
 
@@ -1328,7 +1328,7 @@ export default function Home() {
               href="#models"
               className="px-10 py-4 rounded-xl bg-primary-container text-white font-semibold text-sm hover:bg-tertiary-container shadow-[0_0_32px_rgba(229,26,52,0.5)] transition-all flex items-center gap-2 group"
             >
-              <span>Claim Your Xevora G-Flash</span>
+              <span>Claim Your Xevora QuadBeam Pro</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </a>
 

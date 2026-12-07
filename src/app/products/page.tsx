@@ -93,7 +93,7 @@ export default async function ProductsCatalogPage() {
           {/* Teaser for upcoming models */}
           <div className="rounded-3xl bg-white/[0.01] border border-dashed border-white/10 p-8 flex flex-col justify-center items-center text-center">
             <span className="text-[11px] tracking-widest text-slate-400 uppercase mb-2">Coming Soon</span>
-            <h3 className="text-lg font-bold text-slate-300">G-Flash Pocket Mini</h3>
+            <h3 className="text-lg font-bold text-slate-300">QuadBeam Mini</h3>
             <p className="text-xs text-slate-400 mt-2 max-w-xs">
               Everyday carry (EDC) ultra-compact edition with integrated dual laser collimation.
             </p>

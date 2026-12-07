@@ -598,7 +598,7 @@ export default function ProductManagement() {
                 <input
                   type="text"
                   required
-                  placeholder="e.g. Xevora G-Flash Quad-Emitter 30W or 20-Piece GOBO Plate Set"
+                  placeholder="e.g. Xevora QuadBeam Pro 30W or 20-Piece GOBO Plate Set"
                   value={name}
                   onChange={e => setName(e.target.value)}
                   className="w-full bg-white border border-slate-200 focus:border-[#e51a34] focus:ring-1 focus:ring-[#e51a34] rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none transition-all"

@@ -37,7 +37,7 @@ async function setupInitialData() {
   const existingPart = await client.execute("SELECT id FROM products WHERE name = 'Xevora 20-Piece Precision GOBO Filter Plates Set';");
   if (existingPart.rows.length === 0) {
     const specs = JSON.stringify({
-      "Compatibility": "Xevora G-Flash 10W & PRO 30W Optical Barrels",
+      "Compatibility": "Xevora QuadBeam Pro 10W & PRO 30W Optical Barrels",
       "Material": "Laser-etched Heat-Resistant Stainless Alloy",
       "Patterns Included": "Venetian Blinds, Window Grids, Tree Canopies, Geometric Arches",
       "Diameter": "42 mm standard projection drop-in"

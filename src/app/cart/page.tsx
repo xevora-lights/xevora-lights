@@ -304,13 +304,13 @@ function CartContent() {
           Your cart is empty
         </h1>
         <p className="text-xs sm:text-sm text-secondary max-w-md leading-relaxed mb-8">
-          Add a G-Flash light to get started.
+          Add a QuadBeam Pro light to get started.
         </p>
         <Link
           href="/#models"
           className="px-8 py-3.5 rounded-xl bg-primary-container text-white font-bold text-xs uppercase tracking-wider shadow-[0_0_24px_rgba(229,26,52,0.45)] hover:bg-tertiary-container transition-all flex items-center gap-2 active:scale-98"
         >
-          <span>Shop G-Flash lights</span>
+          <span>Shop QuadBeam Pro lights</span>
           <ArrowRight className="w-4 h-4" />
         </Link>
       </div>

@@ -24,7 +24,7 @@ import {
 export const metadata = {
   title: "About Xevora | Optics Lab & Cinematography Engineering",
   description:
-    "Born from high-tolerance CNC metalcraft and astronomical projection lens design. Learn the Kyoto × Berlin origin story behind Xevora G-Flash optical lighting systems.",
+    "Born from high-tolerance CNC metalcraft and astronomical projection lens design. Learn the Kyoto × Berlin origin story behind Xevora QuadBeam Pro optical lighting systems.",
 };
 
 export default function AboutPage() {
@@ -399,7 +399,7 @@ export default function AboutPage() {
                   In 2021, co-founders <strong className="text-white">Kenji Morita</strong> (former senior optical lead at Kyoto Precision) and <strong className="text-white">Elias Vance</strong> (commercial director of photography) found themselves at a crossroads during a remote mountain commercial shoot in Hokkaido. A blizzard struck, batteries froze, and the 80kg lighting grip truck couldn’t make the pass.
                 </p>
                 <p>
-                  They spent that night mapping out a new class of hardware: What if the beam intensity of a studio stage light lived inside a housing with the ergonomics of a telephoto lens? Six months later, the first G-Flash prototype was hand-machined on a 5-axis lathe.
+                  They spent that night mapping out a new class of hardware: What if the beam intensity of a studio stage light lived inside a housing with the ergonomics of a telephoto lens? Six months later, the first QuadBeam Pro prototype was hand-machined on a 5-axis lathe.
                 </p>
               </div>
 
@@ -478,7 +478,7 @@ export default function AboutPage() {
               />
               <div>
                 <div className="font-bold text-base text-white">
-                  &ldquo;The G-Flash changed our entire lighting package.&rdquo;
+                  &ldquo;The QuadBeam Pro changed our entire lighting package.&rdquo;
                 </div>
                 <div className="text-xs text-secondary font-mono mt-0.5">
                   Marcus Thorne — Director of Photography, Sundance Fellow
@@ -541,7 +541,7 @@ export default function AboutPage() {
                 Step onto your next set with pure optical sovereignty.
               </h2>
               <p className="text-base text-secondary leading-relaxed">
-                Explore the flagship G-Flash series. Includes custom aspheric condenser lenses, 20 cinematic GOBO masks, and high-discharge USB-C pass-through power.
+                Explore the flagship QuadBeam Pro series. Includes custom aspheric condenser lenses, 20 cinematic GOBO masks, and high-discharge USB-C pass-through power.
               </p>
             </div>
 
@@ -550,7 +550,7 @@ export default function AboutPage() {
                 href="/#models"
                 className="px-8 py-4 rounded-xl bg-primary-container text-white font-semibold text-sm hover:bg-tertiary-container transition-all shadow-[0_0_24px_rgba(229,26,52,0.45)] text-center flex items-center justify-center gap-2 group"
               >
-                <span>Explore G-Flash PRO</span>
+                <span>Explore QuadBeam Pro</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link

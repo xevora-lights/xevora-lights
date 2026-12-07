@@ -28,6 +28,11 @@ const nextConfig: NextConfig = {
         destination: '/admin',
         permanent: false,
       },
+      {
+        source: '/products/g-flash-series',
+        destination: '/products/quadbeam-pro',
+        permanent: true,
+      },
     ];
   },
 };
