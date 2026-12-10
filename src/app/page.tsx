@@ -467,91 +467,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── 3. SOCIAL PROOF & CREATOR TESTIMONIALS ───────────────────────── */}
-      <section className="w-full bg-surface-container-lowest py-20 border-b border-white/5" id="reviews">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 flex flex-col gap-12">
-          
-          {/* Ratings Summary Banner */}
-          <div className="flex flex-col items-center justify-center text-center gap-3">
-            <div className="flex items-center gap-2">
-              <div className="flex text-primary-container">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-5 h-5 fill-primary-container text-primary-container" />
-                ))}
-              </div>
-              <span className="text-xl sm:text-2xl font-bold text-white ml-2">4.9 / 5.0</span>
-            </div>
-            <p className="text-sm text-secondary">
-              Across 1,200+ verified cinematographers, portrait shooters & video podcasters.
-            </p>
-          </div>
-
-          {/* Feature Spotlight Testimonial */}
-          <div className="p-8 sm:p-12 rounded-3xl bg-surface-container-low max-w-4xl mx-auto flex flex-col items-center text-center gap-6 shadow-[0_8px_32px_rgba(0,0,0,0.5)] border border-white/5 relative">
-            <div className="w-12 h-12 rounded-full bg-primary-container/10 flex items-center justify-center text-primary-container">
-              <span className="text-4xl font-serif leading-none select-none">“</span>
-            </div>
-            <blockquote className="text-lg sm:text-2xl text-white italic max-w-3xl leading-snug font-normal">
-              &ldquo;Powerful and incredibly well-built light. The variable brightness control is butter smooth, GOBO filters are ultra-sharp, and battery runtime lasted through a full 6-hour commercial portrait session.&rdquo;
-            </blockquote>
-            <div className="flex flex-col items-center">
-              <div className="font-bold text-base text-white">Bhumika Malik</div>
-              <div className="text-xs text-primary font-semibold">Commercial Director & QuadBeam Pro User</div>
-            </div>
-          </div>
-
-          {/* Testimonials 3-Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            
-            <div className="p-6 rounded-2xl bg-surface-container flex flex-col gap-4 border border-white/5">
-              <div className="flex text-primary-container">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-primary-container text-primary-container" />
-                ))}
-              </div>
-              <p className="text-sm text-secondary leading-relaxed">
-                &ldquo;Being a solo run-and-gun creator, this is easily my most valuable tool. Very compact, punchy output, and effortlessly fits in my shoulder bag. The zoom throw is shockingly sharp.&rdquo;
-              </p>
-              <div className="mt-auto pt-3 flex items-center justify-between border-t border-white/5">
-                <span className="font-semibold text-sm text-white">Harshleen K.</span>
-                <span className="text-xs text-primary">QuadBeam Pro</span>
-              </div>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-surface-container flex flex-col gap-4 border border-white/5">
-              <div className="flex text-primary-container">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-primary-container text-primary-container" />
-                ))}
-              </div>
-              <p className="text-sm text-secondary leading-relaxed">
-                &ldquo;One of the best gear investments I've made. The aluminum barrel quality feels like a ₹50,000 ARRI cinema accessory. Totally worth every single rupee for YouTube sets.&rdquo;
-              </p>
-              <div className="mt-auto pt-3 flex items-center justify-between border-t border-white/5">
-                <span className="font-semibold text-sm text-white">Pankaj Bhatt</span>
-                <span className="text-xs text-primary">QuadBeam Pro</span>
-              </div>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-surface-container flex flex-col gap-4 border border-white/5">
-              <div className="flex text-primary-container">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-primary-container text-primary-container" />
-                ))}
-              </div>
-              <p className="text-sm text-secondary leading-relaxed">
-                &ldquo;The QuadBeam Pro output is intense. I use the Venetian blinds GOBO behind my key light on every interview. Clients constantly ask how I got that Hollywood window pattern.&rdquo;
-              </p>
-              <div className="mt-auto pt-3 flex items-center justify-between border-t border-white/5">
-                <span className="font-semibold text-sm text-white">Arpit S.</span>
-                <span className="text-xs text-primary">QuadBeam Pro</span>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
       {/* ── 4. CHOOSE YOUR QUADBEAM PRODUCT CARDS ──────────────────────────── */}
       <section className="w-full bg-surface py-20 scroll-mt-28 border-b border-white/5" id="models">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 flex flex-col gap-12">
@@ -1061,11 +976,12 @@ export default function Home() {
 
           {/* Deep Dive 5: Flexible Beam Adjustment */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-6 rounded-3xl bg-surface-container overflow-hidden border border-white/10 shadow-xl group">
+            <div className="lg:col-span-6 rounded-3xl bg-surface-container overflow-hidden border border-white/10 shadow-xl">
               <img
-                src="/images/landing/flexible-beam-zoom.jpg"
-                alt="QuadBeam Pro features: gobo holder, aluminium body, power button and mounting plate"
-                className="w-full aspect-[4/3] object-cover group-hover:scale-102 transition-transform duration-500"
+                src="/images/quadbeam/quadbeam-pro-05-zoom.jpg"
+                alt="Adjustable telescopic zoom: pull the lens forward to go from a wide beam to a focused beam"
+                loading="lazy"
+                className="w-full aspect-square object-cover"
               />
             </div>
             <div className="lg:col-span-6 flex flex-col gap-5">
@@ -1091,6 +1007,91 @@ export default function Home() {
             </div>
           </div>
 
+        </div>
+      </section>
+
+      {/* ── 7B. SOCIAL PROOF & CREATOR TESTIMONIALS (after the features) ───────────────────────── */}
+      <section className="w-full bg-surface-container-lowest py-20 border-b border-white/5" id="reviews">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 flex flex-col gap-12">
+          
+          {/* Ratings Summary Banner */}
+          <div className="flex flex-col items-center justify-center text-center gap-3">
+            <div className="flex items-center gap-2">
+              <div className="flex text-primary-container">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-5 h-5 fill-primary-container text-primary-container" />
+                ))}
+              </div>
+              <span className="text-xl sm:text-2xl font-bold text-white ml-2">4.9 / 5.0</span>
+            </div>
+            <p className="text-sm text-secondary">
+              Across 1,200+ verified cinematographers, portrait shooters & video podcasters.
+            </p>
+          </div>
+
+          {/* Feature Spotlight Testimonial */}
+          <div className="p-8 sm:p-12 rounded-3xl bg-surface-container-low max-w-4xl mx-auto flex flex-col items-center text-center gap-6 shadow-[0_8px_32px_rgba(0,0,0,0.5)] border border-white/5 relative">
+            <div className="w-12 h-12 rounded-full bg-primary-container/10 flex items-center justify-center text-primary-container">
+              <span className="text-4xl font-serif leading-none select-none">“</span>
+            </div>
+            <blockquote className="text-lg sm:text-2xl text-white italic max-w-3xl leading-snug font-normal">
+              &ldquo;Powerful and incredibly well-built light. The variable brightness control is butter smooth, GOBO filters are ultra-sharp, and battery runtime lasted through a full 6-hour commercial portrait session.&rdquo;
+            </blockquote>
+            <div className="flex flex-col items-center">
+              <div className="font-bold text-base text-white">Bhumika Malik</div>
+              <div className="text-xs text-primary font-semibold">Commercial Director & QuadBeam Pro User</div>
+            </div>
+          </div>
+
+          {/* Testimonials 3-Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <div className="p-6 rounded-2xl bg-surface-container flex flex-col gap-4 border border-white/5">
+              <div className="flex text-primary-container">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-4 h-4 fill-primary-container text-primary-container" />
+                ))}
+              </div>
+              <p className="text-sm text-secondary leading-relaxed">
+                &ldquo;Being a solo run-and-gun creator, this is easily my most valuable tool. Very compact, punchy output, and effortlessly fits in my shoulder bag. The zoom throw is shockingly sharp.&rdquo;
+              </p>
+              <div className="mt-auto pt-3 flex items-center justify-between border-t border-white/5">
+                <span className="font-semibold text-sm text-white">Harshleen K.</span>
+                <span className="text-xs text-primary">QuadBeam Pro</span>
+              </div>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-surface-container flex flex-col gap-4 border border-white/5">
+              <div className="flex text-primary-container">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-4 h-4 fill-primary-container text-primary-container" />
+                ))}
+              </div>
+              <p className="text-sm text-secondary leading-relaxed">
+                &ldquo;One of the best gear investments I've made. The aluminum barrel quality feels like a ₹50,000 ARRI cinema accessory. Totally worth every single rupee for YouTube sets.&rdquo;
+              </p>
+              <div className="mt-auto pt-3 flex items-center justify-between border-t border-white/5">
+                <span className="font-semibold text-sm text-white">Pankaj Bhatt</span>
+                <span className="text-xs text-primary">QuadBeam Pro</span>
+              </div>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-surface-container flex flex-col gap-4 border border-white/5">
+              <div className="flex text-primary-container">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-4 h-4 fill-primary-container text-primary-container" />
+                ))}
+              </div>
+              <p className="text-sm text-secondary leading-relaxed">
+                &ldquo;The QuadBeam Pro output is intense. I use the Venetian blinds GOBO behind my key light on every interview. Clients constantly ask how I got that Hollywood window pattern.&rdquo;
+              </p>
+              <div className="mt-auto pt-3 flex items-center justify-between border-t border-white/5">
+                <span className="font-semibold text-sm text-white">Arpit S.</span>
+                <span className="text-xs text-primary">QuadBeam Pro</span>
+              </div>
+            </div>
+
+          </div>
         </div>
       </section>
 
