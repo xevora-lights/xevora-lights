@@ -103,6 +103,26 @@ const DEFAULT_REELS = [
 // G-Flash pictures, so the section stays hidden until real videos are added.
 const SHOW_REELS = false;
 
+// Sample reviews for previewing the reviews layout. They are labelled
+// "Sample" and only render on the test site (*.vercel.app or localhost),
+// never on the live domain. Replace them with real buyer reviews.
+const SAMPLE_REVIEWS = [
+  { name: "Karthik R.", city: "Chennai", rating: 5, text: "Using it as the key light for my cooking channel. The white light is clean and skin tones look natural on camera. The battery easily lasts my full shoot day." },
+  { name: "Aman V.", city: "Delhi", rating: 5, text: "Bought it for my podcast setup. I put a gobo pattern on the back wall and use the yellow mode for a warm look. Guests always ask about it." },
+  { name: "Ananya S.", city: "Bengaluru", rating: 5, text: "The gobo filters are the best part. The window pattern behind me makes my reels look like they were shot in a proper studio, and swapping filters takes seconds." },
+  { name: "Priya S.", city: "Jaipur", rating: 5, text: "Perfect for my jewellery shoots. The focused beam makes the stones sparkle and the colours come out true in photos." },
+  { name: "Sai Teja M.", city: "Hyderabad", rating: 4, text: "Very bright and well built. I only wish it came with a small tripod, but it fit my existing one with no problem." },
+  { name: "Rohit M.", city: "Lucknow", rating: 4, text: "Strong output and the battery really does last around 7 hours. It isn't tiny, but it fits in my camera bag easily." },
+  { name: "Vignesh P.", city: "Coimbatore", rating: 5, text: "I shoot product photos for my small business. The zoom takes me from a soft wide light to a tight spot on the product. A big upgrade from my old LED panel." },
+  { name: "Simran K.", city: "Chandigarh", rating: 5, text: "Used it at my sister's mehendi for fun light effects with the heart and dot patterns. Everyone loved it." },
+  { name: "Meera N.", city: "Kochi", rating: 5, text: "Took it camping near Munnar. It worked as a torch at night and I charged my phone from it the next morning. Very handy." },
+  { name: "Arjun T.", city: "Dehradun", rating: 5, text: "I make trekking vlogs. It's a powerful torch at camp and a video light when I need one. Charging over Type-C is convenient." },
+  { name: "Divya K.", city: "Vijayawada", rating: 4, text: "Good light for the price. The red and green modes are great for party videos. Would love a blue option in a future model." },
+  { name: "Neha G.", city: "Varanasi", rating: 5, text: "Simple to use and the zoom is smooth. My Instagram reels look much more professional now." },
+  { name: "Rahul V.", city: "Mysuru", rating: 5, text: "The battery display is really useful, I always know how much charge is left before a shoot. The aluminium body feels premium." },
+  { name: "Harpreet S.", city: "Amritsar", rating: 4, text: "Great build quality and very bright. I would have liked a carry pouch in the box, but the light itself is excellent." },
+];
+
 export default function Home() {
   const router = useRouter();
   const addItem = useCartStore((state) => state.addItem);
@@ -120,6 +140,13 @@ export default function Home() {
   });
 
   const [reelsList, setReelsList] = useState<any[]>(DEFAULT_REELS);
+
+  // Sample reviews only on the test site, never on the live domain
+  const [showSampleReviews, setShowSampleReviews] = useState(false);
+  useEffect(() => {
+    const host = window.location.hostname;
+    setShowSampleReviews(host.endsWith(".vercel.app") || host === "localhost" || host === "127.0.0.1");
+  }, []);
   const [selectedReelModal, setSelectedReelModal] = useState<any | null>(null);
   const reelsScrollRef = useRef<HTMLDivElement>(null);
 
@@ -1020,25 +1047,83 @@ export default function Home() {
 
       {/* ── 7B. REVIEWS: invite buyers to share (real reviews only) ───────────────────────── */}
       <section className="w-full bg-surface-container-lowest py-20 border-b border-white/5" id="reviews">
-        <div className="max-w-2xl mx-auto px-4 sm:px-6 flex flex-col items-center text-center gap-4">
-          <span className="text-xs uppercase text-primary tracking-widest font-semibold">
-            Reviews
-          </span>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
-            Share your experience
-          </h2>
-          <p className="text-sm sm:text-base text-secondary leading-relaxed">
-            Bought a QuadBeam Pro? Tell us how it&apos;s working for you. We&apos;d love to hear about your shoots.
-          </p>
-          <a
-            href="https://wa.me/919100140616?text=Hi%20Xevora%2C%20here%27s%20my%20review%20of%20the%20QuadBeam%20Pro%3A%20"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-2 px-6 py-3 rounded-lg bg-primary-container text-white font-semibold text-sm hover:bg-tertiary-container transition-colors flex items-center gap-2"
-          >
-            Send your review on WhatsApp
-            <ArrowRight className="w-4 h-4" />
-          </a>
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 flex flex-col gap-12">
+
+          {showSampleReviews && (
+            <div className="flex flex-col gap-8">
+              <div className="text-center flex flex-col items-center gap-3">
+                <span className="text-xs uppercase text-primary tracking-widest font-semibold">
+                  Reviews
+                </span>
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
+                  What buyers say
+                </h2>
+                <span className="text-xs text-secondary px-3 py-1 rounded-full border border-white/10">
+                  Sample reviews to preview the layout. They only show on the test site.
+                </span>
+              </div>
+
+              <div
+                className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 -mx-4 px-4 sm:mx-0 sm:px-0"
+                style={{ scrollbarWidth: "none" }}
+              >
+                {SAMPLE_REVIEWS.map((review) => (
+                  <div
+                    key={review.name}
+                    className="snap-start shrink-0 w-[280px] sm:w-[320px] p-6 rounded-2xl bg-surface-container border border-white/5 flex flex-col gap-4"
+                  >
+                    <div className="flex items-center justify-between">
+                      <div className="flex">
+                        {[...Array(5)].map((_, i) => (
+                          <Star
+                            key={i}
+                            className={`w-4 h-4 ${i < review.rating ? "fill-primary-container text-primary-container" : "text-white/20"}`}
+                          />
+                        ))}
+                      </div>
+                      <span className="text-[10px] uppercase tracking-wider text-secondary/70 border border-white/10 rounded px-1.5 py-0.5">
+                        Sample
+                      </span>
+                    </div>
+                    <p className="text-sm text-secondary leading-relaxed">&ldquo;{review.text}&rdquo;</p>
+                    <div className="mt-auto pt-3 border-t border-white/5 flex items-center gap-3">
+                      <div className="w-9 h-9 rounded-full bg-surface-container-highest flex items-center justify-center text-primary font-bold text-xs shrink-0">
+                        {review.name.split(" ").map((w) => w[0]).join("").slice(0, 2)}
+                      </div>
+                      <div>
+                        <div className="font-semibold text-sm text-white">{review.name}</div>
+                        <div className="text-xs text-secondary">{review.city}</div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="max-w-2xl mx-auto flex flex-col items-center text-center gap-4">
+            {!showSampleReviews && (
+              <span className="text-xs uppercase text-primary tracking-widest font-semibold">
+                Reviews
+              </span>
+            )}
+            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              Share your experience
+            </h2>
+            <p className="text-sm sm:text-base text-secondary leading-relaxed">
+              Bought a QuadBeam Pro? Tell us how it&apos;s working for you. We&apos;d love to hear about your shoots.
+            </p>
+            <a
+              href="https://wa.me/919100140616?text=Hi%20Xevora%2C%20here%27s%20my%20review%20of%20the%20QuadBeam%20Pro%3A%20"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 px-6 py-3 rounded-lg bg-primary-container text-white font-semibold text-sm hover:bg-tertiary-container transition-colors flex items-center gap-2"
+            >
+              Send your review on WhatsApp
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
+
         </div>
       </section>
 
