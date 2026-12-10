@@ -1189,10 +1189,6 @@ export default function Home() {
             </span>
           </h2>
 
-          <p className="text-base sm:text-lg text-secondary max-w-xl leading-relaxed">
-            Join over 50,000 filmmakers who retired bulky softboxes and flat lights. Free insured express shipping.
-          </p>
-
           <div className="flex flex-col sm:flex-row items-center gap-4">
             <a
               href="#models"
