@@ -36,7 +36,7 @@ export default function AboutPage() {
         {/* Ambient Dark Atmospheric Background */}
         <div
           className="absolute inset-0 z-0 opacity-25 mix-blend-screen pointer-events-none bg-cover bg-center"
-          style={{ backgroundImage: "url('/images/about/hero-optics-lab.jpg')" }}
+          style={{ backgroundImage: "url('/images/landing/hero-gflash.jpg')" }}
         />
         <div className="absolute top-1/4 right-10 w-96 h-96 rounded-full bg-primary-container/10 blur-[140px] pointer-events-none" />
         <div className="absolute bottom-10 left-12 w-80 h-80 rounded-full bg-primary/10 blur-[120px] pointer-events-none" />
@@ -196,7 +196,7 @@ export default function AboutPage() {
               {/* Hardware Photo Callout */}
               <div
                 className="relative z-10 w-full h-60 rounded-xl overflow-hidden shadow-inner bg-cover bg-center border border-white/10 group"
-                style={{ backgroundImage: "url('/images/about/pocket-optic-engine.jpg')" }}
+                style={{ backgroundImage: "url('/images/product/thumb-in-hand.jpg')" }}
               >
                 <div className="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/80 via-transparent to-transparent" />
                 <div className="absolute bottom-3 left-3 px-3 py-1.5 rounded bg-surface/90 backdrop-blur-md text-white font-mono text-xs flex items-center gap-2 border border-white/10">
@@ -358,8 +358,8 @@ export default function AboutPage() {
             <div className="lg:col-span-6 grid grid-cols-2 gap-4">
               <div className="flex flex-col gap-4">
                 <div
-                  className="rounded-2xl overflow-hidden h-64 bg-cover bg-center shadow-xl border border-white/5"
-                  style={{ backgroundImage: "url('/images/about/cad-blueprint-lab.jpg')" }}
+                  className="rounded-2xl overflow-hidden aspect-square bg-cover bg-center shadow-xl border border-white/5"
+                  style={{ backgroundImage: "url('/images/quadbeam/quadbeam-pro-07-power-and-versatility.jpg')" }}
                 />
                 <div className="p-6 rounded-2xl bg-surface-container-low shadow-lg flex flex-col gap-1 border border-white/5">
                   <span className="font-mono text-xs text-primary font-bold">CAD SCHEMATIC REF: 44-X</span>
@@ -377,8 +377,8 @@ export default function AboutPage() {
                   </span>
                 </div>
                 <div
-                  className="rounded-2xl overflow-hidden h-72 bg-cover bg-center shadow-xl border border-white/5"
-                  style={{ backgroundImage: "url('/images/about/founders-workshop.jpg')" }}
+                  className="rounded-2xl overflow-hidden aspect-square bg-cover bg-center shadow-xl border border-white/5"
+                  style={{ backgroundImage: "url('/images/quadbeam/quadbeam-pro-06-use-cases.jpg')" }}
                 />
               </div>
             </div>
@@ -472,10 +472,9 @@ export default function AboutPage() {
           {/* Testimonial Pod */}
           <div className="p-8 rounded-2xl bg-surface-container flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl border border-white/5">
             <div className="flex items-center gap-4">
-              <div
-                className="w-14 h-14 rounded-full bg-cover bg-center shrink-0 border border-white/10"
-                style={{ backgroundImage: "url('/images/about/director-marcus-thorne.jpg')" }}
-              />
+              <div className="w-14 h-14 rounded-full bg-surface-container-highest shrink-0 border border-white/10 flex items-center justify-center text-primary font-bold text-sm">
+                MT
+              </div>
               <div>
                 <div className="font-bold text-base text-white">
                   &ldquo;The QuadBeam Pro changed our entire lighting package.&rdquo;

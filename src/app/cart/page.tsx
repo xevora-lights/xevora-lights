@@ -424,7 +424,7 @@ function CartContent() {
                   <div className="flex items-start sm:items-center gap-4 min-w-0 w-full sm:w-auto">
                     <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl bg-surface-container-highest shrink-0 overflow-hidden relative border border-white/5">
                       <Image
-                        src={item.image || "/images/product/hero-main.jpg"}
+                        src={item.image || "/images/quadbeam/quadbeam-pro-01-main.jpg"}
                         alt={item.name}
                         fill
                         sizes="(max-width: 640px) 80px, 96px"
@@ -854,7 +854,7 @@ function CartContent() {
                         <div className="flex items-center gap-3 min-w-0">
                           <div className="w-10 h-10 rounded-lg bg-surface-container-highest shrink-0 overflow-hidden relative border border-white/5">
                             <Image
-                              src={item.image || "/images/product/hero-main.jpg"}
+                              src={item.image || "/images/quadbeam/quadbeam-pro-01-main.jpg"}
                               alt={item.name}
                               fill
                               sizes="40px"

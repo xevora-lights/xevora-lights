@@ -42,7 +42,7 @@ const DEFAULT_PRODUCT = {
   price: 7499,
   mrp: 10999,
   discount: 32,
-  image: "/images/landing/quadbeam-pro.jpg",
+  image: "/images/quadbeam/quadbeam-pro-01-main.jpg",
   stock: 18,
   rating: 4.9,
   numReviews: 341,
@@ -99,6 +99,10 @@ const DEFAULT_REELS = [
   },
 ];
 
+// The creator reels in the admin panel still use old template videos and
+// G-Flash pictures, so the section stays hidden until real videos are added.
+const SHOW_REELS = false;
+
 export default function Home() {
   const router = useRouter();
   const addItem = useCartStore((state) => state.addItem);
@@ -138,12 +142,15 @@ export default function Home() {
           // model still assigned to slot 1 in the admin never shows here.
           const featured = res.data.slot2 || res.data.slot1;
           if (featured) {
+            // Price, stock and ratings come from the admin panel. The name, photo and
+            // bullet points stay as set above so they match the product page (the
+            // database still holds the old G-Flash name, photo and specs).
             setProduct(prev => ({
               ...prev,
               ...featured,
-              specBullets: (featured.specBullets && featured.specBullets.length > 0)
-                ? featured.specBullets
-                : prev.specBullets
+              name: prev.name,
+              image: prev.image,
+              specBullets: prev.specBullets,
             }));
             if (featured.price) setHeroStartingPrice(featured.price);
             if (featured.mrp) setHeroStartingMrp(featured.mrp);
@@ -490,11 +497,11 @@ export default function Home() {
               <div className="rounded-3xl bg-surface-container p-6 sm:p-8 flex flex-col justify-between gap-8 relative shadow-[0_16px_48px_rgba(229,26,52,0.18)] border border-primary-container/30">
                 
                 <div className="flex flex-col gap-6">
-                  <div className="h-64 sm:h-72 rounded-2xl bg-surface-container-lowest overflow-hidden relative border border-white/10 group">
+                  <div className="aspect-square rounded-2xl bg-white overflow-hidden relative border border-white/10">
                     <img
                       src={product.image}
                       alt={product.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-contain"
                     />
                     <div className="absolute top-4 left-4 px-3 py-1 rounded bg-primary-container text-white text-xs uppercase font-bold tracking-wider shadow-[0_0_12px_rgba(229,26,52,0.6)]">
                       {product.slotLabel}
@@ -591,6 +598,7 @@ export default function Home() {
       </section>
 
       {/* ── 6. WATCH IT IN ACTION (CREATOR REELS) ────────────────────────── */}
+      {SHOW_REELS && (
       <section className="w-full bg-surface py-20 border-b border-white/5" id="reels">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 flex flex-col gap-10">
           
@@ -687,6 +695,7 @@ export default function Home() {
 
         </div>
       </section>
+      )}
 
       {/* ── Expanded Reel Modal Viewer (Fullscreen HUD Player) ── */}
       {selectedReelModal && (
@@ -831,9 +840,10 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 rounded-3xl bg-surface-container overflow-hidden border border-white/10 shadow-xl group">
               <img
-                src="/images/landing/gobo-scenarios.jpg"
-                alt="The 20 gobo patterns included with the QuadBeam Pro, laid out on a dark surface"
-                className="w-full aspect-[4/3] object-cover group-hover:scale-102 transition-transform duration-500"
+                src="/images/quadbeam/quadbeam-pro-03-20-filters.jpg"
+                alt="The 20 gobo filter patterns included with the QuadBeam Pro"
+                loading="lazy"
+                className="w-full aspect-square object-cover"
               />
             </div>
             <div className="lg:col-span-6 flex flex-col gap-5">
@@ -905,9 +915,10 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 rounded-3xl bg-surface-container overflow-hidden border border-white/10 shadow-xl group">
               <img
-                src="/images/landing/box-contents.jpg"
-                alt="What is in the box: the QuadBeam Pro with gobo holder and 20 gobo patterns"
-                className="w-full aspect-[4/3] object-cover group-hover:scale-102 transition-transform duration-500"
+                src="/images/quadbeam/quadbeam-pro-02-specs-and-package.jpg"
+                alt="QuadBeam Pro key specs and package contents"
+                loading="lazy"
+                className="w-full aspect-square object-cover"
               />
             </div>
             <div className="lg:col-span-6 flex flex-col gap-5">
@@ -967,9 +978,10 @@ export default function Home() {
             </div>
             <div className="lg:col-span-6 order-1 lg:order-2 rounded-3xl bg-surface-container overflow-hidden border border-white/10 shadow-xl group">
               <img
-                src="/images/landing/beam-power-30w.jpg"
-                alt="The Xevora QuadBeam Pro on a stand projecting a gobo pattern onto a wall"
-                className="w-full aspect-[4/3] object-cover group-hover:scale-102 transition-transform duration-500"
+                src="/images/quadbeam/quadbeam-pro-04-4-colours.jpg"
+                alt="The QuadBeam Pro lighting a model in white, green, yellow and red"
+                loading="lazy"
+                className="w-full aspect-square object-cover"
               />
             </div>
           </div>

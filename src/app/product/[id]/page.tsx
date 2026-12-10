@@ -117,7 +117,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
   const discountPercent = Math.round(((unitMrp - unitPrice) / unitMrp) * 100);
   const totalPrice = unitPrice * quantity;
 
-  // Gallery items: the 9 listing images first, then real product photos
+  // Gallery items: the 9 listing images first, then the in-hand and gobo photos
   const galleryImages = [
     {
       src: MAIN_IMAGE,
@@ -184,12 +184,6 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
       tag: "GOBO",
       label: "Real gobo projection",
       alt: "The QuadBeam Pro on a stand projecting a gobo pattern onto a wall",
-    },
-    {
-      src: "/images/product/thumb-usb-side.jpg",
-      tag: "DETAILS",
-      label: "Close-up details",
-      alt: "Close-ups of the Xevora head, power button, USB port and grip rings",
     },
   ];
 
@@ -270,8 +264,6 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
       title: "“The optical sharpness of the GOBOs is unbelievable.”",
       content:
         "“I swapped out my bulky Aputure spotlight adapter for the QuadBeam Pro on a high-end commercial. The edge sharpness with zero chromatic fringing cut our setup time in half. USB-C 65W charging via powerbank saved our night shoot.”",
-      btsImg: "/images/product/review-bts-fx6.jpg",
-      btsCaption: "BTS STILL: SONY FX6 LOADOUT",
       author: "Marcus Kane",
       role: "Commercial DP • Pro Master Kit",
       initials: "MK",
@@ -282,8 +274,6 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
       title: "“Silent cooling fan makes sound recording effortless.”",
       content:
         "“Normally small 30W lights sound like screaming jet engines. Xevora did magic with the hydro-bearing thermal chassis. We had a shotgun mic 12 inches away and zero noise entered the track. Absolutely revolutionary build quality.”",
-      btsImg: "/images/product/review-bts-portrait.jpg",
-      btsCaption: "BTS STILL: PORTRAIT SESSION",
       author: "Sarah Lindqvist",
       role: "Fashion Photographer • Cinema Duo Kit",
       initials: "SL",
@@ -294,8 +284,6 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
       title: "“Fits directly onto my travel camera cage rig.”",
       content:
         "“The 1/4-inch mount and Arca-Swiss plate compatibility means I don't have to bring heavy C-stands when doing documentary work abroad. It clamps onto my rig or a mini Gorillapod. The 9,450 lux output punches right through ambient daylight.”",
-      btsImg: "/images/product/review-bts-cage.jpg",
-      btsCaption: "BTS STILL: RUN-AND-GUN CAGE",
       author: "Daisuke Ryotaro",
       role: "Indie Filmmaker • Pro Master Kit",
       initials: "DR",
@@ -852,20 +840,6 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                     </p>
                   </div>
 
-                  {/* BTS Photo Attachment */}
-                  <div className="w-full h-36 rounded-xl overflow-hidden relative group border border-white/10">
-                    <Image
-                      src={rev.btsImg}
-                      alt={rev.btsCaption}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover group-hover:scale-105 transition-transform"
-                    />
-                    <span className="absolute bottom-2 left-2 bg-surface-container-lowest/85 backdrop-blur-xs text-white px-2 py-0.5 rounded text-[11px] font-semibold border border-white/10">
-                      {rev.btsCaption}
-                    </span>
-                  </div>
-
                   {/* Reviewer Details */}
                   <div className="flex items-center gap-3 pt-2 border-t border-white/5">
                     <div className="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-primary font-bold text-xs border border-white/10">
@@ -931,7 +905,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
           <div className="hidden sm:flex items-center gap-4">
             <div className="w-12 h-12 rounded-xl bg-surface-container-low overflow-hidden relative border border-white/10 shrink-0">
               <Image
-                src="/images/product/hero-main.jpg"
+                src={MAIN_IMAGE}
                 alt="Xevora QuadBeam Pro"
                 fill
                 sizes="48px"

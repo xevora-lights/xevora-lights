@@ -243,7 +243,7 @@ export default function ContactPage() {
               <div className="rounded-2xl overflow-hidden bg-surface-container relative shadow-2xl border border-white/10 group">
                 <div
                   className="h-56 w-full bg-cover bg-center group-hover:scale-102 transition-transform duration-500"
-                  style={{ backgroundImage: "url('/images/support/optical-calibration.jpg')" }}
+                  style={{ backgroundImage: "url('/images/product/thumb-studio.jpg')" }}
                 />
                 <div className="p-6 bg-surface-container flex flex-col gap-2 border-t border-white/5">
                   <div className="flex items-center justify-between">
