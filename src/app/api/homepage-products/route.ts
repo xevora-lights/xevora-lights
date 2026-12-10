@@ -111,8 +111,8 @@ export async function GET() {
 
     let heroMedia = {
       mediaUrl: "/images/landing/hero-gflash.jpg",
-      tag1: "TYPE-C FAST CHARGING",
-      tag2: "CNC AEROSPACE CHASSIS",
+      tag1: "USB TYPE-C CHARGING",
+      tag2: "ALUMINIUM ALLOY BODY",
     };
 
     if (heroMediaSetting.length > 0 && heroMediaSetting[0].value) {

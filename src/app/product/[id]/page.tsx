@@ -35,6 +35,8 @@ interface ProductPageProps {
   params: Promise<{ id: string }>;
 }
 
+const MAIN_IMAGE = "/images/quadbeam/quadbeam-pro-01-main.jpg";
+
 export default function ProductDetailPage({ params }: ProductPageProps) {
   const { id } = use(params);
   const router = useRouter();
@@ -47,13 +49,6 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
       router.replace("/product/15", { scroll: false });
     }
   }, [id, router]);
-
-  // Finish / Colorway selection
-  const [finish, setFinish] = useState<"Stealth Matte Black" | "Titanium Slate Grey">("Stealth Matte Black");
-
-  // Optical Kit Bundle selection
-  type BundleType = "Solo Creator Kit" | "Pro Master Kit" | "Cinema Duo Kit";
-  const [bundle, setBundle] = useState<BundleType>("Pro Master Kit");
 
   // Quantity stepper
   const [quantity, setQuantity] = useState<number>(1);
@@ -116,63 +111,84 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
     }, 3500);
   };
 
-  // Pricing calculations
-  const basePrice = 7499;
-  const mrpPrice = 10999;
-  const bundleAddon = bundle === "Solo Creator Kit" ? 0 : bundle === "Pro Master Kit" ? 1999 : 6999;
-  const unitPrice = basePrice + bundleAddon;
-  const unitMrp = mrpPrice + bundleAddon;
+  // Pricing: one product, one price (no kits or colour options)
+  const unitPrice = 7499;
+  const unitMrp = 10999;
+  const discountPercent = Math.round(((unitMrp - unitPrice) / unitMrp) * 100);
   const totalPrice = unitPrice * quantity;
-  const totalSavings = (unitMrp - unitPrice) * quantity;
 
-  // Gallery items
+  // Gallery items: the 9 listing images first, then real product photos
   const galleryImages = [
     {
-      src: "/images/product/hero-main.jpg",
+      src: MAIN_IMAGE,
       tag: "PRODUCT",
-      label: "Xevora QuadBeam Pro",
-      alt: "The Xevora QuadBeam Pro on a dark studio background",
+      label: "QuadBeam Pro with 20 gobo filters",
+      alt: "The Xevora QuadBeam Pro with its silicone filter holder and 20 gobo filters",
     },
     {
-      src: "/images/product/thumb-studio.jpg",
-      tag: "GOBO",
-      label: "Real Gobo Projection",
-      alt: "The QuadBeam Pro on a stand projecting a gobo pattern onto a wall",
-    },
-    {
-      src: "/images/product/thumb-profile.jpg",
-      tag: "FEATURES",
-      label: "Holder, Button & Mount",
-      alt: "QuadBeam Pro features: gobo holder, aluminium body, power button and mounting plate",
-    },
-    {
-      src: "/images/product/thumb-features-usb.jpg",
-      tag: "USB",
-      label: "Charge & Power Bank",
-      alt: "QuadBeam Pro features: gobo holder, grip rings, Xevora head and USB port",
-    },
-    {
-      src: "/images/product/thumb-kit-knolling.jpg",
+      src: "/images/quadbeam/quadbeam-pro-02-specs-and-package.jpg",
       tag: "IN THE BOX",
-      label: "Light, Holder & 20 Gobos",
-      alt: "What is in the box: the QuadBeam Pro with gobo holder and 20 gobo patterns",
+      label: "Key specs and package contents",
+      alt: "QuadBeam Pro specs (30W white laser LED, 10,000 mAh battery, about 7 hours runtime) and package contents",
     },
     {
-      src: "/images/product/thumb-gobos.jpg",
-      tag: "20 GOBOS",
-      label: "20 Gobo Patterns",
-      alt: "The 20 gobo patterns included with the QuadBeam Pro",
+      src: "/images/quadbeam/quadbeam-pro-03-20-filters.jpg",
+      tag: "20 FILTERS",
+      label: "20 creative gobo filters",
+      alt: "The 20 gobo filter patterns included with the QuadBeam Pro",
+    },
+    {
+      src: "/images/quadbeam/quadbeam-pro-04-4-colours.jpg",
+      tag: "4 COLOURS",
+      label: "White, green, yellow and red light",
+      alt: "The QuadBeam Pro lighting a model in white, green, yellow and red",
+    },
+    {
+      src: "/images/quadbeam/quadbeam-pro-05-zoom.jpg",
+      tag: "ZOOM",
+      label: "Telescopic zoom: wide floodlight to focused beam",
+      alt: "Adjustable telescopic zoom: pull the lens forward to go from a wide beam to a focused beam",
+    },
+    {
+      src: "/images/quadbeam/quadbeam-pro-06-use-cases.jpg",
+      tag: "USES",
+      label: "Parties, photoshoots, vlogging and more",
+      alt: "The QuadBeam Pro used for party lighting, photoshoots, photography, vlogging, spotlights and content creation",
+    },
+    {
+      src: "/images/quadbeam/quadbeam-pro-07-power-and-versatility.jpg",
+      tag: "FEATURES",
+      label: "Power bank, compact size, aluminium body",
+      alt: "QuadBeam Pro features: 30W white laser LED, compact design, power bank function and aluminium alloy body",
+    },
+    {
+      src: "/images/quadbeam/quadbeam-pro-08-tripod-mounting.jpg",
+      tag: "MOUNT",
+      label: "Fits standard tripods (tripod not included)",
+      alt: "The QuadBeam Pro on a tripod using its universal mounting point",
+    },
+    {
+      src: "/images/quadbeam/quadbeam-pro-09-comparison.jpg",
+      tag: "COMPARE",
+      label: "QuadBeam Pro vs other flashlights",
+      alt: "Chart comparing QuadBeam Pro features with other flashlights",
     },
     {
       src: "/images/product/thumb-in-hand.jpg",
       tag: "IN HAND",
-      label: "Fits in One Hand",
+      label: "Fits in one hand",
       alt: "The QuadBeam Pro held in one hand",
+    },
+    {
+      src: "/images/product/thumb-studio.jpg",
+      tag: "GOBO",
+      label: "Real gobo projection",
+      alt: "The QuadBeam Pro on a stand projecting a gobo pattern onto a wall",
     },
     {
       src: "/images/product/thumb-usb-side.jpg",
       tag: "DETAILS",
-      label: "Close-up Details",
+      label: "Close-up details",
       alt: "Close-ups of the Xevora head, power button, USB port and grip rings",
     },
   ];
@@ -180,22 +196,21 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
   // Cart operations
   const handleAddToCart = () => {
     const activeProductId = 15;
-    const variantId = (1500) + (bundle === "Pro Master Kit" ? 1 : bundle === "Cinema Duo Kit" ? 2 : 0);
     const productName = "Xevora QuadBeam Pro";
 
     addItem({
-      id: `${activeProductId}-${bundle}-${finish}`,
+      id: `${activeProductId}-standard-black`,
       productId: activeProductId,
       name: productName,
       price: unitPrice,
-      size: `${bundle} (${finish})`,
-      color: finish,
+      size: "Standard Edition",
+      color: "Black",
       quantity: quantity,
-      image: galleryImages[currentImgIdx]?.src || "/images/product/hero-main.jpg",
-      variationId: variantId,
+      image: MAIN_IMAGE,
+      variationId: 1,
     });
 
-    showToast(`Added ${quantity}x ${productName} (${bundle}) to Cart`);
+    showToast(`Added ${quantity}x ${productName} to Cart`);
   };
 
   const handleInstantBuy = () => {
@@ -203,39 +218,49 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
     router.push("/cart");
   };
 
-  // What's In The Box items
+  // What's In The Box items (matches the package contents image)
   const boxItems = [
-    {
-      title: "QuadBeam Pro Spotlight",
-      desc: "1x Optical Unit",
-      img: "/images/product/box-spotlight.jpg",
-    },
-    {
-      title: "GOBO Stencil Pack",
-      desc: "20x Stainless Discs",
-      img: "/images/product/box-gobo-pack.jpg",
-    },
-    {
-      title: "Silicone Grid",
-      desc: "1x 30° Honeycomb",
-      img: "/images/product/box-silicone-grid.jpg",
-    },
-    {
-      title: "Studio Mini Tripod",
-      desc: "1x Ball-Head Mount",
-      img: "/images/product/box-tripod.jpg",
-    },
-    {
-      title: "Magnetic Gels",
-      desc: "8x Diffusion Filters",
-      img: "/images/product/box-magnetic-gels.jpg",
-    },
-    {
-      title: "Hard Travel Case",
-      desc: "1x EVA Molded Armor",
-      img: "/images/product/box-hard-case.jpg",
-    },
+    { title: "QuadBeam Pro Flashlight", desc: "30W white laser LED, 10,000 mAh built-in battery" },
+    { title: "20 Gobo Filters", desc: "Window, heart, dot, line and more patterns" },
+    { title: "Silicone Filter Holder", desc: "Fits over the front and holds a gobo filter" },
+    { title: "USB Type-C Cable", desc: "For charging the light" },
+    { title: "Safety Lanyard", desc: "For a secure grip on the go" },
+    { title: "Instruction Manual", desc: "Setup and safety guide" },
   ];
+
+  // Key specs shown as large tiles
+  const keySpecs = [
+    { label: "LIGHT SOURCE", icon: Sun, value: "30W", note: "WHITE LASER LED" },
+    { label: "COLOUR ACCURACY", icon: Palette, value: "CRI 96", note: "TRUE-TO-LIFE COLOURS" },
+    { label: "BEAM", icon: Sliders, value: "Zoom", note: "WIDE FLOOD TO FOCUSED BEAM" },
+    { label: "BATTERY", icon: BatteryCharging, value: "7+ hrs", note: "10,000 MAH BUILT-IN" },
+  ];
+
+  // Full specification rows for each tab
+  const specRows: Record<"optics" | "power" | "build", { label: string; value: string }[]> = {
+    optics: [
+      { label: "Light Source", value: "30W white laser LED" },
+      { label: "Colour Modes", value: "4 — white, green, yellow, red" },
+      { label: "Colour Accuracy", value: "CRI 96" },
+      { label: "Lens", value: "Optical convex lens" },
+      { label: "Zoom", value: "Telescopic — wide flood to focused beam" },
+      { label: "Gobo Effects", value: "20 filters + silicone filter holder" },
+    ],
+    power: [
+      { label: "Battery", value: "10,000 mAh, built-in" },
+      { label: "Runtime", value: "7+ hours" },
+      { label: "Charging", value: "USB Type-C" },
+      { label: "Power Bank", value: "Charges your phone and other devices" },
+      { label: "Battery Display", value: "Built-in digital display" },
+    ],
+    build: [
+      { label: "Body", value: "Durable aluminium alloy" },
+      { label: "Water Resistance", value: "Splash resistant (everyday splashes)" },
+      { label: "Mounting", value: "Universal mount, fits standard tripods (not included)" },
+      { label: "Switch", value: "Tactical switch" },
+      { label: "Size", value: "Compact, fits in a camera bag" },
+    ],
+  };
 
   // Creator Reviews with BTS Stills
   const reviews = [
@@ -306,67 +331,52 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
           
           {/* Left Column: Media Gallery (7 Cols) */}
           <div className="lg:col-span-7 flex flex-col gap-4">
-            {/* Main Interactive Frame with HUD */}
-            <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-surface-container-lowest shadow-2xl flex items-center justify-center group border border-white/5">
+            {/* Main Image: square so the listing images show in full; click to enlarge */}
+            <button
+              type="button"
+              onClick={() => setIsZoomModalOpen(true)}
+              aria-label={`Enlarge image: ${galleryImages[currentImgIdx]?.label}`}
+              className="relative block w-full aspect-square rounded-2xl overflow-hidden bg-surface-container-lowest shadow-2xl border border-white/5 cursor-zoom-in"
+            >
               <Image
-                src={galleryImages[currentImgIdx]?.src || "/images/product/hero-main.jpg"}
-                alt={galleryImages[currentImgIdx]?.alt || "Xevora QuadBeam Pro Spotlight"}
+                src={galleryImages[currentImgIdx]?.src || MAIN_IMAGE}
+                alt={galleryImages[currentImgIdx]?.alt || "Xevora QuadBeam Pro"}
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                className="object-contain"
               />
+            </button>
 
-              {/* Tactical Viewport Badges */}
-              <div className="absolute top-4 left-4 flex flex-col gap-1.5 pointer-events-none">
-                <span className="px-3 py-1 rounded bg-surface-container-highest/80 backdrop-blur-md text-[11px] text-white uppercase tracking-widest border border-white/10">
-                  OPTICAL APERTURE f/1.4
+            {/* Caption: position, label and enlarge */}
+            <div className="flex items-center justify-between gap-3 text-xs text-secondary">
+              <span className="truncate">
+                <span className="font-bold text-white">
+                  {String(currentImgIdx + 1).padStart(2, "0")} / {String(galleryImages.length).padStart(2, "0")}
                 </span>
-                <span className="px-3 py-1 rounded bg-primary-container text-white text-[11px] font-bold w-fit uppercase shadow-sm">
-                  30W High-Output PRO
-                </span>
-              </div>
-
-              {/* Action Buttons Top Right */}
-              <div className="absolute top-4 right-4 flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setIsZoomModalOpen(true)}
-                  aria-label="Enlarge image"
-                  className="p-2.5 rounded-xl bg-surface/80 backdrop-blur-md text-white hover:text-primary hover:bg-surface-container-high transition-all shadow-md border border-white/10"
-                >
-                  <ZoomIn className="w-4 h-4" />
-                </button>
-              </div>
-
-              {/* Bottom Telemetry HUD Bar */}
-              <div className="absolute bottom-4 left-4 right-4 p-3 rounded-xl bg-surface-container-lowest/85 backdrop-blur-md flex items-center justify-between text-secondary text-xs pointer-events-none border border-white/10">
-                <div className="flex items-center gap-3">
-                  <span className="flex items-center gap-1.5 text-primary font-semibold">
-                    <span className="h-2 w-2 rounded-full bg-primary-container animate-pulse" />
-                    ACTIVE EMITTER
-                  </span>
-                  <span className="hidden sm:inline text-secondary/70">•</span>
-                  <span className="hidden sm:inline">
-                    BEAM: 15°–60° STEPLESS
-                  </span>
-                </div>
-                <div className="font-bold text-white tracking-wider">
-                  FRAME 0{currentImgIdx + 1} / 0{galleryImages.length}
-                </div>
-              </div>
+                <span className="mx-2 text-secondary/60">•</span>
+                {galleryImages[currentImgIdx]?.label}
+              </span>
+              <button
+                type="button"
+                onClick={() => setIsZoomModalOpen(true)}
+                className="flex items-center gap-1.5 shrink-0 text-white hover:text-primary transition-colors"
+              >
+                <ZoomIn className="w-4 h-4" />
+                <span>Enlarge</span>
+              </button>
             </div>
 
-            {/* Thumbnail Carousel Strip */}
-            <div className="grid grid-cols-4 gap-3">
+            {/* Thumbnail Strip */}
+            <div className="grid grid-cols-4 sm:grid-cols-6 gap-3">
               {galleryImages.map((img, idx) => {
                 const isActive = currentImgIdx === idx;
                 return (
                   <button
-                    key={idx}
+                    key={img.src}
                     type="button"
                     onClick={() => setCurrentImgIdx(idx)}
-                    className={`relative rounded-xl overflow-hidden aspect-video bg-surface-container-low transition-all p-0.5 border ${
+                    className={`relative rounded-xl overflow-hidden aspect-square bg-surface-container-low transition-all p-0.5 border ${
                       isActive
                         ? "border-primary-container shadow-[0_0_12px_rgba(229,26,52,0.4)]"
                         : "border-white/5 hover:border-white/20"
@@ -381,7 +391,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                         className="object-cover"
                       />
                     </div>
-                    <span className="absolute bottom-1 right-1 text-[11px] text-white bg-surface-container-lowest/80 backdrop-blur-xs px-1.5 py-0.5 rounded">
+                    <span className="hidden sm:block absolute bottom-1 right-1 text-[10px] text-white bg-surface-container-lowest/80 backdrop-blur-xs px-1.5 py-0.5 rounded">
                       {img.tag}
                     </span>
                   </button>
@@ -389,25 +399,25 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
               })}
             </div>
 
-            {/* Secondary Visual Teaser: Dual Aspheric Glass Optics */}
+            {/* Feature Teaser: zoom, colours and CRI */}
             <div className="p-6 rounded-2xl bg-surface-container-low mt-2 flex flex-col sm:flex-row items-center justify-between gap-6 border border-white/5">
               <div className="flex items-center gap-4">
                 <div className="p-3 rounded-xl bg-surface-container-high text-primary border border-white/5">
                   <Sparkles className="w-6 h-6 text-primary-container" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-base text-white">Dual Aspheric Glass Optics</h4>
+                  <h4 className="font-bold text-base text-white">Telescopic Zoom &amp; 4 Colour Modes</h4>
                   <p className="text-xs sm:text-sm text-secondary">
-                    Zero chromatic aberration at edge boundaries. Razor-sharp GOBO projection.
+                    Pull the lens forward to go from a wide floodlight to a focused beam, in white, green, yellow or red.
                   </p>
                 </div>
               </div>
               <div className="text-right shrink-0">
                 <div className="text-2xl font-bold text-primary">
-                  9,450
+                  CRI 96
                 </div>
                 <div className="text-[11px] text-secondary tracking-widest">
-                  LUX @ 1.0M
+                  TRUE-TO-LIFE COLOURS
                 </div>
               </div>
             </div>
@@ -460,7 +470,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                   </span>
                 </div>
                 <span className="text-xs text-primary font-bold uppercase tracking-wider block mt-1">
-                  Save ₹{(unitMrp - unitPrice).toLocaleString("en-IN")} (25% OFF Series Launch)
+                  Save ₹{(unitMrp - unitPrice).toLocaleString("en-IN")} ({discountPercent}% OFF Launch Price)
                 </span>
               </div>
               <div className="text-right">
@@ -473,143 +483,27 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
               </div>
             </div>
 
-            {/* Selector 1: Finish & Colorway */}
-            <div className="flex flex-col gap-2.5">
-              <div className="flex justify-between items-center">
-                <span className="text-xs font-bold text-white uppercase tracking-wider">
-                  1. Chassis Finish
-                </span>
-                <span className="text-xs text-secondary">{finish}</span>
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                <button
-                  type="button"
-                  onClick={() => setFinish("Stealth Matte Black")}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all border ${
-                    finish === "Stealth Matte Black"
-                      ? "bg-surface-container-high text-white border-primary-container"
-                      : "bg-surface-container text-secondary hover:text-white border-white/5"
-                  }`}
-                >
-                  <span className="h-4 w-4 rounded-full bg-[#111115] border border-white/30 shrink-0" />
-                  <span className="text-xs sm:text-sm font-semibold">Stealth Matte Black</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setFinish("Titanium Slate Grey")}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all border ${
-                    finish === "Titanium Slate Grey"
-                      ? "bg-surface-container-high text-white border-primary-container"
-                      : "bg-surface-container text-secondary hover:text-white border-white/5"
-                  }`}
-                >
-                  <span className="h-4 w-4 rounded-full bg-[#52525e] border border-white/30 shrink-0" />
-                  <span className="text-xs sm:text-sm font-semibold">Titanium Slate Grey</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Selector 2: Creator Kit Bundles */}
-            <div className="flex flex-col gap-2.5">
-              <div className="flex justify-between items-center">
-                <span className="text-xs font-bold text-white uppercase tracking-wider">
-                  2. Optical Kit Bundle
-                </span>
-                <span className="text-xs text-primary font-semibold">
-                  {bundleAddon === 0 ? "Included (+₹0)" : `+₹${bundleAddon.toLocaleString("en-IN")}`}
+            {/* Colour & What You Get (single product, no kits or colour options) */}
+            <div className="flex flex-col gap-3 p-4 rounded-2xl bg-surface-container-low border border-white/5">
+              <div className="flex items-center justify-between gap-3 text-xs">
+                <span className="font-bold text-white uppercase tracking-wider">Colour</span>
+                <span className="flex items-center gap-2 text-secondary">
+                  <span className="h-3.5 w-3.5 rounded-full bg-[#111115] border border-primary-container shrink-0" />
+                  Black with red accents
                 </span>
               </div>
-              <div className="flex flex-col gap-2.5">
-                {/* Solo Kit */}
-                <label
-                  onClick={() => setBundle("Solo Creator Kit")}
-                  className={`flex items-start justify-between p-3.5 rounded-xl cursor-pointer transition-all border ${
-                    bundle === "Solo Creator Kit"
-                      ? "bg-surface-container-high border-primary-container"
-                      : "bg-surface-container border-white/5 hover:border-white/20"
-                  }`}
-                >
-                  <div className="flex items-start gap-3">
-                    <input
-                      type="radio"
-                      name="bundle"
-                      checked={bundle === "Solo Creator Kit"}
-                      onChange={() => setBundle("Solo Creator Kit")}
-                      className="accent-primary-container mt-1"
-                    />
-                    <div>
-                      <div className="font-bold text-sm text-white">Solo Creator Kit</div>
-                      <div className="text-xs text-secondary mt-0.5">
-                        Spotlight unit, standard optical snoot, 6 stencil GOBOs, USB-C 100W cable
-                      </div>
-                    </div>
-                  </div>
-                  <span className="text-xs text-secondary shrink-0 ml-2">+₹0</span>
-                </label>
-
-                {/* Pro Master Kit (Recommended) */}
-                <label
-                  onClick={() => setBundle("Pro Master Kit")}
-                  className={`flex items-start justify-between p-3.5 rounded-xl cursor-pointer transition-all shadow-md border ${
-                    bundle === "Pro Master Kit"
-                      ? "bg-gradient-to-r from-surface-container-high to-surface-container-highest border-primary-container"
-                      : "bg-surface-container border-white/5 hover:border-white/20"
-                  }`}
-                >
-                  <div className="flex items-start gap-3">
-                    <input
-                      type="radio"
-                      name="bundle"
-                      checked={bundle === "Pro Master Kit"}
-                      onChange={() => setBundle("Pro Master Kit")}
-                      className="accent-primary-container mt-1"
-                    />
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="font-bold text-sm text-white">Pro Master Kit</span>
-                        <span className="px-1.5 py-0.5 rounded bg-primary-container text-white text-[11px] font-bold">
-                          MOST POPULAR
-                        </span>
-                      </div>
-                      <div className="text-xs text-secondary mt-0.5">
-                        Includes 20 GOBOs, Honeycomb Grid, 3-Leg Desk Tripod, Magnetic Filters &amp; Hard Case
-                      </div>
-                    </div>
-                  </div>
-                  <span className="text-xs text-primary font-bold shrink-0 ml-2">
-                    +₹1,999
-                  </span>
-                </label>
-
-                {/* Cinema Duo Kit */}
-                <label
-                  onClick={() => setBundle("Cinema Duo Kit")}
-                  className={`flex items-start justify-between p-3.5 rounded-xl cursor-pointer transition-all border ${
-                    bundle === "Cinema Duo Kit"
-                      ? "bg-surface-container-high border-primary-container"
-                      : "bg-surface-container border-white/5 hover:border-white/20"
-                  }`}
-                >
-                  <div className="flex items-start gap-3">
-                    <input
-                      type="radio"
-                      name="bundle"
-                      checked={bundle === "Cinema Duo Kit"}
-                      onChange={() => setBundle("Cinema Duo Kit")}
-                      className="accent-primary-container mt-1"
-                    />
-                    <div>
-                      <div className="font-bold text-sm text-white">Cinema Duo Kit</div>
-                      <div className="text-xs text-secondary mt-0.5">
-                        2x QuadBeam Pro Spotlights + Dual Studio Flight Case + Complete Master GOBO Library
-                      </div>
-                    </div>
-                  </div>
-                  <span className="text-xs text-secondary shrink-0 ml-2">
-                    +₹6,999
-                  </span>
-                </label>
+              <div className="border-t border-white/5 pt-3">
+                <span className="text-xs font-bold text-white uppercase tracking-wider block mb-2">
+                  In the box
+                </span>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-xs text-secondary">
+                  {boxItems.map((item) => (
+                    <li key={item.title} className="flex items-center gap-2">
+                      <Check className="w-3.5 h-3.5 text-primary shrink-0" />
+                      <span>{item.title}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
 
@@ -688,105 +582,64 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
         </div>
       </section>
 
-      {/* ── SECTION 3: TECHNICAL BENCHMARKS (Bento Architecture) ────────── */}
+      {/* ── SECTION 2B: AT-A-GLANCE INFOGRAPHIC (phones only) ──────────── */}
+      <section className="lg:hidden w-full max-w-[1360px] mx-auto px-4 sm:px-6 pb-16">
+        <div className="flex flex-col gap-2 mb-6">
+          <div className="text-xs text-primary uppercase tracking-widest font-semibold">
+            // AT A GLANCE
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+            Every Feature in One Look
+          </h2>
+        </div>
+        <Image
+          src="/images/quadbeam/quadbeam-pro-10-tall-infographic.jpg"
+          alt="QuadBeam Pro features: 30W white laser LED, aluminium alloy body, compact design, digital battery display, splash resistance, white, green, yellow and red light, tactical switch and optical convex lens"
+          width={650}
+          height={1600}
+          sizes="100vw"
+          className="w-full max-w-md mx-auto h-auto rounded-2xl border border-white/10 shadow-xl"
+        />
+      </section>
+
+      {/* ── SECTION 3: KEY SPECS ─────────────────────────────────────────── */}
       <section className="w-full bg-surface-container-lowest py-20 border-t border-white/5">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 flex flex-col gap-12">
-          
+
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <div className="text-xs text-primary uppercase tracking-widest font-semibold mb-2">
-                // LABORATORY BENCHMARKS
+                // KEY SPECS
               </div>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
-                Cinematic Optical Precision
+                Built for Creators
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-secondary max-w-lg leading-relaxed">
-              Engineered with multi-coated optical quartz glass and high-CRI German phosphor LED emitters for broadcast-certified chromatic accuracy.
+              A 30W white laser LED, CRI 96 colour, 4 colour modes and a 10,000 mAh built-in battery that also charges your phone.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            
-            {/* Metric 1: Output */}
-            <div className="p-6 rounded-2xl bg-surface-container-low flex flex-col justify-between gap-6 border border-white/5 shadow-md">
-              <div className="flex items-center justify-between text-secondary text-xs">
-                <span>PEAK ILLUMINANCE</span>
-                <Sun className="w-4 h-4 text-primary" />
-              </div>
-              <div>
-                <div className="text-3xl sm:text-4xl font-extrabold text-white font-mono tracking-tight">
-                  9,450
+            {keySpecs.map((spec) => (
+              <div
+                key={spec.label}
+                className="p-6 rounded-2xl bg-surface-container-low flex flex-col justify-between gap-6 border border-white/5 shadow-md"
+              >
+                <div className="flex items-center justify-between text-secondary text-xs">
+                  <span>{spec.label}</span>
+                  <spec.icon className="w-4 h-4 text-primary" />
                 </div>
-                <div className="text-xs text-primary mt-1 font-semibold">
-                  LUX @ 1 METER (15° CONE)
-                </div>
-              </div>
-              <div className="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
-                <div
-                  className="bg-primary-container h-full transition-all duration-500"
-                  style={{ width: "92%" }}
-                />
-              </div>
-            </div>
-
-            {/* Metric 2: Color Fidelity */}
-            <div className="p-6 rounded-2xl bg-surface-container-low flex flex-col justify-between gap-6 border border-white/5 shadow-md">
-              <div className="flex items-center justify-between text-secondary text-xs">
-                <span>COLOR ACCURACY</span>
-                <Palette className="w-4 h-4 text-primary" />
-              </div>
-              <div>
-                <div className="text-3xl sm:text-4xl font-extrabold text-white font-mono tracking-tight">
-                  98.4
-                </div>
-                <div className="text-xs text-primary mt-1 font-semibold">
-                  CRI / 99 TLCI BROADCAST SPEC
+                <div>
+                  <div className="text-3xl sm:text-4xl font-extrabold text-white font-mono tracking-tight">
+                    {spec.value}
+                  </div>
+                  <div className="text-xs text-primary mt-1 font-semibold">
+                    {spec.note}
+                  </div>
                 </div>
               </div>
-              <div className="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
-                <div className="bg-primary-container h-full w-[98%]" />
-              </div>
-            </div>
-
-            {/* Metric 3: Stepless Beam */}
-            <div className="p-6 rounded-2xl bg-surface-container-low flex flex-col justify-between gap-6 border border-white/5 shadow-md">
-              <div className="flex items-center justify-between text-secondary text-xs">
-                <span>ZOOM MECHANISM</span>
-                <Sliders className="w-4 h-4 text-primary" />
-              </div>
-              <div>
-                <div className="text-3xl sm:text-4xl font-extrabold text-white font-mono tracking-tight">
-                  15°–60°
-                </div>
-                <div className="text-xs text-primary mt-1 font-semibold">
-                  SMOOTH ROTARY HELICOID
-                </div>
-              </div>
-              <div className="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
-                <div className="bg-primary-container h-full w-[85%]" />
-              </div>
-            </div>
-
-            {/* Metric 4: PD Architecture */}
-            <div className="p-6 rounded-2xl bg-surface-container-low flex flex-col justify-between gap-6 border border-white/5 shadow-md">
-              <div className="flex items-center justify-between text-secondary text-xs">
-                <span>POWER DELIVERY</span>
-                <BatteryCharging className="w-4 h-4 text-primary" />
-              </div>
-              <div>
-                <div className="text-3xl sm:text-4xl font-extrabold text-white font-mono tracking-tight">
-                  65W PD
-                </div>
-                <div className="text-xs text-primary mt-1 font-semibold">
-                  TYPE-C RUNTIME OR PASS-THROUGH
-                </div>
-              </div>
-              <div className="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
-                <div className="bg-primary-container h-full w-[100%]" />
-              </div>
-            </div>
-
+            ))}
           </div>
 
           {/* Tabbed Technical Hardware Specification Console */}
@@ -797,7 +650,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                   <Sliders className="w-5 h-5 text-primary-container" />
                 </span>
                 <h3 className="font-bold text-lg sm:text-xl text-white">
-                  Hardware Blueprint &amp; Specs
+                  Full Specifications
                 </h3>
               </div>
               <div className="flex items-center gap-2">
@@ -810,7 +663,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                       : "bg-surface-container-high text-secondary hover:text-white"
                   }`}
                 >
-                  OPTICS
+                  LIGHT
                 </button>
                 <button
                   type="button"
@@ -821,7 +674,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                       : "bg-surface-container-high text-secondary hover:text-white"
                   }`}
                 >
-                  POWER &amp; THERMAL
+                  POWER
                 </button>
                 <button
                   type="button"
@@ -832,94 +685,23 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                       : "bg-surface-container-high text-secondary hover:text-white"
                   }`}
                 >
-                  PHYSICAL CHASSIS
+                  BUILD
                 </button>
               </div>
             </div>
 
-            {/* Spec Content: OPTICS */}
-            {specTab === "optics" && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 animate-fadeIn">
-                <div className="flex justify-between items-center p-4 rounded-xl bg-surface-container-low text-xs sm:text-sm border border-white/5">
-                  <span className="text-secondary">Optical System</span>
-                  <span className="font-mono font-semibold text-white">Dual Aspheric Coated Quartz Glass</span>
+            {/* Spec Content for the selected tab */}
+            <div key={specTab} className="grid grid-cols-1 md:grid-cols-2 gap-4 animate-fadeIn">
+              {specRows[specTab].map((row) => (
+                <div
+                  key={row.label}
+                  className="flex justify-between items-center gap-4 p-4 rounded-xl bg-surface-container-low text-xs sm:text-sm border border-white/5"
+                >
+                  <span className="text-secondary">{row.label}</span>
+                  <span className="font-mono font-semibold text-white text-right">{row.value}</span>
                 </div>
-                <div className="flex justify-between items-center p-4 rounded-xl bg-surface-container-low text-xs sm:text-sm border border-white/5">
-                  <span className="text-secondary">Color Temperature Range</span>
-                  <span className="font-mono font-semibold text-white">2,500K – 10,000K (Stepless CCT)</span>
-                </div>
-                <div className="flex justify-between items-center p-4 rounded-xl bg-surface-container-low text-xs sm:text-sm border border-white/5">
-                  <span className="text-secondary">Beam Spot Uniformity</span>
-                  <span className="font-mono font-semibold text-white">&gt;94% Edge-to-Edge Luminance</span>
-                </div>
-                <div className="flex justify-between items-center p-4 rounded-xl bg-surface-container-low text-xs sm:text-sm border border-white/5">
-                  <span className="text-secondary">GOBO Slot Diameter</span>
-                  <span className="font-mono font-semibold text-white">Standard 33mm Size M Compatible</span>
-                </div>
-                <div className="flex justify-between items-center p-4 rounded-xl bg-surface-container-low text-xs sm:text-sm border border-white/5">
-                  <span className="text-secondary">Dimming Curves</span>
-                  <span className="font-mono font-semibold text-white">Linear, Exponential, Logarithmic, S-Curve</span>
-                </div>
-                <div className="flex justify-between items-center p-4 rounded-xl bg-surface-container-low text-xs sm:text-sm border border-white/5">
-                  <span className="text-secondary">Flicker-Free Rating</span>
-                  <span className="font-mono font-semibold text-white">Up to 24,000 fps High-Speed Video</span>
-                </div>
-              </div>
-            )}
-
-            {/* Spec Content: POWER */}
-            {specTab === "power" && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 animate-fadeIn">
-                <div className="flex justify-between items-center p-4 rounded-xl bg-surface-container-low text-xs sm:text-sm border border-white/5">
-                  <span className="text-secondary">Internal Battery</span>
-                  <span className="font-mono font-semibold text-white">
-                    Li-Ion 5,000mAh (7.4V / 37Wh)
-                  </span>
-                </div>
-                <div className="flex justify-between items-center p-4 rounded-xl bg-surface-container-low text-xs sm:text-sm border border-white/5">
-                  <span className="text-secondary">Runtime (100% Full Load)</span>
-                  <span className="font-mono font-semibold text-white">
-                    85 Minutes Continuous
-                  </span>
-                </div>
-                <div className="flex justify-between items-center p-4 rounded-xl bg-surface-container-low text-xs sm:text-sm border border-white/5">
-                  <span className="text-secondary">Charging Protocol</span>
-                  <span className="font-mono font-semibold text-white">
-                    USB-PD 3.0 (65W Fast Charge: 0-80% in 35m)
-                  </span>
-                </div>
-                <div className="flex justify-between items-center p-4 rounded-xl bg-surface-container-low text-xs sm:text-sm border border-white/5">
-                  <span className="text-secondary">Active Cooling Level</span>
-                  <span className="font-mono font-semibold text-white">
-                    {"<18dB Hydro-Bearing Ultra-Silent Fan"}
-                  </span>
-                </div>
-              </div>
-            )}
-
-            {/* Spec Content: BUILD */}
-            {specTab === "build" && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 animate-fadeIn">
-                <div className="flex justify-between items-center p-4 rounded-xl bg-surface-container-low text-xs sm:text-sm border border-white/5">
-                  <span className="text-secondary">Material Construction</span>
-                  <span className="font-mono font-semibold text-white">CNC Machined 6061 Aerospace Aluminum</span>
-                </div>
-                <div className="flex justify-between items-center p-4 rounded-xl bg-surface-container-low text-xs sm:text-sm border border-white/5">
-                  <span className="text-secondary">Total Weight</span>
-                  <span className="font-mono font-semibold text-white">
-                    420 grams (Body only)
-                  </span>
-                </div>
-                <div className="flex justify-between items-center p-4 rounded-xl bg-surface-container-low text-xs sm:text-sm border border-white/5">
-                  <span className="text-secondary">Mounting Standard</span>
-                  <span className="font-mono font-semibold text-white">1/4"-20 Thread + Arca-Swiss Foot Mount</span>
-                </div>
-                <div className="flex justify-between items-center p-4 rounded-xl bg-surface-container-low text-xs sm:text-sm border border-white/5">
-                  <span className="text-secondary">Weather Resistance</span>
-                  <span className="font-mono font-semibold text-white">IP54 Splash &amp; Dust Sealed Barrel</span>
-                </div>
-              </div>
-            )}
+              ))}
+            </div>
 
           </div>
 
@@ -928,43 +710,49 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
 
       {/* ── SECTION 4: WHAT'S IN THE BOX ─────────────────────────────────── */}
       <section className="w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 py-20">
-        <div className="flex flex-col gap-3 mb-10">
-          <div className="text-xs text-primary uppercase tracking-widest font-semibold">
-            // COMPLETE PACKAGE BREAKDOWN
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <div className="relative w-full aspect-square rounded-3xl overflow-hidden bg-surface-container-lowest border border-white/10 shadow-xl">
+            <Image
+              src="/images/quadbeam/quadbeam-pro-02-specs-and-package.jpg"
+              alt="QuadBeam Pro package contents: flashlight, 20 filters, silicone filter holder, USB Type-C cable, safety lanyard and instruction manual"
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-contain"
+            />
           </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
-            What's In The Box
-          </h2>
-          <p className="text-xs sm:text-sm text-secondary max-w-xl">
-            Every QuadBeam Pro Master Kit arrives pre-calibrated in our rugged custom-molded armor flight case.
-          </p>
-        </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-          {boxItems.map((item, idx) => (
-            <div
-              key={idx}
-              className="p-4 rounded-2xl bg-surface-container-low flex flex-col items-center text-center gap-3 group hover:bg-surface-container transition-all border border-white/5"
-            >
-              <div className="w-full aspect-square rounded-xl bg-surface-container-lowest overflow-hidden relative p-2 border border-white/5">
-                <Image
-                  src={item.img}
-                  alt={item.title}
-                  fill
-                  sizes="(max-width: 768px) 50vw, 200px"
-                  className="object-contain p-2 group-hover:scale-105 transition-transform"
-                />
+          <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-3">
+              <div className="text-xs text-primary uppercase tracking-widest font-semibold">
+                // COMPLETE PACKAGE
               </div>
-              <div>
-                <span className="font-bold text-xs sm:text-sm text-white block">
-                  {item.title}
-                </span>
-                <span className="text-[11px] text-secondary">
-                  {item.desc}
-                </span>
-              </div>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
+                What's In The Box
+              </h2>
+              <p className="text-xs sm:text-sm text-secondary max-w-xl">
+                Everything you need to start shooting. The light also fits any standard tripod (tripod not included).
+              </p>
             </div>
-          ))}
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {boxItems.map((item) => (
+                <div
+                  key={item.title}
+                  className="flex items-start gap-3 p-4 rounded-xl bg-surface-container-low border border-white/5"
+                >
+                  <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                  <div>
+                    <span className="font-bold text-xs sm:text-sm text-white block">
+                      {item.title}
+                    </span>
+                    <span className="text-[11px] text-secondary">
+                      {item.desc}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1103,11 +891,18 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
 
       {/* ── SECTION 6: ZOOM MODAL PREVIEW ────────────────────────────────── */}
       {isZoomModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="relative max-w-5xl w-full aspect-video bg-surface-container-lowest rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
+        <div
+          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4"
+          onClick={() => setIsZoomModalOpen(false)}
+        >
+          <div
+            className="relative w-full aspect-square bg-surface-container-lowest rounded-2xl overflow-hidden border border-white/10 shadow-2xl"
+            style={{ maxWidth: "min(90vw, 85vh)" }}
+            onClick={(e) => e.stopPropagation()}
+          >
             <Image
-              src={galleryImages[currentImgIdx]?.src || "/images/product/hero-main.jpg"}
-              alt="Zoomed Product View"
+              src={galleryImages[currentImgIdx]?.src || MAIN_IMAGE}
+              alt={galleryImages[currentImgIdx]?.alt || "Xevora QuadBeam Pro"}
               fill
               sizes="100vw"
               className="object-contain"
@@ -1136,8 +931,8 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
           <div className="hidden sm:flex items-center gap-4">
             <div className="w-12 h-12 rounded-xl bg-surface-container-low overflow-hidden relative border border-white/10 shrink-0">
               <Image
-                src="/images/product/thumb-mini.jpg"
-                alt="Product Preview"
+                src="/images/product/hero-main.jpg"
+                alt="Xevora QuadBeam Pro"
                 fill
                 sizes="48px"
                 className="object-cover"
@@ -1148,7 +943,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 Xevora QuadBeam Pro
               </div>
               <div className="text-xs text-primary font-semibold">
-                30W • {finish} • {bundle}
+                30W • Black • 20 Gobo Filters
               </div>
             </div>
           </div>

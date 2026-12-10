@@ -49,10 +49,10 @@ const DEFAULT_PRODUCT = {
   size: "Studio Pro Edition",
   slotLabel: "XEVORA FLAGSHIP",
   specBullets: [
-    "30W ultra-high output spotlight",
-    "CRI 98+ True-to-life studio color rendering fidelity",
-    "Silent active internal cooling fan for marathon long shoots",
-    "Push-pull zoom barrel + 4 magnetic diffusion gels included"
+    "30W white laser LED with 4 colour modes",
+    "CRI 96 true-to-life colours",
+    "7+ hours from a 10,000 mAh built-in battery",
+    "Telescopic zoom + 20 gobo filters included"
   ]
 };
 
@@ -67,7 +67,7 @@ const DEFAULT_REELS = [
   },
   {
     id: 2,
-    title: "RGB Mood Shifter",
+    title: "Colour Mood Shifter",
     creatorHandle: "@studio_claire",
     videoUrl: "/videos/reels/reel-2.mp4",
     thumbnailUrl: "/images/landing/reel-2.jpg",
@@ -111,8 +111,8 @@ export default function Home() {
   const [heroStartingMrp, setHeroStartingMrp] = useState(DEFAULT_PRODUCT.mrp);
   const [heroMedia, setHeroMedia] = useState({
     mediaUrl: "/images/landing/hero-gflash.jpg",
-    tag1: "TYPE-C FAST CHARGING",
-    tag2: "CNC AEROSPACE CHASSIS",
+    tag1: "USB TYPE-C CHARGING",
+    tag2: "ALUMINIUM ALLOY BODY",
   });
 
   const [reelsList, setReelsList] = useState<any[]>(DEFAULT_REELS);
@@ -229,16 +229,24 @@ export default function Home() {
       a: "Every Xevora QuadBeam Pro spotlight comes standard with our 1-Year Comprehensive Replacement Warranty covering internal optical glass, LED emitters, internal battery cells, and CNC casing components.",
     },
     {
-      q: "Does the QuadBeam Pro operate while charging?",
-      a: "Yes. The QuadBeam Pro supports simultaneous pass-through charging via USB-C PD. You can plug it directly into a wall adapter or external power bank for infinite studio shoot durations.",
+      q: "How long does the battery last?",
+      a: "The 10,000 mAh built-in battery gives 7+ hours of light on one charge. It charges over USB Type-C, and the digital display on the body shows how much charge is left.",
+    },
+    {
+      q: "Can it charge my phone?",
+      a: "Yes. The QuadBeam Pro works as a power bank: connect your phone with a USB cable to charge it from the light's battery.",
     },
     {
       q: "Can I exchange or return it if it doesn't fit my studio setup?",
       a: "We offer a 30-Day Hassle-Free Studio Trial. If the light does not completely transform your production quality, simply return it in original packaging for a 100% full refund with prepaid return shipping labels.",
     },
     {
-      q: "How do the GOBO projection discs mount?",
-      a: "The front optical barrel features a quick magnetic drop-in aperture slot. Simply slide any of the 20 laser-cut steel discs into the slot — they lock automatically and remain cool to the touch during operation.",
+      q: "How do the gobo filters fit?",
+      a: "The silicone filter holder fits over the front of the light and holds a gobo filter in front of the lens. Swap filters in seconds to change the pattern — all 20 are in the box.",
+    },
+    {
+      q: "Is a tripod included?",
+      a: "No. The QuadBeam Pro has a universal mounting point, so it fits any standard tripod you already own.",
     },
   ];
 
@@ -262,7 +270,7 @@ export default function Home() {
                   Official Creator Hardware Series
                 </span>
                 <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container text-secondary text-xs border border-white/5">
-                  v4.2 Optical Core
+                  30W White Laser LED
                 </span>
               </div>
 
@@ -274,7 +282,7 @@ export default function Home() {
               </h1>
 
               <p className="text-base sm:text-lg text-secondary max-w-xl leading-relaxed">
-                Turn any ordinary blank room into a moody, high-end film set. 20 precision GOBO pattern projections, all-day 350-minute battery stamina, and CRI 98+ cinema fidelity — precision engineered by Xevora.
+                Turn any ordinary blank room into a moody, high-end film set. 20 gobo pattern filters, 4 colour modes, 7+ hours of battery and CRI 96 true-to-life colour — all in one 30W light by Xevora.
               </p>
 
               {/* Social Proof Pill */}
@@ -368,7 +376,7 @@ export default function Home() {
                 <div className="p-6 bg-surface-container-high flex items-center justify-between border-t border-white/5">
                   <div>
                     <div className="font-bold text-base text-white">QuadBeam Pro Series</div>
-                    <div className="text-xs text-secondary">Pocket-Size Handheld Optical Projector</div>
+                    <div className="text-xs text-secondary">Compact 30W creator spotlight</div>
                   </div>
                   <div className="text-right">
                     <div className="text-[11px] text-primary uppercase font-bold tracking-wider">
@@ -412,11 +420,11 @@ export default function Home() {
               <div className="flex flex-col gap-2">
                 <h3 className="font-bold text-lg text-white">Cinematic Look, In-Camera</h3>
                 <p className="text-sm text-secondary leading-relaxed">
-                  20 included precision GOBO projection plates turn any blank drywall into textured Venetian blinds, tree canopies, architectural arches, and studio windows. Zero post-production masks required.
+                  20 included gobo filters turn any blank wall into window light, hearts, dots, lines and more. No editing or masks needed — the effect is in the shot.
                 </p>
               </div>
               <div className="mt-auto pt-4 flex items-center gap-2 text-primary text-xs font-semibold">
-                <span>20 SHADOW DISCS INCLUDED</span>
+                <span>20 GOBO FILTERS INCLUDED</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </div>
             </div>
@@ -429,11 +437,11 @@ export default function Home() {
               <div className="flex flex-col gap-2">
                 <h3 className="font-bold text-lg text-white">Shoot Anywhere, All Day</h3>
                 <p className="text-sm text-secondary leading-relaxed">
-                  Ultra-high density lithium core yields up to 350 continuous minutes of run time. Complete Type-C USB-PD pass-through power allows non-stop continuous podcast and YouTube filming.
+                  A 10,000 mAh built-in battery runs for 7+ hours and charges over USB Type-C. The built-in display shows how much charge is left, and the light doubles as a power bank for your phone.
                 </p>
               </div>
               <div className="mt-auto pt-4 flex items-center gap-2 text-primary text-xs font-semibold">
-                <span>UP TO 350 MIN RUNTIME</span>
+                <span>7+ HOURS RUNTIME</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </div>
             </div>
@@ -444,13 +452,13 @@ export default function Home() {
                 <Palette className="w-6 h-6 text-primary-container" />
               </div>
               <div className="flex flex-col gap-2">
-                <h3 className="font-bold text-lg text-white">Pro Color You Can Trust</h3>
+                <h3 className="font-bold text-lg text-white">True Colour, 4 Moods</h3>
                 <p className="text-sm text-secondary leading-relaxed">
-                  CRI 98+ and TLCI 99 color rendering metrics guarantee faithful melanin rendering and crisp color separation. Integrated active silent fans prevent thermal throttling during marathon studio takes.
+                  CRI 96 shows skin tones and products true to life on camera. Switch between white, green, yellow and red light to set the mood of any shot.
                 </p>
               </div>
               <div className="mt-auto pt-4 flex items-center gap-2 text-primary text-xs font-semibold">
-                <span>CRI 98+ / TLCI 99 ACCURACY</span>
+                <span>CRI 96 • 4 COLOUR MODES</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </div>
             </div>
@@ -880,7 +888,27 @@ export default function Home() {
               Every Feature, Up Close
             </h2>
             <p className="text-sm sm:text-base text-secondary">
-              Bespoke optics crafted for high performance creator rigs.
+              A closer look at what the QuadBeam Pro can do.
+            </p>
+          </div>
+
+          {/* Wide banner: mounting */}
+          <div className="flex flex-col gap-3 -mt-12">
+            <a
+              href="/product/15"
+              className="block rounded-3xl overflow-hidden border border-white/10 shadow-xl hover:border-primary-container/40 transition-colors"
+            >
+              <img
+                src="/images/quadbeam/quadbeam-pro-11-wide-banner.jpg"
+                alt="The QuadBeam Pro on a tripod: experience seamless mounting convenience"
+                width={1600}
+                height={655}
+                loading="lazy"
+                className="w-full h-auto"
+              />
+            </a>
+            <p className="text-xs text-secondary text-center">
+              Universal mounting point — fits any standard tripod (tripod not included).
             </p>
           </div>
 
@@ -898,35 +926,35 @@ export default function Home() {
                 QuadBeam Pro
               </span>
               <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                20 GOBO Effects — Any Wall Becomes a Film Set
+                20 Gobo Effects — Any Wall Becomes a Film Set
               </h3>
               <p className="text-base text-secondary leading-relaxed">
-                Project windows, blinds, foliage, and architectural patterns instantly. The optical barrel achieves razor-sharp cutaways that take other creators hours of editing and synthetic digital masking.
+                Project windows, hearts, dots, lines and more onto any wall. Put a filter in the silicone holder and the pattern appears instantly — no editing needed.
               </p>
               <div className="grid grid-cols-2 gap-4 pt-2">
                 <div className="p-4 rounded-xl bg-surface-container-low flex flex-col gap-1 border border-white/5">
-                  <span className="text-xl font-bold text-white">20 Discs</span>
-                  <span className="text-xs text-secondary">Stainless steel heat-proof stencils</span>
+                  <span className="text-xl font-bold text-white">20 Filters</span>
+                  <span className="text-xs text-secondary">All included in the box</span>
                 </div>
                 <div className="p-4 rounded-xl bg-surface-container-low flex flex-col gap-1 border border-white/5">
                   <span className="text-xl font-bold text-white">Instant</span>
-                  <span className="text-xs text-secondary">Drop-in magnetic slot system</span>
+                  <span className="text-xs text-secondary">Silicone holder, swap in seconds</span>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Deep Dive 2: 350-Minute Battery */}
+          {/* Deep Dive 2: 7+ Hour Battery */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 order-2 lg:order-1 flex flex-col gap-5">
               <span className="inline-flex px-3 py-1 rounded bg-surface-container text-primary text-xs uppercase font-semibold w-fit border border-white/5">
                 Power Endurance
               </span>
               <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                350-Minute Battery. Shoot All Day.
+                7+ Hour Battery. Shoot All Day.
               </h3>
               <p className="text-base text-secondary leading-relaxed">
-                The 7500mAh lithium power pack outlasts every shoot — delivering up to 350 minutes of continuous runtime. Continuous USB-C fast charging allows you to plug into portable power banks anywhere on location.
+                The 10,000 mAh built-in battery runs for 7+ hours on one charge and recharges over USB Type-C. A digital display shows exactly how much charge is left, and the light doubles as a power bank for your phone.
               </p>
               <div className="flex items-center gap-8 pt-2">
                 <div className="flex items-center gap-3">
@@ -934,8 +962,8 @@ export default function Home() {
                     <Timer className="w-6 h-6 text-primary-container" />
                   </div>
                   <div>
-                    <div className="font-bold text-sm text-white">350 Minutes</div>
-                    <div className="text-xs text-secondary">Continuous runtime</div>
+                    <div className="font-bold text-sm text-white">7+ Hours</div>
+                    <div className="text-xs text-secondary">On one charge</div>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
@@ -943,8 +971,8 @@ export default function Home() {
                     <Zap className="w-6 h-6 text-primary-container" />
                   </div>
                   <div>
-                    <div className="font-bold text-sm text-white">Pass-Through</div>
-                    <div className="text-xs text-secondary">Charge while shooting</div>
+                    <div className="font-bold text-sm text-white">Power Bank</div>
+                    <div className="text-xs text-secondary">Charges your phone</div>
                   </div>
                 </div>
               </div>
@@ -975,16 +1003,16 @@ export default function Home() {
                 Complete Creator Kit in the Box
               </h3>
               <p className="text-base text-secondary leading-relaxed">
-                No unexpected add-ons or hidden accessories. Everything required to shoot professional cinema lighting is included right in the case.
+                Everything you need to start shooting is in the box. The light also fits any standard tripod (tripod not included).
               </p>
               <div className="grid grid-cols-2 gap-3 pt-2">
                 {[
-                  "QuadBeam Pro Optical Unit",
-                  "20 GOBO Projection Filters",
-                  "Silicone Honeycomb Grid",
-                  "Braided USB-C Cable",
-                  "Hard Zipper Travel Pouch",
-                  "1/4-20 Standard Tripod Mount"
+                  "QuadBeam Pro Flashlight",
+                  "20 Gobo Filters",
+                  "Silicone Filter Holder",
+                  "USB Type-C Cable",
+                  "Safety Lanyard",
+                  "Instruction Manual"
                 ].map((item, idx) => (
                   <div key={idx} className="flex items-center gap-2 p-3 rounded-lg bg-surface-container-low text-xs sm:text-sm text-white border border-white/5">
                     <Check className="w-4 h-4 text-primary shrink-0" />
@@ -1002,22 +1030,22 @@ export default function Home() {
                 QuadBeam Pro Power
               </span>
               <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                30W Spotlight Beam
+                30W Beam, 4 Colours
               </h3>
               <p className="text-base text-secondary leading-relaxed">
-                A concentrated, high-intensity beam strong enough to serve as your primary key light for YouTube and commercial interviews — making it the most potent 30W light in its weight class.
+                A 30W white laser LED gives a bright, punchy beam for key light, rim light or spotlight effects. Switch to green, yellow or red light to change the mood in a click.
               </p>
               <div className="p-6 rounded-2xl bg-surface-container flex items-center justify-between border border-white/5">
                 <div>
-                  <div className="text-2xl font-bold text-primary-container">4,800 LUX</div>
-                  <div className="text-xs text-secondary">At 1 Meter (Spot Focused)</div>
+                  <div className="text-2xl font-bold text-primary-container">30W</div>
+                  <div className="text-xs text-secondary">White Laser LED</div>
                 </div>
                 <div>
-                  <div className="text-2xl font-bold text-white">5,600K</div>
-                  <div className="text-xs text-secondary">Daylight Balanced</div>
+                  <div className="text-2xl font-bold text-white">4</div>
+                  <div className="text-xs text-secondary">Colour Modes</div>
                 </div>
                 <div>
-                  <div className="text-2xl font-bold text-white">98+</div>
+                  <div className="text-2xl font-bold text-white">96</div>
                   <div className="text-xs text-secondary">CRI Index</div>
                 </div>
               </div>
@@ -1048,16 +1076,16 @@ export default function Home() {
                 Flexible Beam — Tight or Wide, You Decide
               </h3>
               <p className="text-base text-secondary leading-relaxed">
-                Slide the knurled optical head to focus the beam into a razor-sharp circle or open it up into a wide, even studio wash. Perfect for switching between pin-point rim lighting and ambient set washes in seconds.
+                Pull the lens forward to focus the beam into a sharp circle, or push it back for a wide floodlight. Switch between a pin-point spotlight and a soft wash in seconds.
               </p>
               <div className="flex items-center gap-4 pt-2">
                 <div className="flex-1 p-4 rounded-xl bg-surface-container-low border border-white/5">
-                  <div className="text-xl font-bold text-white">15° Spot</div>
-                  <div className="text-xs text-secondary mt-1">Sharp GOBO shadow cuts</div>
+                  <div className="text-xl font-bold text-white">Focused Beam</div>
+                  <div className="text-xs text-secondary mt-1">Sharp gobo shadows</div>
                 </div>
                 <div className="flex-1 p-4 rounded-xl bg-surface-container-low border border-white/5">
-                  <div className="text-xl font-bold text-white">60° Flood</div>
-                  <div className="text-xs text-secondary mt-1">Soft portrait illumination</div>
+                  <div className="text-xl font-bold text-white">Wide Flood</div>
+                  <div className="text-xs text-secondary mt-1">Soft, even light</div>
                 </div>
               </div>
             </div>

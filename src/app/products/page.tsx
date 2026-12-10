@@ -66,7 +66,7 @@ export default async function ProductsCatalogPage() {
                     <div className="mt-4 space-y-1.5 text-xs text-slate-300 border-t border-white/5 pt-4">
                       <div>⚡ {specs.lightSource || "Quad-Source Emitter"}</div>
                       <div>🎨 {specs.colourModes || "4 Spectrum Modes"}</div>
-                      <div>🔋 {specs.power || "10,000 mAh Swappable"}</div>
+                      <div>🔋 {specs.power || "10,000 mAh Built-in"}</div>
                     </div>
                   )}
                 </div>
