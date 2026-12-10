@@ -67,31 +67,6 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
   const buyBoxRef = useRef<HTMLDivElement>(null);
   const [showStickyBar, setShowStickyBar] = useState<boolean>(false);
 
-  // Dynamic Verified Customer Reviews
-  interface DynamicReview {
-    id: number;
-    rating: number;
-    title: string;
-    comment: string;
-    createdAt: string;
-    author: string;
-    role: string;
-  }
-  const [dynamicReviews, setDynamicReviews] = useState<DynamicReview[]>([]);
-
-  useEffect(() => {
-    async function loadProductReviews() {
-      try {
-        const res = await fetch(`/api/products/${id}/reviews`);
-        const data = await res.json();
-        if (data.success && data.data && data.data.length > 0) {
-          setDynamicReviews(data.data);
-        }
-      } catch {}
-    }
-    loadProductReviews();
-  }, [id]);
-
   useEffect(() => {
     const handleScroll = () => {
       if (buyBoxRef.current) {
@@ -256,40 +231,6 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
     ],
   };
 
-  // Creator Reviews with BTS Stills
-  const reviews = [
-    {
-      stars: 5,
-      time: "3 days ago",
-      title: "“The optical sharpness of the GOBOs is unbelievable.”",
-      content:
-        "“I swapped out my bulky Aputure spotlight adapter for the QuadBeam Pro on a high-end commercial. The edge sharpness with zero chromatic fringing cut our setup time in half. USB-C 65W charging via powerbank saved our night shoot.”",
-      author: "Marcus Kane",
-      role: "Commercial DP • Pro Master Kit",
-      initials: "MK",
-    },
-    {
-      stars: 5,
-      time: "1 week ago",
-      title: "“Silent cooling fan makes sound recording effortless.”",
-      content:
-        "“Normally small 30W lights sound like screaming jet engines. Xevora did magic with the hydro-bearing thermal chassis. We had a shotgun mic 12 inches away and zero noise entered the track. Absolutely revolutionary build quality.”",
-      author: "Sarah Lindqvist",
-      role: "Fashion Photographer • Cinema Duo Kit",
-      initials: "SL",
-    },
-    {
-      stars: 5,
-      time: "2 weeks ago",
-      title: "“Fits directly onto my travel camera cage rig.”",
-      content:
-        "“The 1/4-inch mount and Arca-Swiss plate compatibility means I don't have to bring heavy C-stands when doing documentary work abroad. It clamps onto my rig or a mini Gorillapod. The 9,450 lux output punches right through ambient daylight.”",
-      author: "Daisuke Ryotaro",
-      role: "Indie Filmmaker • Pro Master Kit",
-      initials: "DR",
-    },
-  ];
-
   return (
     <div className="min-h-screen bg-background text-on-surface">
       {/* Toast Notification */}
@@ -437,12 +378,9 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                   ))}
                 </div>
                 <span className="font-bold text-sm text-white">4.9 / 5.0</span>
-                <a
-                  href="#reviews"
-                  className="text-xs text-secondary underline hover:text-primary transition-colors"
-                >
+                <span className="text-xs text-secondary">
                   (1,248 Verified Creator Reviews)
-                </a>
+                </span>
               </div>
             </div>
 
@@ -736,125 +674,6 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
               ))}
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* ── SECTION 5: CREATOR REVIEWS & FIELD VALIDATION ────────────────── */}
-      <section id="reviews" className="w-full bg-surface-container-lowest py-20 border-t border-white/5">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 flex flex-col gap-10">
-          
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div>
-              <div className="text-xs text-primary uppercase tracking-widest font-semibold mb-2">
-                // FIELD VALIDATION
-              </div>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
-                Created by Cinematographers. Tested in Real Studios.
-              </h2>
-            </div>
-            
-            {/* Verified Owner Notice */}
-            <div className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container border border-white/10 text-slate-300 text-xs font-medium w-fit">
-              <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>Verified Owner Reviews • Exclusively from Delivered Orders</span>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {dynamicReviews.length > 0 ? (
-              dynamicReviews.map((rev) => {
-                const initials = (rev.author || "VB")
-                  .split(" ")
-                  .map((w) => w[0])
-                  .join("")
-                  .slice(0, 2)
-                  .toUpperCase();
-
-                return (
-                  <div
-                    key={rev.id}
-                    className="p-6 rounded-2xl bg-surface-container flex flex-col justify-between gap-6 border border-white/5 shadow-md hover:border-white/10 transition-colors"
-                  >
-                    <div className="flex flex-col gap-3">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center text-primary-container">
-                          {[...Array(rev.rating || 5)].map((_, i) => (
-                            <Star key={i} className="w-4 h-4 fill-primary-container text-primary-container" />
-                          ))}
-                        </div>
-                        <span className="text-xs text-secondary">
-                          {new Date(rev.createdAt).toLocaleDateString()}
-                        </span>
-                      </div>
-                      <h4 className="font-bold text-base text-white leading-snug">
-                        "{rev.title}"
-                      </h4>
-                      <p className="text-xs sm:text-sm text-secondary leading-relaxed">
-                        {rev.comment}
-                      </p>
-                    </div>
-
-                    {/* Reviewer Details */}
-                    <div className="flex items-center gap-3 pt-2 border-t border-white/5">
-                      <div className="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-primary font-bold text-xs border border-white/10">
-                        {initials}
-                      </div>
-                      <div>
-                        <div className="font-bold text-xs sm:text-sm text-white flex items-center gap-1.5">
-                          <span>{rev.author}</span>
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                        </div>
-                        <div className="text-[11px] text-emerald-400/80">
-                          Verified Purchaser
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })
-            ) : (
-              reviews.map((rev, idx) => (
-                <div
-                  key={idx}
-                  className="p-6 rounded-2xl bg-surface-container flex flex-col justify-between gap-6 border border-white/5 shadow-md hover:border-white/10 transition-colors"
-                >
-                  <div className="flex flex-col gap-3">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center text-primary-container">
-                        {[...Array(rev.stars)].map((_, i) => (
-                          <Star key={i} className="w-4 h-4 fill-primary-container text-primary-container" />
-                        ))}
-                      </div>
-                      <span className="text-xs text-secondary">{rev.time}</span>
-                    </div>
-                    <h4 className="font-bold text-base text-white leading-snug">
-                      {rev.title}
-                    </h4>
-                    <p className="text-xs sm:text-sm text-secondary leading-relaxed">
-                      {rev.content}
-                    </p>
-                  </div>
-
-                  {/* Reviewer Details */}
-                  <div className="flex items-center gap-3 pt-2 border-t border-white/5">
-                    <div className="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-primary font-bold text-xs border border-white/10">
-                      {rev.initials}
-                    </div>
-                    <div>
-                      <div className="font-bold text-xs sm:text-sm text-white flex items-center gap-1.5">
-                        <span>{rev.author}</span>
-                        <CheckCircle2 className="w-3.5 h-3.5 text-primary" />
-                      </div>
-                      <div className="text-[11px] text-secondary">
-                        {rev.role}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
-
         </div>
       </section>
 
