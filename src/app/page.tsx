@@ -107,20 +107,20 @@ const SHOW_REELS = false;
 // "Sample" and only render on the test site (*.vercel.app or localhost),
 // never on the live domain. Replace them with real buyer reviews.
 const SAMPLE_REVIEWS = [
-  { name: "Karthik R.", city: "Chennai", rating: 5, text: "The gobo filters are the reason I bought it. The window pattern on my wall makes every cooking video look like it was shot in a studio, and there are 20 patterns to choose from." },
-  { name: "Aman V.", city: "Delhi", rating: 5, text: "Battery life is excellent. I recorded podcasts for almost 7 hours on one charge, and the display shows exactly how much is left." },
-  { name: "Ananya S.", city: "Bengaluru", rating: 5, text: "Love how it looks. The black body with red rings looks really stylish on my desk, and people ask about it in my reels." },
-  { name: "Priya S.", city: "Jaipur", rating: 5, text: "The four colours are so useful. Yellow gives a warm glow for my jewellery shoots, and red and green are perfect for festive reels." },
-  { name: "Sai Teja M.", city: "Hyderabad", rating: 4, text: "Charged my phone from it during a long outdoor shoot. Very handy as a power bank. I only wish a tripod came in the box." },
-  { name: "Rohit M.", city: "Lucknow", rating: 4, text: "The battery easily lasts a full day of shooting, and it feels solid and premium. It's a bit big for a pocket, but fits my camera bag easily." },
-  { name: "Vignesh P.", city: "Coimbatore", rating: 5, text: "Swapping gobo filters takes seconds with the silicone holder. The dot and line patterns give my product photos a creative background." },
-  { name: "Simran K.", city: "Chandigarh", rating: 5, text: "Used the red and green colours with the heart filter at my sister's mehendi. It looked beautiful and everyone wanted to know where I got it." },
-  { name: "Meera N.", city: "Kochi", rating: 5, text: "My phone died on a camping trip near Munnar and this light charged it back up. It also lasted the whole night as a torch." },
-  { name: "Arjun T.", city: "Dehradun", rating: 5, text: "Stylish and tough. The aluminium body with red accents looks great on camera, and it has come along on plenty of treks." },
-  { name: "Divya K.", city: "Vijayawada", rating: 4, text: "The white, green, yellow and red modes cover most of what I need for party videos. Would love a blue option in a future model." },
-  { name: "Neha G.", city: "Varanasi", rating: 5, text: "The gobo patterns completely changed my Instagram reels. The window and heart filters are my favourites." },
-  { name: "Rahul V.", city: "Mysuru", rating: 5, text: "Great battery life, and I love the battery display. I always know how much charge is left before a shoot." },
-  { name: "Harpreet S.", city: "Amritsar", rating: 4, text: "Looks really stylish, and the power bank saved me at a wedding shoot when my phone ran low. A carry pouch in the box would make it perfect." },
+  { name: "Karthik R.", rating: 5, text: "The gobo filters are the reason I bought it. The window pattern on my wall makes every cooking video look like it was shot in a studio, and there are 20 patterns to choose from." },
+  { name: "Aman V.", rating: 5, text: "Battery life is excellent. I recorded podcasts for almost 7 hours on one charge, and the display shows exactly how much is left." },
+  { name: "Ananya S.", rating: 5, text: "Love how it looks. The black body with red rings looks really stylish on my desk, and people ask about it in my reels." },
+  { name: "Priya S.", rating: 5, text: "The four colours are so useful. Yellow gives a warm glow for my jewellery shoots, and red and green are perfect for festive reels." },
+  { name: "Sai Teja M.", rating: 4, text: "Charged my phone from it during a long outdoor shoot. Very handy as a power bank. I only wish a tripod came in the box." },
+  { name: "Rohit M.", rating: 4, text: "The battery easily lasts a full day of shooting, and it feels solid and premium. It's a bit big for a pocket, but fits my camera bag easily." },
+  { name: "Vignesh P.", rating: 5, text: "Swapping gobo filters takes seconds with the silicone holder. The dot and line patterns give my product photos a creative background." },
+  { name: "Simran K.", rating: 5, text: "Used the red and green colours with the heart filter at my sister's mehendi. It looked beautiful and everyone wanted to know where I got it." },
+  { name: "Meera N.", rating: 5, text: "My phone died on a camping trip near Munnar and this light charged it back up. It also lasted the whole night as a torch." },
+  { name: "Arjun T.", rating: 5, text: "Stylish and tough. The aluminium body with red accents looks great on camera, and it has come along on plenty of treks." },
+  { name: "Divya K.", rating: 4, text: "The white, green, yellow and red modes cover most of what I need for party videos. Would love a blue option in a future model." },
+  { name: "Neha G.", rating: 5, text: "The gobo patterns completely changed my Instagram reels. The window and heart filters are my favourites." },
+  { name: "Rahul V.", rating: 5, text: "Great battery life, and I love the battery display. I always know how much charge is left before a shoot." },
+  { name: "Harpreet S.", rating: 4, text: "Looks really stylish, and the power bank saved me at a wedding shoot when my phone ran low. A carry pouch in the box would make it perfect." },
 ];
 
 export default function Home() {
@@ -1087,10 +1087,7 @@ export default function Home() {
                       <div className="w-9 h-9 rounded-full bg-surface-container-highest flex items-center justify-center text-primary font-bold text-xs shrink-0">
                         {review.name.split(" ").map((w) => w[0]).join("").slice(0, 2)}
                       </div>
-                      <div>
-                        <div className="font-semibold text-sm text-white">{review.name}</div>
-                        <div className="text-xs text-secondary">{review.city}</div>
-                      </div>
+                      <div className="font-semibold text-sm text-white">{review.name}</div>
                     </div>
                   </div>
                 ))}
