@@ -107,10 +107,10 @@ export default function TermsConditions() {
           {/* Section 7: RETURN POLICY */}
           <div className="space-y-3 border-t border-[#8c6239]/10 pt-6">
             <h2 className="text-xl font-serif font-bold text-[#8c6239]">
-              CANCELLATIONS AND RETURNS
+              CANCELLATION POLICY
             </h2>
             <p>
-              We do not accept returns or exchanges once an order is delivered. Please review our <a href="/cancellation-returns" className="text-[#8c6239] hover:underline font-bold">Cancellation Policy</a> posted on the Site prior to making any purchases.
+              Please review our <a href="/cancellation-returns" className="text-[#8c6239] hover:underline font-bold">Cancellation Policy</a> posted on the Site prior to making any purchases.
             </p>
           </div>
 

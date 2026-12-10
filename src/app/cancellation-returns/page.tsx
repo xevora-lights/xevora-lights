@@ -4,7 +4,7 @@ import { Mail, Phone, MapPin } from "lucide-react";
 export const metadata = {
   title: "Cancellation Policy | Xevora Lights",
   description:
-    "Cancellation policy for orders placed with Xevora Lights. Orders can be cancelled before they ship. We don't accept returns or exchanges.",
+    "Cancellation policy for orders placed with Xevora Lights. Orders can be cancelled before they ship.",
 };
 
 const sections = [
@@ -14,12 +14,6 @@ const sections = [
       "You can cancel an order any time before it ships, from My Orders in your account or by contacting us.",
       "If you have already paid, the refund is processed within 5–7 working days of cancelling.",
       "Once an order has shipped, it can't be cancelled.",
-    ],
-  },
-  {
-    title: "Returns and exchanges",
-    body: [
-      "We don't accept returns or exchanges once an order is delivered.",
     ],
   },
   {
