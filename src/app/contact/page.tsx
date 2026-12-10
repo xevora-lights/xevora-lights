@@ -63,6 +63,10 @@ const answers = [
     q: "What does the warranty cover?",
     a: "Every QuadBeam Pro comes with a 1-year warranty. If something goes wrong, contact us with your order number and a photo or video of the problem.",
   },
+  {
+    q: "Can I return or exchange it?",
+    a: "No. We don't accept returns or exchanges once an order is delivered. You can cancel an order any time before it ships.",
+  },
 ];
 
 export default function ContactPage() {
@@ -253,13 +257,13 @@ export default function ContactPage() {
           </div>
 
           <p className="text-sm text-secondary">
-            For delivery and returns, see our{" "}
+            For delivery and cancellations, see our{" "}
             <Link href="/shipping-policy" className="text-white underline hover:text-primary transition-colors">
               Shipping policy
             </Link>{" "}
             and{" "}
             <Link href="/cancellation-returns" className="text-white underline hover:text-primary transition-colors">
-              Cancellation &amp; returns
+              Cancellation policy
             </Link>
             .
           </p>

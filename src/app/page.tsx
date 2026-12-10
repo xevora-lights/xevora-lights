@@ -244,10 +244,6 @@ export default function Home() {
       a: "Yes. The QuadBeam Pro works as a power bank: connect your phone with a USB cable to charge it from the light's battery.",
     },
     {
-      q: "Can I exchange or return it if it doesn't fit my studio setup?",
-      a: "We offer a 30-Day Hassle-Free Studio Trial. If the light does not completely transform your production quality, simply return it in original packaging for a 100% full refund with prepaid return shipping labels.",
-    },
-    {
       q: "How do the gobo filters fit?",
       a: "The silicone filter holder fits over the front of the light and holds a gobo filter in front of the lens. Swap filters in seconds to change the pattern — all 20 are in the box.",
     },
@@ -1176,7 +1172,7 @@ export default function Home() {
           </h2>
 
           <p className="text-base sm:text-lg text-secondary max-w-xl leading-relaxed">
-            Join over 50,000 filmmakers who retired bulky softboxes and flat lights. 30-day studio trial, free insured express shipping.
+            Join over 50,000 filmmakers who retired bulky softboxes and flat lights. Free insured express shipping.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center gap-4">
@@ -1197,10 +1193,6 @@ export default function Home() {
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-6 pt-4 text-secondary text-xs">
-            <span className="flex items-center gap-1.5">
-              <Check className="w-4 h-4 text-primary" />
-              No Risk 30-Day Trial
-            </span>
             <span className="flex items-center gap-1.5">
               <Check className="w-4 h-4 text-primary" />
               1-Year Warranty

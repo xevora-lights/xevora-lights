@@ -641,14 +641,10 @@ function CartContent() {
               </button>
 
               {/* Assurance Trust Badges */}
-              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/5 text-center">
+              <div className="grid grid-cols-2 gap-2 pt-2 border-t border-white/5 text-center">
                 <div className="flex flex-col items-center gap-1">
                   <ShieldCheck className="w-4 h-4 text-primary" />
                   <span className="text-[11px] text-secondary">1-Year Warranty</span>
-                </div>
-                <div className="flex flex-col items-center gap-1">
-                  <RotateCcw className="w-4 h-4 text-primary" />
-                  <span className="text-[11px] text-secondary">30-Day Trial</span>
                 </div>
                 <div className="flex flex-col items-center gap-1">
                   <CreditCard className="w-4 h-4 text-primary" />

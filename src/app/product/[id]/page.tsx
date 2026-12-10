@@ -547,16 +547,11 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
             </div>
 
             {/* Assurance Trust Grid */}
-            <div className="grid grid-cols-3 gap-2 pt-2">
+            <div className="grid grid-cols-2 gap-2 pt-2">
               <div className="p-3 rounded-xl bg-surface-container-low text-center flex flex-col items-center gap-1 border border-white/5">
                 <Plane className="w-4 h-4 text-primary" />
                 <span className="font-bold text-xs text-white">Express Air</span>
                 <span className="text-[11px] text-secondary leading-tight">Free Fast Delivery</span>
-              </div>
-              <div className="p-3 rounded-xl bg-surface-container-low text-center flex flex-col items-center gap-1 border border-white/5">
-                <RotateCcw className="w-4 h-4 text-primary" />
-                <span className="font-bold text-xs text-white">30-Day Trial</span>
-                <span className="text-[11px] text-secondary leading-tight">100% Studio Refund</span>
               </div>
               <div className="p-3 rounded-xl bg-surface-container-low text-center flex flex-col items-center gap-1 border border-white/5">
                 <Shield className="w-4 h-4 text-primary" />

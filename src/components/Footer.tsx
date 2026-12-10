@@ -33,7 +33,7 @@ export default function Footer() {
       
       {/* 4 Brand Guarantee Ribbons */}
       <div className="w-full bg-surface-container-low border-b border-white/5 py-8">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 grid grid-cols-2 md:grid-cols-3 gap-6">
           
           <div className="flex items-center gap-4">
             <div className="p-3 rounded-xl bg-surface-container-high text-primary flex items-center justify-center shrink-0 border border-white/5">
@@ -52,16 +52,6 @@ export default function Footer() {
             <div>
               <div className="font-semibold text-sm text-on-surface">24h Dispatch</div>
               <div className="text-xs text-slate-400">Priority insured express courier</div>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <div className="p-3 rounded-xl bg-surface-container-high text-primary flex items-center justify-center shrink-0 border border-white/5">
-              <RotateCcw className="w-6 h-6 text-primary-container" />
-            </div>
-            <div>
-              <div className="font-semibold text-sm text-on-surface">Hassle-Free Returns</div>
-              <div className="text-xs text-slate-400">30-day studio trial policy</div>
             </div>
           </div>
 
@@ -253,7 +243,7 @@ export default function Footer() {
               Shipping & Duties
             </Link>
             <Link href="/cancellation-returns" className="hover:text-white transition-colors">
-              Returns & Compliance
+              Cancellation Policy
             </Link>
           </div>
         </div>
