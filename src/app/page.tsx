@@ -1058,9 +1058,6 @@ export default function Home() {
                 <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
                   What buyers say
                 </h2>
-                <span className="text-xs text-secondary px-3 py-1 rounded-full border border-white/10">
-                  Sample reviews to preview the layout. They only show on the test site.
-                </span>
               </div>
 
               <div
