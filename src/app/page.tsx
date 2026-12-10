@@ -115,7 +115,7 @@ const SAMPLE_REVIEWS = [
   { name: "Rohit M.", rating: 4, text: "The battery easily lasts a full day of shooting, and it feels solid and premium. It's a bit big for a pocket, but fits my camera bag easily." },
   { name: "Vignesh P.", rating: 5, text: "Swapping gobo filters takes seconds with the silicone holder. The dot and line patterns give my product photos a creative background." },
   { name: "Simran K.", rating: 5, text: "Used the red and green colours with the heart filter at my sister's mehendi. It looked beautiful and everyone wanted to know where I got it." },
-  { name: "Meera N.", rating: 5, text: "My phone died on a camping trip near Munnar and this light charged it back up. It also lasted the whole night as a torch." },
+  { name: "Meera N.", rating: 5, text: "My phone died on a camping trip and this light charged it back up. It also lasted the whole night as a torch." },
   { name: "Arjun T.", rating: 5, text: "Stylish and tough. The aluminium body with red accents looks great on camera, and it has come along on plenty of treks." },
   { name: "Divya K.", rating: 4, text: "The white, green, yellow and red modes cover most of what I need for party videos. Would love a blue option in a future model." },
   { name: "Neha G.", rating: 5, text: "The gobo patterns completely changed my Instagram reels. The window and heart filters are my favourites." },
