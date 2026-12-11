@@ -113,7 +113,7 @@ export async function priceCartItems(rawItems: unknown): Promise<PricingResult> 
     if (item.price !== undefined && Math.abs(clientPrice - unitPrice) > 0.5) {
       return {
         ok: false,
-        error: `The price of ${product.name} has changed to ₹${unitPrice}. Please refresh your cart.`,
+        error: `The price of ${product.name} has changed to ₹${unitPrice}. Please remove it from your cart and add it again.`,
       };
     }
 
