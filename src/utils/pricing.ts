@@ -1,7 +1,6 @@
 import { db } from "@/db";
 import { products, productVariations } from "@/db/schema";
 import { and, eq, inArray } from "drizzle-orm";
-import { BUNDLE_ADDONS } from "@/utils/bundles";
 
 export const MAX_ITEM_QUANTITY = 50;
 
@@ -29,11 +28,14 @@ export type PricingResult =
   | { ok: true; items: PricedCartItem[]; subtotal: number }
   | { ok: false; error: string };
 
-function bundleAddonFor(size: string): number {
-  for (const [bundle, addon] of Object.entries(BUNDLE_ADDONS)) {
-    if (size.startsWith(bundle)) return addon;
-  }
-  return 0;
+/**
+ * Kits the store no longer sells. A cart saved in the browser before they were removed can
+ * still hold one, so checkout refuses them instead of charging for a kit that will not ship.
+ */
+const DISCONTINUED_KITS = ["Solo Creator Kit", "Pro Master Kit", "Cinema Duo Kit"];
+
+function isDiscontinuedKit(size: string): boolean {
+  return DISCONTINUED_KITS.some((kit) => size.startsWith(kit));
 }
 
 /**
@@ -83,6 +85,13 @@ export async function priceCartItems(rawItems: unknown): Promise<PricingResult> 
     const size = typeof item.size === "string" && item.size ? item.size : "Standard Kit";
     const color = typeof item.color === "string" && item.color ? item.color : null;
 
+    if (isDiscontinuedKit(size)) {
+      return {
+        ok: false,
+        error: `The ${size} is no longer sold. Please remove it from your cart and add ${product.name} again.`,
+      };
+    }
+
     // Use a variation only if it really belongs to this product
     const requestedVariationId = Number(item.variationId);
     const variation =
@@ -94,7 +103,7 @@ export async function priceCartItems(rawItems: unknown): Promise<PricingResult> 
     const basePrice = variation
       ? variation.salePrice || variation.mrp || product.salePrice || product.basePrice
       : product.salePrice || product.basePrice;
-    const unitPrice = basePrice + bundleAddonFor(size);
+    const unitPrice = basePrice;
 
     if (!(unitPrice > 0)) {
       return { ok: false, error: "A product in your cart has no valid price." };

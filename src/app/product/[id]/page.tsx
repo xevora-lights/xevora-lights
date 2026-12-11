@@ -4,7 +4,6 @@ import { useState, useEffect, use, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { BUNDLE_ADDONS } from "@/utils/bundles";
 import {
   Star,
   Check,
@@ -125,7 +124,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
   // Pricing calculations
   const basePrice = model === "10w" ? 4999 : 7499;
   const mrpPrice = model === "10w" ? 7999 : 10999;
-  const bundleAddon = BUNDLE_ADDONS[bundle] ?? 0;
+  const bundleAddon = bundle === "Solo Creator Kit" ? 0 : bundle === "Pro Master Kit" ? 1999 : 6999;
   const unitPrice = basePrice + bundleAddon;
   const unitMrp = mrpPrice + bundleAddon;
   const totalPrice = unitPrice * quantity;
