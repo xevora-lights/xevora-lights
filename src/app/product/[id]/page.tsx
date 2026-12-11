@@ -97,6 +97,8 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
     variationId: number | null;
     size: string;
     available: boolean;
+    rating: number;
+    numReviews: number;
   } | null>(null);
   const [pricingError, setPricingError] = useState(false);
 
@@ -119,6 +121,8 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
           variationId: variation?.id ?? null,
           size: variation?.size || "Standard Edition",
           available: product.isActive !== false,
+          rating: Number(product.avgRating || 0),
+          numReviews: Number(product.numReviews || 0),
         });
       })
       .catch(() => {
@@ -405,30 +409,26 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
             {/* Title & Badges */}
             <div className="flex flex-col gap-2">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="px-2.5 py-0.5 rounded-full bg-primary-container/20 text-primary text-[11px] font-bold tracking-wider uppercase border border-primary/20">
-                  BEST SELLER
-                </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-surface-container-high text-secondary text-[11px] uppercase border border-white/5">
-                  2026 Red Dot Design Winner
-                </span>
               </div>
 
               <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1">
                 Xevora QuadBeam Pro
               </h1>
 
-              {/* Reviews Aggregate */}
-              <div className="flex items-center gap-3 mt-1">
-                <div className="flex items-center text-primary-container">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-primary-container text-primary-container" />
-                  ))}
+              {/* Reviews Aggregate: only shown when Admin -> Products has a real review count */}
+              {pricing && pricing.numReviews > 0 && pricing.rating > 0 && (
+                <div className="flex items-center gap-3 mt-1">
+                  <div className="flex items-center text-primary-container">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className={`w-4 h-4 ${i < Math.round(pricing.rating) ? "fill-primary-container text-primary-container" : "text-white/20"}`} />
+                    ))}
+                  </div>
+                  <span className="font-bold text-sm text-white">{pricing.rating} / 5</span>
+                  <span className="text-xs text-secondary">
+                    ({pricing.numReviews} {pricing.numReviews === 1 ? "review" : "reviews"})
+                  </span>
                 </div>
-                <span className="font-bold text-sm text-white">4.9 / 5.0</span>
-                <span className="text-xs text-secondary">
-                  (1,248 Verified Creator Reviews)
-                </span>
-              </div>
+              )}
             </div>
 
             {/* Pricing Tier Display */}

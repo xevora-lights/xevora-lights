@@ -119,7 +119,7 @@ async function seedXevora() {
     await db.insert(offerBanners).values([
       { text: "⚡ Introducing Xevora QuadBeam Pro | Special Launch Price + Free Express Shipping", link: `/product/${productId || 1}`, order: 1 },
       { text: "🛡️ 1-Year Comprehensive Replacement Warranty on All Orders", link: "/contact", order: 2 },
-      { text: "🎬 Complimentary 20-Piece GOBO Filter Set with Creator Pro Edition", link: `/product/${productId || 1}`, order: 3 },
+      { text: "🎬 20 GOBO Pattern Filters Included in the Box", link: `/product/${productId || 1}`, order: 3 },
     ]);
 
     // 5. Site Settings
