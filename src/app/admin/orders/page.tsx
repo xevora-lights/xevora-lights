@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { ShoppingBag, Clock, CheckCircle2, Truck, Loader2, User, Phone, Ruler, ChevronDown, ChevronUp, Sparkles, Scissors, MapPin, CreditCard, X, XCircle, AlertTriangle, Check } from "lucide-react";
+import { ShoppingBag, Clock, CheckCircle2, Truck, Loader2, User, Phone, Ruler, ChevronDown, ChevronUp, Sparkles, Scissors, MapPin, CreditCard, X, XCircle, AlertTriangle, Check, Trash2 } from "lucide-react";
 
 interface OrderItem {
   id: number;
@@ -229,6 +229,52 @@ export default function AdminOrders() {
     cancelled: orders.filter(o => o.status?.toLowerCase() === "cancelled").length,
   };
 
+  const [deletingId, setDeletingId] = useState<number | null>(null);
+  const [isBulkDeleting, setIsBulkDeleting] = useState(false);
+
+  const deleteOrderRequest = async (id: number) => {
+    const res = await fetch(`/api/admin/orders/${id}`, { method: "DELETE" });
+    const data = await res.json().catch(() => ({}));
+    return Boolean(res.ok && data.success);
+  };
+
+  const deleteOrder = async (id: number) => {
+    if (!window.confirm(`Permanently delete order #${id}? This cannot be undone.`)) return;
+    setDeletingId(id);
+    try {
+      if (await deleteOrderRequest(id)) {
+        setOrders(prev => prev.filter(o => o.id !== id));
+        showToast(`Order #${id} deleted`);
+      } else {
+        showToast("Failed to delete order");
+      }
+    } catch {
+      showToast("Something went wrong");
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
+  const deleteListedOrders = async (ids: number[]) => {
+    if (ids.length === 0) return;
+    const typed = window.prompt(
+      `Permanently delete ${ids.length === 1 ? "the 1 order" : `all ${ids.length} orders`} listed below? This cannot be undone.\n\nType DELETE to confirm.`
+    );
+    if (typed?.trim() !== "DELETE") return;
+    setIsBulkDeleting(true);
+    let deleted = 0;
+    for (const id of ids) {
+      try {
+        if (await deleteOrderRequest(id)) {
+          deleted++;
+          setOrders(prev => prev.filter(o => o.id !== id));
+        }
+      } catch {}
+    }
+    setIsBulkDeleting(false);
+    showToast(deleted === ids.length ? `Deleted ${deleted} order${deleted === 1 ? "" : "s"}` : `Deleted ${deleted} of ${ids.length} orders`);
+  };
+
   const filteredOrders = orders.filter(order => {
     // Search term filter
     const s = searchTerm.toLowerCase();
@@ -390,6 +436,20 @@ export default function AdminOrders() {
         </div>
       </div>
 
+      {filteredOrders.length > 0 && (
+        <div className="flex justify-end">
+          <button
+            type="button"
+            onClick={() => deleteListedOrders(filteredOrders.map(o => o.id))}
+            disabled={isBulkDeleting}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-red-200 text-red-600 hover:bg-red-50 disabled:opacity-50 text-xs font-bold transition-all"
+          >
+            {isBulkDeleting ? <Loader2 size={14} className="animate-spin" /> : <Trash2 size={14} />}
+            <span>{isBulkDeleting ? "Deleting…" : filteredOrders.length === 1 ? "Delete the 1 listed order" : `Delete all ${filteredOrders.length} listed orders`}</span>
+          </button>
+        </div>
+      )}
+
       {filteredOrders.length === 0 ? (
         <div className="bg-white rounded-[2.5rem] p-20 shadow-sm border border-slate-200/80 text-center">
           <div className="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-6">
@@ -485,6 +545,16 @@ export default function AdminOrders() {
                     <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Amount</p>
                     <p className="text-xl font-bold text-black">₹{order.totalAmount.toLocaleString()}</p>
                   </div>
+                  <button
+                    type="button"
+                    onClick={(e) => { e.stopPropagation(); deleteOrder(order.id); }}
+                    disabled={deletingId === order.id || isBulkDeleting}
+                    aria-label={`Delete order #${order.id}`}
+                    title="Delete order"
+                    className="p-2 rounded-full text-slate-400 hover:text-red-600 hover:bg-red-50 disabled:opacity-40 transition-all"
+                  >
+                    {deletingId === order.id ? <Loader2 size={18} className="animate-spin" /> : <Trash2 size={18} />}
+                  </button>
                   <div className="p-2 rounded-full bg-slate-50 text-slate-400">
                     {expandedOrder === order.id ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
                   </div>

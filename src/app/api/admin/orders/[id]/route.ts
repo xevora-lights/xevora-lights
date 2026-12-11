@@ -1,7 +1,7 @@
 import { verifyAdminRequest } from "@/utils/auth";
 import { NextResponse } from "next/server";
 import { db } from "@/db";
-import { orders } from "@/db/schema";
+import { orders, orderItems, productReviews } from "@/db/schema";
 import { eq } from "drizzle-orm";
 
 async function isAdmin(request?: Request) {
@@ -74,5 +74,43 @@ export async function PATCH(
   } catch (error) {
     console.error("Error updating order:", error);
     return NextResponse.json({ success: false, error: "Internal Server Error" }, { status: 500 });
+  }
+}
+
+/**
+ * Permanently deletes an order with its items and any reviews linked to it.
+ * Meant for clearing test orders; real orders should be cancelled instead.
+ */
+export async function DELETE(
+  req: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const { id } = await params;
+  if (!await isAdmin(req)) {
+    return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
+  }
+
+  const orderId = parseInt(id);
+  if (!Number.isInteger(orderId) || orderId <= 0) {
+    return NextResponse.json({ success: false, error: "Invalid order ID" }, { status: 400 });
+  }
+
+  try {
+    const existing = await db.select({ id: orders.id }).from(orders).where(eq(orders.id, orderId)).limit(1);
+    if (!existing.length) {
+      return NextResponse.json({ success: false, error: "Order not found" }, { status: 404 });
+    }
+
+    // Delete child rows explicitly: SQLite only cascades when foreign keys are switched on
+    await db.transaction(async (tx) => {
+      await tx.delete(productReviews).where(eq(productReviews.orderId, orderId));
+      await tx.delete(orderItems).where(eq(orderItems.orderId, orderId));
+      await tx.delete(orders).where(eq(orders.id, orderId));
+    });
+
+    return NextResponse.json({ success: true });
+  } catch (error) {
+    console.error("[Admin Orders] Delete failed:", error);
+    return NextResponse.json({ success: false, error: "Failed to delete order" }, { status: 500 });
   }
 }
