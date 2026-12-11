@@ -2,6 +2,7 @@ import { verifyAdminRequest } from "@/utils/auth";
 import { NextResponse } from "next/server";
 import { db } from "@/db";
 import { orders, orderItems, products, users } from "@/db/schema";
+import { parseAddressContact } from "@/utils/guest-order";
 import { eq, desc, ne, and } from "drizzle-orm";
 
 async function isAdmin(request?: Request) {
@@ -16,6 +17,7 @@ export async function GET(request: Request) {
   try {
     const allOrders = await db.select({
       id: orders.id,
+      userId: orders.userId,
       totalAmount: orders.totalAmount,
       status: orders.status,
       createdAt: orders.createdAt,
@@ -59,8 +61,13 @@ export async function GET(request: Request) {
       .leftJoin(products, eq(orderItems.productId, products.id))
       .where(eq(orderItems.orderId, order.id));
 
+      // Guest orders have no account, so take the name and phone from the address
+      const contact = parseAddressContact(order.shippingAddress);
       return {
         ...order,
+        isGuest: !order.userId,
+        customerName: order.customerName || contact.name,
+        customerPhone: order.customerPhone || contact.phone,
         items: items.map(item => ({
           ...item,
           customizations: item.customizations ? JSON.parse(item.customizations) : null

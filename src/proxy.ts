@@ -109,14 +109,9 @@ export function proxy(request: NextRequest) {
     }
   }
 
-  // 3. Protect Cart Route 
-  if (pathname.startsWith("/cart") && !userSession) {
-    return NextResponse.redirect(new URL("/login", request.url));
-  }
-
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/login", "/admin/:path*", "/cart/:path*"],
+  matcher: ["/login", "/admin/:path*"],
 };

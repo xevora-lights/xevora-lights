@@ -9,25 +9,36 @@ import { calculateShippingFee } from "@/utils/shipping";
 import { getShippingConfig } from "@/utils/shipping-server";
 import { StandardCheckoutPayRequest } from "@phonepe-pg/pg-sdk-node";
 import { priceCartItems } from "@/utils/pricing";
+import { randomBytes } from "crypto";
 
 export async function POST(req: Request) {
   try {
+    // Signed-in buyers get the order on their account; everyone else checks out
+    // as a guest and is sent to a signed order-status link after payment.
     const user = await getAuthenticatedUser("auth_session");
 
-    if (!user) {
-      return NextResponse.json(
-        { success: false, error: "Authentication required" },
-        { status: 401 }
-      );
-    }
+    const { items: rawItems, totalAmount, shippingAddress: rawShippingAddress, couponCode } = await req.json();
 
-    const { items: rawItems, totalAmount, shippingAddress, couponCode } = await req.json();
-
-    if (!shippingAddress || typeof shippingAddress !== "string") {
+    const shippingAddress = typeof rawShippingAddress === "string" ? rawShippingAddress.trim() : "";
+    if (!shippingAddress || shippingAddress.length > 600) {
       return NextResponse.json(
         { success: false, error: "Shipping address is required" },
         { status: 400 }
       );
+    }
+
+    // Guests type the address on the spot, so check it has a name, a 6-digit
+    // pincode and a 10-digit Indian mobile number before taking payment.
+    if (!user) {
+      const name = /Name:\s*([^,]+)/i.exec(shippingAddress)?.[1]?.trim() || "";
+      const pincode = /Pincode:\s*(\d+)/i.exec(shippingAddress)?.[1] || "";
+      const phoneDigits = (/Contact:\s*([+\d\s-]+)/i.exec(shippingAddress)?.[1] || "").replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "");
+      if (!name || !/^[1-9]\d{5}$/.test(pincode) || !/^[6-9]\d{9}$/.test(phoneDigits)) {
+        return NextResponse.json(
+          { success: false, error: "Please enter your name, a 6-digit pincode and a 10-digit mobile number." },
+          { status: 400 }
+        );
+      }
     }
 
     // Re-price every item from the database; client-sent prices are never charged
@@ -44,7 +55,7 @@ export async function POST(req: Request) {
       const couponValidation = await validateAndCalculateCoupon(
         couponCode,
         items,
-        user.id
+        user?.id ?? null
       );
       if (!couponValidation.valid) {
         return NextResponse.json(
@@ -77,8 +88,8 @@ export async function POST(req: Request) {
       );
     }
 
-    // Append new shipping address to user's saved addresses
-    if (shippingAddress) {
+    // Append new shipping address to a signed-in user's saved addresses
+    if (user && shippingAddress) {
       let addresses: string[] = [];
       if (user.address) {
         try {
@@ -98,13 +109,13 @@ export async function POST(req: Request) {
     }
 
     // Generate unique merchant order ID for PhonePe
-    const merchantOrderId = `PP_ORDER_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+    const merchantOrderId = `PP_ORDER_${Date.now()}_${randomBytes(8).toString("hex")}`;
 
     // Create Order in DB with status "payment_pending"
     const [newOrder] = await db
       .insert(orders)
       .values({
-        userId: user.id,
+        userId: user?.id ?? null,
         totalAmount: expectedTotal,
         status: "payment_pending",
         paymentStatus: "pending",
