@@ -24,6 +24,7 @@ interface Order {
   createdAt: string;
   customerName: string;
   customerPhone: string;
+  isGuest?: boolean;
   shippingAddress: string;
   couponCode: string | null;
   discountAmount: number | null;
@@ -592,7 +593,10 @@ export default function AdminOrders() {
                       <div className="bg-white p-5 rounded-2xl border border-slate-200/80 space-y-4">
                         <div className="flex items-center justify-between">
                           <span className="text-[10px] font-bold text-slate-400 uppercase">Name</span>
-                          <span className="text-xs font-black text-black">{order.customerName || "Guest User"}</span>
+                          <span className="text-xs font-black text-black">
+                            {order.customerName || "Guest"}
+                            {order.isGuest && <span className="ml-1.5 text-[10px] font-bold text-slate-500">(guest checkout)</span>}
+                          </span>
                         </div>
                         <div className="flex items-center justify-between">
                           <span className="text-[10px] font-bold text-slate-400 uppercase">Phone</span>

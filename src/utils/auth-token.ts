@@ -5,7 +5,7 @@ const FIREBASE_JWKS = createRemoteJWKSet(
   new URL("https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com")
 );
 
-function getSessionSecretKey(): Uint8Array {
+export function getSessionSecretKey(): Uint8Array {
   let secret = process.env.FIREBASE_PRIVATE_KEY || process.env.SESSION_SECRET;
   if (!secret) {
     if (process.env.NODE_ENV === "production") {

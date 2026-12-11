@@ -4,6 +4,14 @@ import { orders, orderItems, cartItems } from "@/db/schema";
 import { and, eq } from "drizzle-orm";
 import { getPhonePeClient } from "@/utils/phonepe";
 import { PHONEPE_FAILED_STATES, PHONEPE_SUCCESS_STATES } from "@/utils/pricing";
+import { guestOrderPath } from "@/utils/guest-order";
+
+// Signed-in buyers see the order in their account; guests get a signed
+// order-status link (they have no account to log into).
+async function orderPagePath(order: { id: number; userId: number | null }, payment: "success" | "pending") {
+  if (order.userId) return `/profile/orders?payment=${payment}&orderId=${order.id}`;
+  return guestOrderPath(order.id, payment);
+}
 
 function getBaseUrl(req: Request): string {
   const host = req.headers.get("x-forwarded-host") || req.headers.get("host");
@@ -58,7 +66,7 @@ async function handleCallback(req: Request) {
       
       // If Webhook already confirmed payment, redirect gracefully to orders page
       if (order.paymentStatus === "paid") {
-        return NextResponse.redirect(`${baseUrl}/profile/orders?payment=success&orderId=${order.id}`);
+        return NextResponse.redirect(`${baseUrl}${await orderPagePath(order, "success")}`);
       }
 
       return NextResponse.redirect(`${baseUrl}/cart?error=status_verification_failed`);
@@ -91,12 +99,12 @@ async function handleCallback(req: Request) {
         await db.delete(cartItems).where(eq(cartItems.userId, order.userId));
       }
 
-      console.log(`[PhonePe Callback] Payment verified successfully for order #${order.id}. Redirecting to profile orders.`);
-      return NextResponse.redirect(`${baseUrl}/profile/orders?payment=success&orderId=${order.id}`);
+      console.log(`[PhonePe Callback] Payment verified successfully for order #${order.id}.`);
+      return NextResponse.redirect(`${baseUrl}${await orderPagePath(order, "success")}`);
     } else if (!isFailed) {
       // Payment still processing (e.g. UPI PENDING): keep the order so a later webhook can confirm it
       console.log(`[PhonePe Callback] Payment for order #${order.id} is still ${state || "unknown"}; keeping order.`);
-      return NextResponse.redirect(`${baseUrl}/profile/orders?payment=pending&orderId=${order.id}`);
+      return NextResponse.redirect(`${baseUrl}${await orderPagePath(order, "pending")}`);
     } else {
       // Payment definitely failed or was cancelled: Delete unconfirmed pending order record
       // NOTE: Cart items are intentionally NOT deleted, allowing user to retry

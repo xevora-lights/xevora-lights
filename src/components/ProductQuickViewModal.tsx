@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { getProductImageUrls } from "@/utils/product";
 import Link from "next/link";
-import { useRouter, usePathname } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useCartStore } from "@/store/useCartStore";
 
 interface Variation {
@@ -48,7 +48,6 @@ interface ProductQuickViewProps {
 
 export default function ProductQuickViewModal({ isOpen, onClose, product }: ProductQuickViewProps) {
   const router = useRouter();
-  const pathname = usePathname();
   const addItem = useCartStore((state) => state.addItem);
 
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
@@ -120,18 +119,7 @@ export default function ProductQuickViewModal({ isOpen, onClose, product }: Prod
   const handleAddToCart = async () => {
     setIsAddingToCart(true);
 
-    try {
-      const sessionRes = await fetch("/api/auth/session", { cache: "no-store" });
-      const sessionData = await sessionRes.json();
-      if (!sessionData || !sessionData.authenticated) {
-        window.location.href = `/login?redirect=${encodeURIComponent(pathname)}`;
-        return;
-      }
-    } catch (err) {
-      window.location.href = `/login?redirect=${encodeURIComponent(pathname)}`;
-      return;
-    }
-
+    // No sign-in needed: guests can add to cart and check out
     try {
       const itemSize = selectedVariation?.size || selectedWeight || "Default";
       const itemPrice = currentPrice;
@@ -158,7 +146,7 @@ export default function ProductQuickViewModal({ isOpen, onClose, product }: Prod
     }
   };
 
-  const productDescription = currentProduct.description || "Packed with authentic coastal flavor. Hygienically processed and traditional sun-dried.";
+  const productDescription = currentProduct.description || "";
   const productCategory = currentProduct.category || "Lighting";
   const variationsList: Variation[] = currentProduct.variations || [];
 

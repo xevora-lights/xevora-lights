@@ -60,6 +60,8 @@ function CartContent() {
   const [selectedAddressIndex, setSelectedAddressIndex] = useState<number | null>(null);
   const [fetchingAddress, setFetchingAddress] = useState(false);
   const [checkoutNotice, setCheckoutNotice] = useState<string | null>(null);
+  // True when the buyer isn't signed in: they check out as a guest
+  const [isGuest, setIsGuest] = useState(false);
 
   const [newAddress, setNewAddress] = useState({
     fullName: "",
@@ -193,6 +195,7 @@ function CartContent() {
     setFetchingAddress(true);
     try {
       const res = await fetch("/api/profile/address");
+      setIsGuest(res.status === 401);
       const data = await res.json();
       if (data.success && data.addresses && data.addresses.length > 0) {
         setSavedAddresses(data.addresses);
@@ -212,7 +215,10 @@ function CartContent() {
 
   const getResolvedShippingAddress = () => {
     if (showNewAddressForm) {
-      return `Name: ${newAddress.fullName.trim()}, Street: ${newAddress.street.trim()}, City: ${newAddress.city.trim()}, State: ${newAddress.state.trim()}, Pincode: ${newAddress.pincode.trim()}, Contact: ${newAddress.phone.trim()}`;
+      // Commas separate the fields, so keep them out of the name
+      const name = newAddress.fullName.replace(/,/g, " ").trim();
+      const phone = newAddress.phone.replace(/\D/g, "");
+      return `Name: ${name}, Street: ${newAddress.street.trim()}, City: ${newAddress.city.trim()}, State: ${newAddress.state.trim()}, Pincode: ${newAddress.pincode.trim()}, Contact: ${phone}`;
     }
     return savedAddresses[selectedAddressIndex || 0] || "";
   };
@@ -231,8 +237,12 @@ function CartContent() {
         alert("Please complete all delivery address fields.");
         return;
       }
-      if (newAddress.phone.trim().length < 10) {
-        alert("Please enter a valid 10-digit contact number.");
+      if (!/^[1-9]\d{5}$/.test(newAddress.pincode.trim())) {
+        alert("Please enter a valid 6-digit PIN code.");
+        return;
+      }
+      if (!/^[6-9]\d{9}$/.test(newAddress.phone.replace(/\D/g, ""))) {
+        alert("Please enter a valid 10-digit mobile number.");
         return;
       }
     } else {
@@ -680,12 +690,22 @@ function CartContent() {
                     <MapPin className="w-5 h-5 text-primary-container" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-lg text-white">Delivery Coordinates</h3>
+                    <h3 className="font-bold text-lg text-white">Delivery Address</h3>
                     <p className="text-xs text-secondary">
-                      Select destination address for BlueDart dispatch
+                      Where should we deliver your order? (India only)
                     </p>
                   </div>
                 </div>
+
+                {isGuest && !fetchingAddress && (
+                  <div className="mb-4 p-3 rounded-xl bg-surface-container border border-white/10 text-xs text-secondary leading-relaxed">
+                    You&apos;re checking out as a guest, no account needed. After payment you&apos;ll get a link to
+                    your order page, so please save it.{" "}
+                    <a href="/login?redirect=/cart" className="text-white underline hover:text-primary">
+                      Sign in instead
+                    </a>
+                  </div>
+                )}
 
                 {fetchingAddress ? (
                   <div className="py-12 flex justify-center">
@@ -781,6 +801,7 @@ function CartContent() {
                           <input
                             type="text"
                             placeholder="PIN Code"
+                            inputMode="numeric"
                             maxLength={6}
                             value={newAddress.pincode}
                             onChange={(e) => setNewAddress({ ...newAddress, pincode: e.target.value })}
@@ -788,7 +809,8 @@ function CartContent() {
                           />
                           <input
                             type="tel"
-                            placeholder="Phone number"
+                            placeholder="Mobile number"
+                            inputMode="numeric"
                             maxLength={10}
                             value={newAddress.phone}
                             onChange={(e) => setNewAddress({ ...newAddress, phone: e.target.value })}
