@@ -48,11 +48,18 @@ const DEFAULT_PRODUCT = {
   numReviews: 0,
   size: "Studio Pro Edition",
   slotLabel: "XEVORA FLAGSHIP",
+  // Same features as the spec table on the product page
   specBullets: [
-    "30W white laser LED with 4 colour modes",
+    "30W white laser LED",
+    "4 colour modes: white, green, yellow and red",
     "CRI 96 true-to-life colours",
-    "7+ hours from a 10,000 mAh built-in battery",
-    "Telescopic zoom + 20 gobo filters included"
+    "Telescopic zoom: wide flood to focused beam",
+    "20 gobo pattern filters + silicone filter holder included",
+    "10,000 mAh built-in battery, 7+ hours of light",
+    "Works as a power bank to charge your phone",
+    "Digital battery display and USB Type-C charging",
+    "Durable aluminium alloy body, splash resistant",
+    "Universal mount fits standard tripods (tripod not included)"
   ]
 };
 
@@ -556,17 +563,6 @@ export default function Home() {
                     </span>
                   </div>
 
-                  {/* Coupon Promo Banner */}
-                  <div className="p-3 rounded-xl bg-surface-container-high flex items-center justify-between border border-white/5">
-                    <div className="flex items-center gap-2">
-                      <span className="text-primary text-xs">🎟️</span>
-                      <span className="text-xs text-secondary">
-                        VIP Coupon applied: <strong className="text-white">STUDIO20</strong>
-                      </span>
-                    </div>
-                    <span className="text-xs text-primary uppercase font-bold">Active</span>
-                  </div>
-
                   {/* Spec Bullets */}
                   <ul className="flex flex-col gap-3 text-sm text-secondary">
                     {product.specBullets.map((bullet, idx) => (
@@ -606,7 +602,7 @@ export default function Home() {
                     </span>
                   </button>
                   <div className="text-[11px] text-center text-slate-400">
-                    Free Express Priority Shipping • 1-Year Comprehensive Warranty
+                    Delivery across India • 1-Year Warranty
                   </div>
                 </div>
 
