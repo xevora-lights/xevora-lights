@@ -1,76 +1,69 @@
-import React from "react";
+import PolicyPage, { type PolicySection } from "@/components/PolicyPage";
 
 export const metadata = {
-  title: "Shipping Policy / Delivery Policy - Xevora Lights",
-  description: "Read the official Shipping and Delivery Policy of Xevora Lights.",
+  title: "Shipping & Payment Policy | Xevora Lights",
+  description:
+    "How Xevora Lights ships orders within India, delivery times, tracking, damaged parcels and accepted payment methods.",
 };
+
+const sections: PolicySection[] = [
+  {
+    title: "Where we deliver",
+    body: [
+      "We deliver to addresses within India only. We do not ship outside India.",
+      "Because every order ships within India, there are no customs or import duties to pay.",
+    ],
+  },
+  {
+    title: "Dispatch and delivery times",
+    body: [
+      "Orders are dispatched after payment is confirmed, usually within 1 working day.",
+      "Delivery normally takes 3–7 working days after dispatch, depending on your location. Remote areas can take longer, and courier delays, public holidays or bad weather can add a few days.",
+      "If your order hasn't arrived within 10 working days of dispatch, contact us and we'll chase the courier for you.",
+    ],
+  },
+  {
+    title: "Shipping charges",
+    body: [
+      "The shipping charge, if any, is shown in your cart and at checkout before you pay. You will not be charged anything extra on delivery.",
+    ],
+  },
+  {
+    title: "Tracking your order",
+    body: [
+      "Once your order ships, we share the courier name and tracking number with you. You can also see them under My Orders in your account.",
+    ],
+  },
+  {
+    title: "Damaged or tampered parcels",
+    body: [
+      "Every parcel is packed securely. If it arrives damaged, opened or tampered with, please take photos or a video of the parcel and the product and contact us within 48 hours of delivery with your order number.",
+      "If the product is damaged in transit, we will replace it or refund you in full at no cost to you.",
+    ],
+  },
+  {
+    title: "Wrong or incomplete address",
+    body: [
+      "Please check your address and phone number before paying. If the courier can't deliver because the address or phone number is wrong or unreachable, the parcel is returned to us.",
+      "We can then send it again to the correct address. You pay only the courier's actual re-delivery charge, which we tell you before re-sending. If you'd rather cancel at that point, we refund the product price.",
+    ],
+  },
+  {
+    title: "Payment methods",
+    body: [
+      "We accept prepaid payments only: UPI, debit and credit cards, and net banking, processed securely by PhonePe. We never see or store your card or bank details.",
+      "Cash on delivery (COD) is not available.",
+    ],
+  },
+];
 
 export default function ShippingPolicyPage() {
   return (
-    <main className="min-h-screen bg-[#FAF6ED] text-[#3b2314] font-sans selection:bg-[#8c6239]/20 pb-24">
-      <div className="max-w-4xl mx-auto px-6 pt-16 pb-12">
-        <h1 className="text-3xl md:text-5xl font-serif font-black text-[#8c6239] mb-10 tracking-wide">
-          Shipping Policy
-        </h1>
-
-        <div className="space-y-8 text-sm text-black/85 leading-relaxed font-medium bg-white p-8 md:p-12 rounded-3xl border border-[#8c6239]/10 shadow-sm">
-          
-          {/* Section 1: Shipment processing time */}
-          <div className="space-y-3">
-            <h2 className="text-xl font-serif font-bold text-[#8c6239]">
-              Shipment processing time
-            </h2>
-            <p>All orders within India will be delivered within 3-7 business days.</p>
-            <p>All International shipments will be delivered as per the destination, please reach out to our customer support for additional details.</p>
-            <p>All sweets, snacks, pickles, and special food items require 1 day preparation so that the orders will be delayed by 1 day.</p>
-          </div>
-
-          {/* Section 2: Shipment confirmation and order tracking */}
-          <div className="space-y-3 border-t border-[#8c6239]/10 pt-6">
-            <h2 className="text-xl font-serif font-bold text-[#8c6239]">
-              Shipment confirmation and order tracking
-            </h2>
-            <p>We use multiple services based on your delivery location, once after our shipment has started you will receive emails and mobile notification about shipment tracking.</p>
-          </div>
-
-          {/* Section 3: Customs, duties, and taxes */}
-          <div className="space-y-3 border-t border-[#8c6239]/10 pt-6">
-            <h2 className="text-xl font-serif font-bold text-[#8c6239]">
-              Customs, duties, and taxes
-            </h2>
-            <p>All custom duties and taxes should be paid by the customer. We do not take any responsibility for the same.</p>
-          </div>
-
-          {/* Section 4: Damages */}
-          <div className="space-y-3 border-t border-[#8c6239]/10 pt-6">
-            <h2 className="text-xl font-serif font-bold text-[#8c6239]">
-              Damages
-            </h2>
-            <p>Any damages during the shipment is not our concern, however every shipment has been insured by the specified amount which customers can pay while check out and will be able to claim the insured amount. All damages should be reported with photo or video proof within 24 hours of delivery.</p>
-          </div>
-
-          {/* Section 5: International Shipping Policy */}
-          <div className="space-y-3 border-t border-[#8c6239]/10 pt-6">
-            <h2 className="text-xl font-serif font-bold text-[#8c6239]">
-              International Shipping Policy
-            </h2>
-            <p>At Xevora Lights we do not import or export any goods from India to any other countries. You may place the order online for international countries through our partners but Xevora Lights is not liable for shipment of your goods. You may contact the vendor directly on <a href="mailto:Xevora.Lights@gmail.com" className="text-[#8c6239] hover:underline font-semibold">Xevora.Lights@gmail.com</a> further to any queries all the import and export duties should be borne by you only.</p>
-          </div>
-
-          {/* Section 6: Incorrect Address or Contact Information */}
-          <div className="space-y-3 border-t border-[#8c6239]/10 pt-6">
-            <h2 className="text-xl font-serif font-bold text-[#8c6239]">
-              Incorrect Address or Contact Information
-            </h2>
-            <p>The customer is solely responsible for providing a complete, accurate, and deliverable shipping address along with a valid contact number at the time of placing the order.</p>
-            <p>If the customer provides an incorrect, incomplete, invalid, or unreachable contact number, or an incorrect, incomplete, or undeliverable shipping address, and the shipment cannot be successfully delivered, no further delivery attempts shall be made by Xevora Lights or its logistics partners.</p>
-            <p>In such cases, the shipment will be returned to the designated warehouse or return facility. The customer may request re-dispatch of the same shipment to a corrected address only after payment of all applicable re-shipping, handling, storage, and administrative charges as determined by Xevora Lights.</p>
-            <p>No refund, replacement, exchange, cancellation, credit note, or compensation shall be provided for orders returned due to incorrect or incomplete customer-provided information. Any products that are perishable, food-related, or have limited shelf life may become ineligible for re-dispatch at the sole discretion of Xevora Lights.</p>
-            <p>Xevora Lights shall not be held liable for any loss, damage, delay, deterioration of product quality, or additional expenses arising from incorrect customer-provided contact details or shipping information.</p>
-          </div>
-
-        </div>
-      </div>
-    </main>
+    <PolicyPage
+      title="Shipping & Payment Policy"
+      updated="11 December 2026"
+      intro="This policy applies to orders placed on this website with Xevora Lights, a brand of Ankart Enterprises."
+      sections={sections}
+    />
   );
 }

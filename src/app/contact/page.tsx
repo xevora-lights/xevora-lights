@@ -253,13 +253,13 @@ export default function ContactPage() {
           </div>
 
           <p className="text-sm text-secondary">
-            For delivery and cancellations, see our{" "}
+            For delivery, payment, cancellations and returns, see our{" "}
             <Link href="/shipping-policy" className="text-white underline hover:text-primary transition-colors">
-              Shipping policy
+              Shipping & Payment policy
             </Link>{" "}
             and{" "}
             <Link href="/cancellation-returns" className="text-white underline hover:text-primary transition-colors">
-              Cancellation policy
+              Cancellation & Returns policy
             </Link>
             .
           </p>

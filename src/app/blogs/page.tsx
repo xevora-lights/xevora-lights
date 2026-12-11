@@ -60,10 +60,10 @@ export default function BlogsPage() {
       <section className="max-w-4xl mx-auto px-6 pt-16 pb-4 border-b border-[#8c6239]/10">
         <div className="text-center max-w-2xl mx-auto space-y-4">
           <h1 className="text-3xl md:text-5xl font-serif font-black text-[#8c6239] leading-tight">
-            Our Blog &amp; Recipes
+            Our Blog
           </h1>
           <p className="text-xs md:text-sm text-black/60 font-medium leading-relaxed">
-            Discover traditional dry fish recipes, culinary tips, and stories directly from the traditional coastal kitchens.
+            Lighting tips, setup guides and creator stories from the Xevora team.
           </p>
         </div>
       </section>
@@ -77,7 +77,7 @@ export default function BlogsPage() {
             </div>
             <h3 className="text-xl font-serif font-black text-black">New Stories Coming Soon</h3>
             <p className="text-black/60 leading-relaxed text-xs max-w-sm mx-auto">
-              We are currently preparing authentic recipes and articles. Please check back shortly!
+              We are preparing our first lighting guides. Please check back soon!
             </p>
             <Link 
               href="/" 

@@ -13,7 +13,6 @@ import {
   Truck, 
   Headphones, 
   ShieldCheck, 
-  Flame, 
   ShoppingCart,
   ExternalLink,
   Loader2
@@ -160,7 +159,7 @@ export default function ProductQuickViewModal({ isOpen, onClose, product }: Prod
   };
 
   const productDescription = currentProduct.description || "Packed with authentic coastal flavor. Hygienically processed and traditional sun-dried.";
-  const productCategory = currentProduct.category || "Dry Fish";
+  const productCategory = currentProduct.category || "Lighting";
   const variationsList: Variation[] = currentProduct.variations || [];
 
   return (
@@ -292,14 +291,13 @@ export default function ProductQuickViewModal({ isOpen, onClose, product }: Prod
 
           {/* Ratings & Review Count */}
           <div className="flex items-center space-x-3 text-xs">
-            <div className="flex items-center text-amber-500 font-bold">
-              <Star size={14} className="fill-amber-400 text-amber-400 mr-1" />
-              <span>{currentProduct.avgRating || 4.5}</span>
-              <span className="text-gray-400 font-normal ml-1">({currentProduct.numReviews || 120} reviews)</span>
-            </div>
-            <span className="px-2 py-0.5 bg-red-500 text-white font-bold text-[10px] uppercase rounded-full flex items-center gap-1 shadow-sm">
-              <Flame size={12} /> Bestseller
-            </span>
+            {Number(currentProduct.numReviews) > 0 && Number(currentProduct.avgRating) > 0 && (
+              <div className="flex items-center text-amber-500 font-bold">
+                <Star size={14} className="fill-amber-400 text-amber-400 mr-1" />
+                <span>{currentProduct.avgRating}</span>
+                <span className="text-gray-400 font-normal ml-1">({currentProduct.numReviews} reviews)</span>
+              </div>
+            )}
           </div>
 
           {/* Price Box */}
@@ -316,10 +314,6 @@ export default function ProductQuickViewModal({ isOpen, onClose, product }: Prod
               )}
             </div>
 
-            <div className="text-[10px] font-bold text-red-600 flex items-center gap-1">
-              <Flame size={12} className="animate-bounce" />
-              <span>Selling Fast</span>
-            </div>
           </div>
 
           {/* REAL Product Description from Database */}

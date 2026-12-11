@@ -87,12 +87,11 @@ export default function TermsConditions() {
             </h2>
             <p>We accept the following forms of payment:</p>
             <ul className="list-disc pl-6 space-y-1">
-              <li>Visa</li>
-              <li>Mastercard</li>
-              <li>American Express</li>
-              <li>Discover</li>
-              <li>UPI / Netbanking / RuPay</li>
+              <li>UPI</li>
+              <li>Debit and credit cards</li>
+              <li>Net banking</li>
             </ul>
+            <p>Cash on delivery (COD) is not available.</p>
             <p>
               You agree to provide current, complete, and accurate purchase and account information for all purchases made via the Site. You further agree to promptly update account and payment information, including email address, payment method, and payment card expiration date, so that we can complete your transactions and contact you as needed. Sales tax will be added to the price of purchases as deemed required by us. We may change prices at any time. All payments shall be in INR.
             </p>
@@ -107,10 +106,10 @@ export default function TermsConditions() {
           {/* Section 7: RETURN POLICY */}
           <div className="space-y-3 border-t border-[#8c6239]/10 pt-6">
             <h2 className="text-xl font-serif font-bold text-[#8c6239]">
-              CANCELLATION POLICY
+              CANCELLATION AND RETURNS
             </h2>
             <p>
-              Please review our <a href="/cancellation-returns" className="text-[#8c6239] hover:underline font-bold">Cancellation Policy</a> posted on the Site prior to making any purchases.
+              We do not accept returns for change of mind. Damaged, faulty, wrong or not-as-described items are replaced or refunded. Please review our <a href="/cancellation-returns" className="text-[#8c6239] hover:underline font-bold">Cancellation &amp; Returns Policy</a> posted on the Site prior to making any purchases.
             </p>
           </div>
 

@@ -249,7 +249,7 @@ export default function ReelsCarouselSection() {
       <div className="flex flex-col items-center text-center mb-8 px-4">
         <div className="flex items-center space-x-2 text-[#8c6239] text-xs font-black uppercase tracking-[0.2em] mb-2">
           <Sparkles size={14} className="animate-spin text-[#8c6239]" />
-          <span>Watch & Shop Real Customer Recipes</span>
+          <span>Watch Real Creator Reels</span>
         </div>
         <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-black text-[#3b2314] tracking-tight">
           Trending Coastal Reels

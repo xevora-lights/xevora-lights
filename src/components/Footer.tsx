@@ -240,10 +240,10 @@ export default function Footer() {
               Terms of Service
             </Link>
             <Link href="/shipping-policy" className="hover:text-white transition-colors">
-              Shipping & Duties
+              Shipping & Payment
             </Link>
             <Link href="/cancellation-returns" className="hover:text-white transition-colors">
-              Cancellation Policy
+              Cancellation & Returns
             </Link>
           </div>
         </div>

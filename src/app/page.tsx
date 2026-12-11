@@ -44,8 +44,8 @@ const DEFAULT_PRODUCT = {
   discount: 32,
   image: "/images/quadbeam/quadbeam-pro-01-main.jpg",
   stock: 18,
-  rating: 4.9,
-  numReviews: 341,
+  rating: 0,
+  numReviews: 0,
   size: "Studio Pro Edition",
   slotLabel: "XEVORA FLAGSHIP",
   specBullets: [
@@ -320,18 +320,6 @@ export default function Home() {
                 Turn any ordinary blank room into a moody, high-end film set. 20 gobo pattern filters, 4 colour modes, 7+ hours of battery and CRI 96 true-to-life colour — all in one 30W light by Xevora.
               </p>
 
-              {/* Social Proof Pill */}
-              <div className="flex items-center gap-3 py-2 px-4 rounded-xl bg-surface-container-low max-w-fit border border-white/5">
-                <div className="flex text-primary-container">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-primary-container text-primary-container" />
-                  ))}
-                </div>
-                <span className="text-xs sm:text-sm font-semibold text-white">
-                  Trusted by 50,000+ creators & cinematographers
-                </span>
-              </div>
-
               {/* CTAs */}
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <a
@@ -359,7 +347,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-white/5">
                   <CreditCard className="w-4 h-4 text-primary shrink-0" />
-                  <span className="text-xs text-secondary leading-snug">Flexible Pay / COD</span>
+                  <span className="text-xs text-secondary leading-snug">UPI, Cards & Netbanking</span>
                 </div>
                 <div className="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-white/5">
                   <Rocket className="w-4 h-4 text-primary shrink-0" />
@@ -545,14 +533,17 @@ export default function Home() {
                         </span>
                       )}
                     </div>
-                    <div className="flex items-center gap-2">
-                      <div className="flex text-primary-container">
-                        {[...Array(5)].map((_, i) => (
-                          <Star key={i} className="w-3.5 h-3.5 fill-primary-container text-primary-container" />
-                        ))}
+                    {/* Only shown when Admin -> Products has a real review count */}
+                    {product.numReviews > 0 && product.rating > 0 && (
+                      <div className="flex items-center gap-2">
+                        <div className="flex text-primary-container">
+                          {[...Array(5)].map((_, i) => (
+                            <Star key={i} className={`w-3.5 h-3.5 ${i < Math.round(product.rating) ? "fill-primary-container text-primary-container" : "text-white/20"}`} />
+                          ))}
+                        </div>
+                        <span className="text-xs text-secondary">{product.rating} ({product.numReviews} {product.numReviews === 1 ? "review" : "reviews"})</span>
                       </div>
-                      <span className="text-xs text-secondary">{product.rating} ({product.numReviews} verified studio reviews)</span>
-                    </div>
+                    )}
                   </div>
 
                   <div className="flex items-baseline gap-3">
@@ -1183,11 +1174,6 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary-container/5 to-transparent pointer-events-none" />
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 relative z-10 text-center flex flex-col items-center gap-8">
           
-          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-container text-primary text-xs uppercase border border-white/5">
-            <span className="w-2 h-2 rounded-full bg-primary-container animate-ping" />
-            Limited Launch Units Remaining
-          </div>
-
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white max-w-3xl leading-tight">
             Ready to upgrade your lighting to{" "}
             <span className="text-primary-container drop-shadow-[0_0_24px_rgba(229,26,52,0.45)]">
