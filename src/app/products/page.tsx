@@ -13,10 +13,10 @@ export default async function ProductsCatalogPage() {
     .orderBy(desc(products.id));
 
   return (
-    <div className="bg-[#090a0f] text-slate-100 min-h-screen pt-28 pb-20 px-4 sm:px-6 lg:px-8">
+    <div className="bg-[#090a0f] text-slate-100 min-h-screen pt-12 sm:pt-16 pb-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-xs uppercase font-mono tracking-widest text-[#00e5ff] bg-[#00e5ff]/10 px-3 py-1 rounded-full border border-[#00e5ff]/20">
+          <span className="text-xs uppercase tracking-widest text-[#00e5ff] bg-[#00e5ff]/10 px-3 py-1 rounded-full border border-[#00e5ff]/20">
             Engineered Illumination
           </span>
           <h1 className="text-4xl sm:text-5xl font-extrabold text-white mt-4 tracking-tight">
@@ -49,7 +49,7 @@ export default async function ProductsCatalogPage() {
                       alt={p.name}
                       className="max-h-full max-w-full object-contain rounded-xl group-hover:scale-105 transition-transform duration-500"
                     />
-                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-[#00e5ff]/20 text-[#00e5ff] border border-[#00e5ff]/30">
+                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#00e5ff]/20 text-[#00e5ff] border border-[#00e5ff]/30">
                       FLAGSHIP
                     </span>
                   </div>
@@ -63,18 +63,18 @@ export default async function ProductsCatalogPage() {
 
                   {/* Highlights */}
                   {specs && (
-                    <div className="mt-4 space-y-1.5 text-xs text-slate-300 font-mono border-t border-white/5 pt-4">
+                    <div className="mt-4 space-y-1.5 text-xs text-slate-300 border-t border-white/5 pt-4">
                       <div>⚡ {specs.lightSource || "Quad-Source Emitter"}</div>
                       <div>🎨 {specs.colourModes || "4 Spectrum Modes"}</div>
-                      <div>🔋 {specs.power || "10,000 mAh Swappable"}</div>
+                      <div>🔋 {specs.power || "10,000 mAh Built-in"}</div>
                     </div>
                   )}
                 </div>
 
                 <div className="mt-8 pt-4 border-t border-white/10 flex items-center justify-between">
                   <div>
-                    <div className="text-xs text-slate-400 font-mono">Starting at</div>
-                    <div className="text-xl font-extrabold text-white font-mono">
+                    <div className="text-xs text-slate-400">Starting at</div>
+                    <div className="text-xl font-extrabold text-white">
                       ₹{(p.salePrice || p.basePrice).toLocaleString()}
                     </div>
                   </div>
@@ -92,9 +92,9 @@ export default async function ProductsCatalogPage() {
 
           {/* Teaser for upcoming models */}
           <div className="rounded-3xl bg-white/[0.01] border border-dashed border-white/10 p-8 flex flex-col justify-center items-center text-center">
-            <span className="text-[10px] font-mono tracking-widest text-slate-500 uppercase mb-2">Coming Soon</span>
-            <h3 className="text-lg font-bold text-slate-300">G-Flash Pocket Mini</h3>
-            <p className="text-xs text-slate-500 mt-2 max-w-xs">
+            <span className="text-[11px] tracking-widest text-slate-400 uppercase mb-2">Coming Soon</span>
+            <h3 className="text-lg font-bold text-slate-300">QuadBeam Mini</h3>
+            <p className="text-xs text-slate-400 mt-2 max-w-xs">
               Everyday carry (EDC) ultra-compact edition with integrated dual laser collimation.
             </p>
           </div>

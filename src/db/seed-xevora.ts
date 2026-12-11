@@ -15,7 +15,7 @@ async function seedXevora() {
     }).onConflictDoNothing();
 
     // 2. Clear old test products or insert flagship if not exists
-    const existing = await db.select().from(products).where(eq(products.name, "Xevora G-Flash Quad-Emitter Series"));
+    const existing = await db.select().from(products).where(eq(products.name, "Xevora QuadBeam Pro Series"));
 
     const specsData = {
       lightSource: 'Quad-source emitter ("white-laser"-type LED module)',
@@ -30,7 +30,7 @@ async function seedXevora() {
       beamDistance: '1,200 Meters Long Throw',
       maxLumens: '3,200 Lumens Peak Output',
       inTheBox: [
-        '1× Xevora G-Flash Quad-Source Tactical Light',
+        '1× Xevora QuadBeam Pro Tactical Light',
         '3× 18650 High-Capacity Lithium Cells (10,000 mAh combined)',
         '1× USB Type-C Fast-Charging Cable',
         '1× Military-Grade Tactical Lanyard',
@@ -43,7 +43,7 @@ async function seedXevora() {
 
     if (!productId) {
       const inserted = await db.insert(products).values({
-        name: "Xevora G-Flash Quad-Emitter Series",
+        name: "Xevora QuadBeam Pro Series",
         description: "The pinnacle of portable illumination. Featuring an advanced quad-source 'white-laser' LED emitter module, 4 selectable color spectrums (White, Ice-blue, Yellow, Golden), smooth telescopic optical zoom from wide flood to intense spot, and a monster 10,000 mAh swappable 3-cell battery pack with real-time digital OLED readout.",
         basePrice: 8999,
         salePrice: 5999,
@@ -117,7 +117,7 @@ async function seedXevora() {
     // 4. Offer Banners
     await db.delete(offerBanners);
     await db.insert(offerBanners).values([
-      { text: "⚡ Introducing Xevora G-Flash Quad-Emitter | Special Launch Price + Free Express Shipping", link: `/product/${productId || 1}`, order: 1 },
+      { text: "⚡ Introducing Xevora QuadBeam Pro | Special Launch Price + Free Express Shipping", link: `/product/${productId || 1}`, order: 1 },
       { text: "🛡️ 1-Year Comprehensive Replacement Warranty on All Orders", link: "/contact", order: 2 },
       { text: "🎬 Complimentary 20-Piece GOBO Filter Set with Creator Pro Edition", link: `/product/${productId || 1}`, order: 3 },
     ]);
@@ -154,7 +154,7 @@ async function seedXevora() {
         creatorHandle: "@studio_claire",
         videoUrl: "/videos/reels/reel-2.mp4",
         thumbnailUrl: "/images/landing/reel-2.jpg",
-        badgeText: "G-FLASH 10W",
+        badgeText: "QUADBEAM PRO",
         viewsCount: "1.9M",
         displayOrder: 2,
         isActive: true,

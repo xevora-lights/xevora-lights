@@ -18,13 +18,13 @@ export default function RefineDrawer({ isOpen, onClose, baseSize }: DrawerProps)
   const formatAdj = (val: number) => (val > 0 ? `+${val.toFixed(1)}"` : val === 0 ? "Standard" : `${val.toFixed(1)}"`);
 
   const AdjustmentControl = ({ title, desc, value, setValue, min = -2, max = 2, step = 0.5 }: any) => (
-    <div className="py-6 border-b border-brand/10">
+    <div className="py-6 border-b border-white/10">
       <div className="flex justify-between items-start mb-2">
         <div>
-          <h4 className="text-sm font-bold text-black tracking-wider uppercase">{title}</h4>
-          <p className="text-xs text-black/60 mt-1 font-medium">{desc}</p>
+          <h4 className="text-sm font-bold text-white tracking-wider uppercase">{title}</h4>
+          <p className="text-xs text-secondary mt-1 font-medium">{desc}</p>
         </div>
-        <span className="text-black font-mono text-sm font-bold bg-brand-accent/20 px-2 py-1 rounded">
+        <span className="text-white font-mono text-sm font-bold bg-primary-container/20 px-2 py-1 rounded">
           {formatAdj(value)}
         </span>
       </div>
@@ -32,21 +32,21 @@ export default function RefineDrawer({ isOpen, onClose, baseSize }: DrawerProps)
       <div className="flex items-center space-x-4 mt-4">
         <button 
           onClick={() => setValue(Math.max(min, value - step))}
-          className="p-2 rounded-full bg-white border border-brand/20 hover:border-brand text-black transition-colors shadow-sm"
+          className="p-2 rounded-full bg-surface-container border border-white/20 hover:border-primary-container text-white transition-colors shadow-sm"
         >
           <Minus size={16} />
         </button>
         
-        <div className="flex-1 relative h-1.5 bg-brand/10 rounded-full overflow-hidden border border-brand/5">
+        <div className="flex-1 relative h-1.5 bg-white/10 rounded-full overflow-hidden border border-white/5">
           <div 
-            className="absolute top-1/2 -translate-y-1/2 h-3 w-3 rounded-full bg-brand-accent transition-all shadow-sm"
+            className="absolute top-1/2 -translate-y-1/2 h-3 w-3 rounded-full bg-primary-container transition-all shadow-sm"
             style={{ left: `${((value - min) / (max - min)) * 100}%` }}
           />
         </div>
 
         <button 
           onClick={() => setValue(Math.min(max, value + step))}
-          className="p-2 rounded-full bg-white border border-brand/20 hover:border-brand text-black transition-colors shadow-sm"
+          className="p-2 rounded-full bg-surface-container border border-white/20 hover:border-primary-container text-white transition-colors shadow-sm"
         >
           <Plus size={16} />
         </button>
@@ -63,27 +63,27 @@ export default function RefineDrawer({ isOpen, onClose, baseSize }: DrawerProps)
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-brand-dark/50 backdrop-blur-sm z-40"
+            className="fixed inset-0 bg-white/10 backdrop-blur-sm z-40"
           />
           <motion.div
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="fixed top-0 right-0 h-full w-full max-w-md bg-brand-light border-l border-brand-accent z-50 flex flex-col shadow-2xl"
+            className="fixed top-0 right-0 h-full w-full max-w-md bg-surface-container-low border-l border-primary-container z-50 flex flex-col shadow-2xl"
           >
             {/* Header */}
-            <div className="p-6 border-b border-brand/10 flex justify-between items-center bg-white border-t-4 border-t-brand-accent">
+            <div className="p-6 border-b border-white/10 flex justify-between items-center bg-surface-container border-t-4 border-t-brand-accent">
               <div className="flex items-center space-x-3">
-                <div className="p-2 bg-brand-light rounded-md border border-brand/10">
-                  <Ruler className="text-black-accent" size={20} />
+                <div className="p-2 bg-surface-container-low rounded-md border border-white/10">
+                  <Ruler className="text-primary" size={20} />
                 </div>
                 <div>
-                  <h2 className="text-lg font-serif font-bold text-black">Refine Your Fit</h2>
-                  <p className="text-xs text-black/60 font-semibold">Base Size: {baseSize || "Not selected"}</p>
+                  <h2 className="text-lg font-serif font-bold text-white">Refine Your Fit</h2>
+                  <p className="text-xs text-secondary font-semibold">Base Size: {baseSize || "Not selected"}</p>
                 </div>
               </div>
-              <button onClick={onClose} className="p-2 text-black/50 hover:text-black transition">
+              <button onClick={onClose} className="p-2 text-on-surface-variant hover:text-white transition">
                 <X size={20} />
               </button>
             </div>
@@ -111,10 +111,10 @@ export default function RefineDrawer({ isOpen, onClose, baseSize }: DrawerProps)
             </div>
 
             {/* Footer */}
-            <div className="p-6 border-t border-brand/10 bg-white">
+            <div className="p-6 border-t border-white/10 bg-surface-container">
               <button 
                 onClick={onClose}
-                className="w-full flex items-center justify-center space-x-2 bg-brand hover:bg-brand-hover text-white font-bold py-4 rounded-md transition-all active:scale-[0.98] shadow-md border border-transparent hover:border-brand-accent"
+                className="w-full flex items-center justify-center space-x-2 bg-primary-container hover:bg-tertiary-container text-white font-bold py-4 rounded-md transition-all active:scale-[0.98] shadow-md border border-transparent hover:border-primary-container"
               >
                 <ShoppingBag size={18} />
                 <span>Update & Add to Cart</span>

@@ -301,16 +301,16 @@ function CartContent() {
           <ShoppingBag className="w-8 h-8 text-primary" />
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-2">
-          Your Studio Cart is Empty
+          Your cart is empty
         </h1>
         <p className="text-xs sm:text-sm text-secondary max-w-md leading-relaxed mb-8">
-          No optical spotlight hardware or GOBO modifier kits have been allocated to your workspace yet.
+          Add a QuadBeam Pro light to get started.
         </p>
         <Link
           href="/#models"
           className="px-8 py-3.5 rounded-xl bg-primary-container text-white font-bold text-xs uppercase tracking-wider shadow-[0_0_24px_rgba(229,26,52,0.45)] hover:bg-tertiary-container transition-all flex items-center gap-2 active:scale-98"
         >
-          <span>Explore G-Flash Series</span>
+          <span>Shop QuadBeam Pro lights</span>
           <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
@@ -318,7 +318,7 @@ function CartContent() {
   }
 
   return (
-    <div className="min-h-screen bg-background text-on-surface pt-28 pb-24">
+    <div className="min-h-screen bg-background text-on-surface pt-4 sm:pt-8 pb-24 overflow-x-clip">
       <div className="relative w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 py-8">
         
         {/* Ambient Top Glow */}
@@ -343,35 +343,22 @@ function CartContent() {
 
         {/* ── BREADCRUMB & HEADER BAR ────────────────────────────────────── */}
         <div className="flex flex-col gap-4 mb-8">
-          <nav className="flex items-center gap-2 text-secondary font-mono text-xs uppercase tracking-wider">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-secondary text-sm">
             <Link href="/" className="hover:text-primary transition-colors flex items-center gap-1">
-              <ArrowLeft className="w-3.5 h-3.5" /> Optics Store
+              <ArrowLeft className="w-3.5 h-3.5" /> Home
             </Link>
-            <span>/</span>
-            <span className="text-secondary/70">Cart Workspace</span>
-            <span>/</span>
-            <span className="text-white font-semibold">
-              Review ({getTotalItems()} Units)
-            </span>
+            <span aria-hidden="true">/</span>
+            <span className="text-white font-medium" aria-current="page">Cart</span>
           </nav>
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <div className="flex items-center gap-3">
-                <span className="px-2.5 py-0.5 rounded bg-surface-container-highest text-primary font-mono text-xs uppercase font-bold border border-white/5">
-                  Batch #XV-8924
-                </span>
-                <span className="flex items-center gap-1.5 font-mono text-xs text-secondary">
-                  <span className="w-2 h-2 rounded-full bg-primary-container animate-pulse" />
-                  Reserved Studio Inventory
-                </span>
-              </div>
-              <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-1">
-                Your Shopping Cart
+              <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                Your Cart
               </h1>
-            </div>
-            <div className="text-left md:text-right font-mono text-xs text-secondary">
-              DOMESTIC DISPATCH: <span className="text-white font-semibold">INDIA WIDE</span>
+              <p className="text-sm text-secondary mt-1">
+                {getTotalItems()} {getTotalItems() === 1 ? "item" : "items"} · Ships across India
+              </p>
             </div>
           </div>
 
@@ -383,36 +370,36 @@ function CartContent() {
               </div>
               <div>
                 <p className="font-bold text-sm text-white">
-                  Pan-India Insured Express Courier
+                  Insured express delivery across India
                 </p>
                 <p className="text-xs text-secondary">
                   {freeShippingRemaining !== null && freeShippingRemaining > 0 && shippingConfig.flatFee > 0 ? (
                     <>
-                      Dispatched via BlueDart / Delhivery Priority Air within 24 hours.{" "}
+                      Ships within 24 hours via BlueDart or Delhivery.{" "}
                       <span className="text-emerald-400 font-semibold">
                         Add ₹{freeShippingRemaining.toLocaleString("en-IN")} more for free express shipping.
                       </span>
                     </>
                   ) : freeShippingRemaining === 0 && shippingConfig.freeShippingThreshold ? (
                     <>
-                      Dispatched via BlueDart / Delhivery Priority Air within 24 hours.{" "}
+                      Ships within 24 hours via BlueDart or Delhivery.{" "}
                       <span className="text-emerald-400 font-semibold">
                         Unlocked free express shipping (orders ₹{shippingConfig.freeShippingThreshold.toLocaleString("en-IN")}+).
                       </span>
                     </>
                   ) : (
-                    "Dispatched via BlueDart / Delhivery Priority Air within 24 hours."
+                    "Ships within 24 hours via BlueDart or Delhivery."
                   )}
                 </p>
               </div>
             </div>
             {domesticShippingFee === 0 ? (
-              <div className="font-mono text-xs text-emerald-400 font-bold bg-emerald-500/10 px-3 py-1.5 rounded-xl border border-emerald-500/20 self-start sm:self-auto">
+              <div className="text-xs text-emerald-400 font-bold bg-emerald-500/10 px-3 py-1.5 rounded-xl border border-emerald-500/20 self-start sm:self-auto">
                 Free Shipping
               </div>
             ) : (
-              <div className="font-mono text-xs text-primary font-bold bg-surface-container-high px-3 py-1.5 rounded-xl border border-white/5 self-start sm:self-auto">
-                Flat Courier Fee: ₹{shippingConfig.flatFee.toLocaleString("en-IN")}
+              <div className="text-xs text-primary font-bold bg-surface-container-high px-3 py-1.5 rounded-xl border border-white/5 self-start sm:self-auto">
+                Delivery: ₹{shippingConfig.flatFee.toLocaleString("en-IN")}
               </div>
             )}
           </div>
@@ -424,9 +411,9 @@ function CartContent() {
           {/* Left Column: Line Items Matrix (8 Cols) */}
           <div className="lg:col-span-8 flex flex-col gap-6">
             <div className="bg-surface-container-low rounded-2xl p-4 sm:p-6 shadow-md border border-white/5 flex flex-col gap-5">
-              <div className="flex items-center justify-between pb-3 border-b border-white/5 font-mono text-xs text-secondary uppercase tracking-wider font-semibold">
-                <span>Allocated Hardware Units</span>
-                <span>{items.length} Product Models</span>
+              <div className="flex items-center justify-between pb-3 border-b border-white/5 text-xs text-secondary uppercase tracking-wider font-semibold">
+                <span>Items</span>
+                <span>{items.length} {items.length === 1 ? "product" : "products"}</span>
               </div>
 
               {items.map((item) => (
@@ -434,10 +421,10 @@ function CartContent() {
                   key={item.id}
                   className="flex flex-col sm:flex-row gap-5 items-start sm:items-center justify-between p-4 rounded-xl bg-surface-container/60 hover:bg-surface-container transition-colors border border-white/5 group"
                 >
-                  <div className="flex items-start sm:items-center gap-4 min-w-0">
+                  <div className="flex items-start sm:items-center gap-4 min-w-0 w-full sm:w-auto">
                     <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl bg-surface-container-highest shrink-0 overflow-hidden relative border border-white/5">
                       <Image
-                        src={item.image || "/images/product/hero-main.jpg"}
+                        src={item.image || "/images/quadbeam/quadbeam-pro-01-main.jpg"}
                         alt={item.name}
                         fill
                         sizes="(max-width: 640px) 80px, 96px"
@@ -445,28 +432,28 @@ function CartContent() {
                       />
                     </div>
                     <div className="flex flex-col min-w-0">
-                      <h3 className="font-bold text-base sm:text-lg text-white truncate">
+                      <h3 className="font-bold text-base sm:text-lg text-white line-clamp-2 sm:truncate">
                         {item.name}
                       </h3>
-                      <p className="text-xs text-secondary mt-0.5 font-mono">
+                      <p className="text-xs text-secondary mt-0.5">
                         {item.size || "Standard Kit"}
                         {item.color && ` • ${item.color}`}
                       </p>
-                      <div className="font-mono text-sm font-bold text-white mt-2">
+                      <div className="text-sm font-bold text-white mt-2">
                         ₹{item.price.toLocaleString("en-IN")} each
                       </div>
                       <div className="flex items-center gap-4 mt-3">
                         <button
                           type="button"
                           onClick={() => handleSaveToWishlist(item)}
-                          className="text-secondary hover:text-primary font-mono text-xs flex items-center gap-1 transition-colors"
+                          className="text-secondary hover:text-primary text-xs flex items-center gap-1 transition-colors"
                         >
-                          <Heart className="w-3.5 h-3.5" /> Save to Kit
+                          <Heart className="w-3.5 h-3.5" /> Save to wishlist
                         </button>
                         <button
                           type="button"
                           onClick={() => removeItem(item.id)}
-                          className="text-secondary hover:text-error font-mono text-xs flex items-center gap-1 transition-colors"
+                          className="text-secondary hover:text-error text-xs flex items-center gap-1 transition-colors"
                         >
                           <Trash2 className="w-3.5 h-3.5" /> Remove
                         </button>
@@ -480,23 +467,25 @@ function CartContent() {
                       <button
                         type="button"
                         onClick={() => updateQuantity(item.id, -1)}
-                        className="w-7 h-7 flex items-center justify-center text-white hover:bg-surface-container rounded-lg transition-colors"
+                        aria-label={`Decrease quantity of ${item.name}`}
+                        className="w-9 h-9 flex items-center justify-center text-white hover:bg-surface-container rounded-lg transition-colors"
                       >
                         <Minus className="w-3.5 h-3.5" />
                       </button>
-                      <span className="w-8 text-center font-mono text-xs font-bold text-white">
+                      <span className="w-8 text-center text-sm font-bold text-white" aria-live="polite" aria-label={`Quantity ${item.quantity}`}>
                         {item.quantity}
                       </span>
                       <button
                         type="button"
                         onClick={() => updateQuantity(item.id, 1)}
-                        className="w-7 h-7 flex items-center justify-center text-white hover:bg-surface-container rounded-lg transition-colors"
+                        aria-label={`Increase quantity of ${item.name}`}
+                        className="w-9 h-9 flex items-center justify-center text-white hover:bg-surface-container rounded-lg transition-colors"
                       >
                         <Plus className="w-3.5 h-3.5" />
                       </button>
                     </div>
 
-                    <div className="font-mono text-base sm:text-lg font-bold text-primary">
+                    <div className="text-base sm:text-lg font-bold text-primary">
                       ₹{(item.price * item.quantity).toLocaleString("en-IN")}
                     </div>
                   </div>
@@ -505,20 +494,20 @@ function CartContent() {
             </div>
 
             {/* Clear Cart & Return Links */}
-            <div className="flex items-center justify-between text-xs font-mono">
+            <div className="flex items-center justify-between text-xs">
               <Link
                 href="/#models"
                 className="text-secondary hover:text-white transition-colors flex items-center gap-1.5"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
-                <span>Add More Optical Hardware</span>
+                <span>Continue shopping</span>
               </Link>
               <button
                 type="button"
                 onClick={clearCart}
                 className="text-secondary hover:text-error transition-colors"
               >
-                Empty Cart Matrix
+                Clear cart
               </button>
             </div>
           </div>
@@ -528,9 +517,9 @@ function CartContent() {
             
             {/* Coupon Code Console */}
             <div className="bg-surface-container-low rounded-2xl p-5 shadow-sm border border-white/5 flex flex-col gap-3">
-              <div className="flex items-center gap-2 font-mono text-xs text-white uppercase tracking-wider font-bold">
+              <div className="flex items-center gap-2 text-xs text-white uppercase tracking-wider font-bold">
                 <Ticket className="w-4 h-4 text-primary" />
-                <span>Creator Studio Voucher</span>
+                <span>Coupon code</span>
               </div>
 
               {!appliedCoupon ? (
@@ -539,14 +528,14 @@ function CartContent() {
                     type="text"
                     value={couponInput}
                     onChange={(e) => setCouponInput(e.target.value)}
-                    placeholder="PROMO CODE"
-                    className="flex-1 bg-surface-container-lowest text-white font-mono text-xs px-3.5 py-3 rounded-xl border border-white/10 uppercase tracking-wider focus:outline-none focus:border-primary-container"
+                    placeholder="Enter coupon code"
+                    className="flex-1 bg-surface-container-lowest text-white text-xs px-3.5 py-3 rounded-xl border border-white/10 uppercase tracking-wider focus:outline-none focus:border-primary-container"
                   />
                   <button
                     type="button"
                     onClick={handleApplyCoupon}
                     disabled={isValidatingCoupon || !couponInput.trim()}
-                    className="px-5 py-3 rounded-xl bg-surface-container-high text-white hover:bg-primary-container transition-all font-mono text-xs font-bold uppercase tracking-wider border border-white/10 disabled:opacity-40"
+                    className="px-5 py-3 rounded-xl bg-surface-container-high text-white hover:bg-primary-container transition-all text-xs font-bold uppercase tracking-wider border border-white/10 disabled:opacity-40"
                   >
                     {isValidatingCoupon ? "Checking..." : "Apply"}
                   </button>
@@ -556,10 +545,10 @@ function CartContent() {
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-emerald-400" />
                     <div>
-                      <span className="font-mono text-xs font-bold text-white uppercase">
+                      <span className="text-xs font-bold text-white uppercase">
                         {appliedCoupon.code}
                       </span>
-                      <span className="font-mono text-[11px] text-emerald-400 block">
+                      <span className="text-[11px] text-emerald-400 block">
                         Saved ₹{discountAmount.toLocaleString("en-IN")}
                       </span>
                     </div>
@@ -575,10 +564,10 @@ function CartContent() {
               )}
 
               {couponError && (
-                <div className="text-xs text-error font-mono">{couponError}</div>
+                <div className="text-xs text-error">{couponError}</div>
               )}
               {couponSuccess && !appliedCoupon && (
-                <div className="text-xs text-emerald-400 font-mono">{couponSuccess}</div>
+                <div className="text-xs text-emerald-400">{couponSuccess}</div>
               )}
 
               {/* Quick Coupon Suggestions */}
@@ -589,7 +578,7 @@ function CartContent() {
                       key={i}
                       type="button"
                       onClick={() => setCouponInput(c.code)}
-                      className="px-2 py-0.5 rounded bg-surface-container-high text-[10px] font-mono text-primary hover:bg-primary-container hover:text-white transition-colors border border-white/5"
+                      className="px-2 py-0.5 rounded bg-surface-container-high text-[11px] text-primary hover:bg-primary-container hover:text-white transition-colors border border-white/5"
                     >
                       +{c.code}
                     </button>
@@ -602,15 +591,15 @@ function CartContent() {
             <div className="bg-surface-container-low rounded-2xl p-6 shadow-xl border border-white/5 flex flex-col gap-5">
               <h3 className="font-bold text-base text-white">Order Summary</h3>
 
-              <div className="flex flex-col gap-3 font-mono text-xs text-secondary border-b border-white/5 pb-4">
+              <div className="flex flex-col gap-3 text-xs text-secondary border-b border-white/5 pb-4">
                 <div className="flex justify-between items-center">
-                  <span>Hardware Subtotal</span>
+                  <span>Subtotal</span>
                   <span className="text-white font-bold">
                     ₹{subtotal.toLocaleString("en-IN")}
                   </span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span>Domestic Express Courier</span>
+                  <span>Delivery</span>
                   {domesticShippingFee === 0 ? (
                     <span className="text-emerald-400 font-bold">Free</span>
                   ) : (
@@ -621,22 +610,22 @@ function CartContent() {
                 </div>
                 {discountAmount > 0 && (
                   <div className="flex justify-between items-center text-emerald-400">
-                    <span>Voucher Discount</span>
+                    <span>Coupon discount</span>
                     <span className="font-bold">
                       -₹{discountAmount.toLocaleString("en-IN")}
                     </span>
                   </div>
                 )}
-                <div className="flex justify-between items-center text-secondary/60">
-                  <span>Applicable GST (18%)</span>
-                  <span>Included in MRP</span>
+                <div className="flex justify-between items-center text-secondary/80">
+                  <span>GST (18%)</span>
+                  <span>Included</span>
                 </div>
               </div>
 
               {/* Total Row */}
               <div className="flex justify-between items-baseline">
-                <span className="font-bold text-base text-white">Total Order Value</span>
-                <span className="font-mono text-2xl font-extrabold text-white">
+                <span className="font-bold text-base text-white">Total</span>
+                <span className="text-2xl font-extrabold text-white">
                   ₹{orderTotal.toLocaleString("en-IN")}
                 </span>
               </div>
@@ -647,23 +636,19 @@ function CartContent() {
                 onClick={handleOpenCheckout}
                 className="w-full py-4 px-6 rounded-xl bg-primary-container text-white font-bold text-sm uppercase tracking-wider shadow-[0_0_24px_rgba(229,26,52,0.45)] hover:shadow-[0_0_32px_rgba(229,26,52,0.65)] hover:bg-tertiary-container transition-all flex items-center justify-center gap-2 active:scale-98"
               >
-                <span>Proceed to Secure Dispatch</span>
+                <span>Proceed to checkout</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
               {/* Assurance Trust Badges */}
-              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/5 text-center">
+              <div className="grid grid-cols-2 gap-2 pt-2 border-t border-white/5 text-center">
                 <div className="flex flex-col items-center gap-1">
                   <ShieldCheck className="w-4 h-4 text-primary" />
-                  <span className="font-mono text-[10px] text-secondary">2-Yr Warranty</span>
-                </div>
-                <div className="flex flex-col items-center gap-1">
-                  <RotateCcw className="w-4 h-4 text-primary" />
-                  <span className="font-mono text-[10px] text-secondary">30-Day Trial</span>
+                  <span className="text-[11px] text-secondary">1-Year Warranty</span>
                 </div>
                 <div className="flex flex-col items-center gap-1">
                   <CreditCard className="w-4 h-4 text-primary" />
-                  <span className="font-mono text-[10px] text-secondary">256-Bit SSL</span>
+                  <span className="text-[11px] text-secondary">256-Bit SSL</span>
                 </div>
               </div>
 
@@ -696,7 +681,7 @@ function CartContent() {
                   </div>
                   <div>
                     <h3 className="font-bold text-lg text-white">Delivery Coordinates</h3>
-                    <p className="text-xs text-secondary font-mono">
+                    <p className="text-xs text-secondary">
                       Select destination address for BlueDart dispatch
                     </p>
                   </div>
@@ -710,7 +695,7 @@ function CartContent() {
                   <div className="flex flex-col gap-4">
                     {savedAddresses.length > 0 && !showNewAddressForm && (
                       <div className="flex flex-col gap-3">
-                        <span className="font-mono text-xs text-white uppercase tracking-wider font-semibold">
+                        <span className="text-xs text-white uppercase tracking-wider font-semibold">
                           Saved Delivery Addresses
                         </span>
                         {savedAddresses.map((addr, idx) => (
@@ -738,7 +723,7 @@ function CartContent() {
                         <button
                           type="button"
                           onClick={() => setShowNewAddressForm(true)}
-                          className="text-primary hover:underline font-mono text-xs font-semibold text-left mt-1 cursor-pointer"
+                          className="text-primary hover:underline text-xs font-semibold text-left mt-1 cursor-pointer"
                         >
                           + Add New Delivery Address
                         </button>
@@ -748,14 +733,14 @@ function CartContent() {
                     {showNewAddressForm && (
                       <div className="flex flex-col gap-3">
                         <div className="flex items-center justify-between">
-                          <span className="font-mono text-xs text-white uppercase tracking-wider font-semibold">
+                          <span className="text-xs text-white uppercase tracking-wider font-semibold">
                             Enter Delivery Address
                           </span>
                           {savedAddresses.length > 0 && (
                             <button
                               type="button"
                               onClick={() => setShowNewAddressForm(false)}
-                              className="text-xs text-primary font-mono hover:underline cursor-pointer"
+                              className="text-xs text-primary hover:underline cursor-pointer"
                             >
                               Use Saved Address
                             </button>
@@ -764,14 +749,14 @@ function CartContent() {
 
                         <input
                           type="text"
-                          placeholder="Receiver Full Name"
+                          placeholder="Full name"
                           value={newAddress.fullName}
                           onChange={(e) => setNewAddress({ ...newAddress, fullName: e.target.value })}
                           className="w-full bg-surface-container-lowest text-white text-xs px-3.5 py-2.5 rounded-xl border border-white/10"
                         />
                         <input
                           type="text"
-                          placeholder="Street Address / Studio Floor"
+                          placeholder="Street address"
                           value={newAddress.street}
                           onChange={(e) => setNewAddress({ ...newAddress, street: e.target.value })}
                           className="w-full bg-surface-container-lowest text-white text-xs px-3.5 py-2.5 rounded-xl border border-white/10"
@@ -803,7 +788,7 @@ function CartContent() {
                           />
                           <input
                             type="tel"
-                            placeholder="Contact Phone"
+                            placeholder="Phone number"
                             maxLength={10}
                             value={newAddress.phone}
                             onChange={(e) => setNewAddress({ ...newAddress, phone: e.target.value })}
@@ -815,7 +800,7 @@ function CartContent() {
 
                     {/* Total and Summary Button */}
                     <div className="mt-4 pt-4 border-t border-white/10 flex flex-col gap-3">
-                      <div className="flex justify-between items-center font-mono">
+                      <div className="flex justify-between items-center">
                         <span className="text-xs text-secondary">Payable Value:</span>
                         <span className="text-xl font-extrabold text-white">
                           ₹{orderTotal.toLocaleString("en-IN")}
@@ -827,7 +812,7 @@ function CartContent() {
                         onClick={handleProceedToSummary}
                         className="w-full py-3.5 rounded-xl bg-primary-container text-white font-bold text-sm uppercase tracking-wider shadow-[0_0_24px_rgba(229,26,52,0.45)] hover:bg-tertiary-container transition-all flex items-center justify-center gap-2 cursor-pointer"
                       >
-                        <span>Review Order Summary</span>
+                        <span>Review order</span>
                         <ArrowRight className="w-4 h-4" />
                       </button>
                     </div>
@@ -845,7 +830,7 @@ function CartContent() {
                   </div>
                   <div>
                     <h3 className="font-bold text-lg text-white">Order Summary</h3>
-                    <p className="text-xs text-secondary font-mono">
+                    <p className="text-xs text-secondary">
                       Review equipment manifest and delivery coordinates
                     </p>
                   </div>
@@ -853,8 +838,8 @@ function CartContent() {
 
                 {/* Items Manifest */}
                 <div className="space-y-2">
-                  <div className="flex justify-between items-center text-[11px] font-mono text-white/50 uppercase tracking-wider font-semibold">
-                    <span>Hardware Manifest ({items.reduce((s, i) => s + i.quantity, 0)} Units)</span>
+                  <div className="flex justify-between items-center text-[11px] text-white/50 uppercase tracking-wider font-semibold">
+                    <span>Items ({items.reduce((s, i) => s + i.quantity, 0)})</span>
                   </div>
                   <div className="max-h-40 overflow-y-auto space-y-2 pr-1">
                     {items.map((item) => (
@@ -865,7 +850,7 @@ function CartContent() {
                         <div className="flex items-center gap-3 min-w-0">
                           <div className="w-10 h-10 rounded-lg bg-surface-container-highest shrink-0 overflow-hidden relative border border-white/5">
                             <Image
-                              src={item.image || "/images/product/hero-main.jpg"}
+                              src={item.image || "/images/quadbeam/quadbeam-pro-01-main.jpg"}
                               alt={item.name}
                               fill
                               sizes="40px"
@@ -874,12 +859,12 @@ function CartContent() {
                           </div>
                           <div className="min-w-0">
                             <h4 className="text-xs font-bold text-white truncate">{item.name}</h4>
-                            <p className="text-[10px] text-secondary font-mono mt-0.5">
+                            <p className="text-[11px] text-secondary mt-0.5">
                               {item.size || "Standard Kit"} • Qty: {item.quantity}
                             </p>
                           </div>
                         </div>
-                        <span className="font-mono text-xs font-bold text-white shrink-0">
+                        <span className="text-xs font-bold text-white shrink-0">
                           ₹{(item.price * item.quantity).toLocaleString("en-IN")}
                         </span>
                       </div>
@@ -890,13 +875,13 @@ function CartContent() {
                 {/* Destination Address Preview */}
                 <div className="p-3.5 rounded-xl bg-surface-container border border-white/5 space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] text-primary flex items-center gap-1 font-semibold uppercase tracking-wider">
+                    <span className="text-[11px] text-primary flex items-center gap-1 font-semibold uppercase tracking-wider">
                       <MapPin className="w-3.5 h-3.5" /> Destination Coordinates
                     </span>
                     <button
                       type="button"
                       onClick={() => setCheckoutStep("address")}
-                      className="text-[11px] font-mono text-primary-container hover:underline cursor-pointer"
+                      className="text-[11px] text-primary-container hover:underline cursor-pointer"
                     >
                       Change Address
                     </button>
@@ -907,13 +892,13 @@ function CartContent() {
                 </div>
 
                 {/* Cost Breakdown */}
-                <div className="space-y-2 p-3.5 rounded-xl bg-surface-container border border-white/5 font-mono text-xs">
+                <div className="space-y-2 p-3.5 rounded-xl bg-surface-container border border-white/5 text-xs">
                   <div className="flex justify-between text-secondary">
-                    <span>Hardware Subtotal</span>
+                    <span>Subtotal</span>
                     <span>₹{subtotal.toLocaleString("en-IN")}</span>
                   </div>
                   <div className="flex justify-between text-secondary">
-                    <span>Domestic Express Courier</span>
+                    <span>Delivery</span>
                     {domesticShippingFee === 0 ? (
                       <span className="text-emerald-400 font-bold">Free</span>
                     ) : (
@@ -927,7 +912,7 @@ function CartContent() {
                     </div>
                   )}
                   <div className="border-t border-white/10 pt-2 flex justify-between text-sm font-bold text-white">
-                    <span>Payable Total</span>
+                    <span>Total to pay</span>
                     <span className="text-primary text-base font-extrabold">
                       ₹{orderTotal.toLocaleString("en-IN")}
                     </span>
@@ -935,7 +920,7 @@ function CartContent() {
                 </div>
 
                 {/* Secure Gateway Banner */}
-                <div className="p-2.5 rounded-xl bg-surface-container border border-white/5 text-white/70 text-[11px] font-mono flex items-center gap-2">
+                <div className="p-2.5 rounded-xl bg-surface-container border border-white/5 text-white/70 text-[11px] flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 shrink-0 text-emerald-400" />
                   <span>Secure encrypted transaction powered by PhonePe</span>
                 </div>
@@ -953,7 +938,7 @@ function CartContent() {
                   <button
                     type="button"
                     onClick={() => setCheckoutStep("address")}
-                    className="px-4 py-3 rounded-xl bg-surface-container hover:bg-surface-container-high text-secondary hover:text-white font-mono text-xs transition-colors cursor-pointer"
+                    className="px-4 py-3 rounded-xl bg-surface-container hover:bg-surface-container-high text-secondary hover:text-white text-xs transition-colors cursor-pointer"
                   >
                     ← Back
                   </button>
@@ -987,7 +972,7 @@ function CartContent() {
                 </div>
 
                 <div>
-                  <span className="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-mono text-xs uppercase tracking-wider font-bold">
+                  <span className="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs uppercase tracking-wider font-bold">
                     Order #{confirmedOrderId} Confirmed
                   </span>
                   <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight mt-3">
@@ -998,7 +983,7 @@ function CartContent() {
                   </p>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-surface-container border border-white/5 text-left space-y-2 font-mono text-xs">
+                <div className="p-3.5 rounded-xl bg-surface-container border border-white/5 text-left space-y-2 text-xs">
                   <div className="flex justify-between text-secondary">
                     <span>Payment Status:</span>
                     <span className="text-emerald-400 font-bold uppercase">PAID (TEST MODE)</span>
@@ -1028,7 +1013,7 @@ function CartContent() {
                       setCheckoutStep("address");
                       router.push("/#models");
                     }}
-                    className="w-full py-3.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-secondary hover:text-white font-mono text-xs transition-colors cursor-pointer"
+                    className="w-full py-3.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-secondary hover:text-white text-xs transition-colors cursor-pointer"
                   >
                     Continue Browsing
                   </button>

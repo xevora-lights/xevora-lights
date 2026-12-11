@@ -33,7 +33,7 @@ export default function Footer() {
       
       {/* 4 Brand Guarantee Ribbons */}
       <div className="w-full bg-surface-container-low border-b border-white/5 py-8">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 grid grid-cols-2 md:grid-cols-3 gap-6">
           
           <div className="flex items-center gap-4">
             <div className="p-3 rounded-xl bg-surface-container-high text-primary flex items-center justify-center shrink-0 border border-white/5">
@@ -52,16 +52,6 @@ export default function Footer() {
             <div>
               <div className="font-semibold text-sm text-on-surface">24h Dispatch</div>
               <div className="text-xs text-slate-400">Priority insured express courier</div>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <div className="p-3 rounded-xl bg-surface-container-high text-primary flex items-center justify-center shrink-0 border border-white/5">
-              <RotateCcw className="w-6 h-6 text-primary-container" />
-            </div>
-            <div>
-              <div className="font-semibold text-sm text-on-surface">Hassle-Free Returns</div>
-              <div className="text-xs text-slate-400">30-day studio trial policy</div>
             </div>
           </div>
 
@@ -89,7 +79,7 @@ export default function Footer() {
               alt="Xevora Lights"
               className="h-8 w-auto object-contain"
             />
-            <span className="px-2 py-0.5 rounded bg-surface-container-high text-primary text-[10px] font-mono uppercase tracking-wider border border-white/5">
+            <span className="px-2 py-0.5 rounded bg-surface-container-high text-primary text-[11px] uppercase tracking-wider border border-white/5">
               Optics Lab
             </span>
           </div>
@@ -116,7 +106,7 @@ export default function Footer() {
                 {subscribed ? "Joined!" : "Subscribe"}
               </button>
             </form>
-            <span className="text-[11px] font-mono text-slate-400">
+            <span className="text-[11px] text-slate-400">
               Firmware releases, optical presets, and private hardware drops.
             </span>
           </div>
@@ -124,14 +114,11 @@ export default function Footer() {
 
         {/* Col 2: Instruments */}
         <div className="md:col-span-2 flex flex-col gap-3">
-          <h3 className="text-xs font-mono font-bold text-white uppercase tracking-wider mb-1">
+          <h3 className="text-xs font-bold text-white uppercase tracking-wider mb-1">
             Instruments
           </h3>
           <Link href="/#models" className="text-sm text-slate-400 hover:text-white transition-colors">
-            G-Flash 10W RGB
-          </Link>
-          <Link href="/#models" className="text-sm text-slate-400 hover:text-white transition-colors">
-            G-Flash PRO 30W
+            QuadBeam Pro
           </Link>
           <Link href="/#gobo" className="text-sm text-slate-400 hover:text-white transition-colors">
             GOBO Optical Barrels
@@ -146,7 +133,7 @@ export default function Footer() {
 
         {/* Col 3: Ecosystem */}
         <div className="md:col-span-2 flex flex-col gap-3">
-          <h3 className="text-xs font-mono font-bold text-white uppercase tracking-wider mb-1">
+          <h3 className="text-xs font-bold text-white uppercase tracking-wider mb-1">
             Ecosystem
           </h3>
           <Link href="/#comparison" className="text-sm text-slate-400 hover:text-white transition-colors">
@@ -168,7 +155,7 @@ export default function Footer() {
 
         {/* Col 4: Studio Support */}
         <div className="md:col-span-3 flex flex-col gap-3">
-          <h3 className="text-xs font-mono font-bold text-white uppercase tracking-wider mb-1">
+          <h3 className="text-xs font-bold text-white uppercase tracking-wider mb-1">
             Studio Support
           </h3>
           <div className="text-xs text-slate-400">
@@ -177,13 +164,13 @@ export default function Footer() {
           <div className="text-xs text-slate-400">
             HQ: Hyderabad, Telangana
           </div>
-          <div className="text-xs text-slate-400 font-mono">
+          <div className="text-xs text-slate-400">
             Direct Line:{" "}
             <a href="tel:+919100140616" className="hover:text-white transition-colors">
               +91 91001 40616
             </a>
           </div>
-          <div className="text-xs text-slate-400 font-mono">
+          <div className="text-xs text-slate-400">
             Studio Desk:{" "}
             <a href="mailto:Xevora.Lights@gmail.com" className="hover:text-white transition-colors">
               Xevora.Lights@gmail.com
@@ -241,7 +228,7 @@ export default function Footer() {
 
       {/* Bottom Sub-Footer */}
       <div className="w-full bg-surface-container-lowest py-6 border-t border-white/5">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-400">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <div>
             © {new Date().getFullYear()} Xevora Lights, Ankart Enterprises. All studio rights reserved.
           </div>
@@ -256,7 +243,7 @@ export default function Footer() {
               Shipping & Duties
             </Link>
             <Link href="/cancellation-returns" className="hover:text-white transition-colors">
-              Returns & Compliance
+              Cancellation Policy
             </Link>
           </div>
         </div>

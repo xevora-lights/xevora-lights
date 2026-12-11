@@ -28,6 +28,18 @@ const nextConfig: NextConfig = {
         destination: '/admin',
         permanent: false,
       },
+      {
+        source: '/products/g-flash-series',
+        destination: '/products/quadbeam-pro',
+        permanent: true,
+      },
+      {
+        // Xevora sells one product. The catalog list showed the old G-Flash
+        // entries and photos from the database, so send shoppers to its page.
+        source: '/products',
+        destination: '/product/15',
+        permanent: false,
+      },
     ];
   },
 };

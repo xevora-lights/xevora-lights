@@ -41,9 +41,9 @@ export default function ProductCarousel({ title, products }: ProductCarouselProp
   };
 
   return (
-    <section className="py-6 border-b border-brand/5 last:border-0">
+    <section className="py-6 border-b border-white/5 last:border-0">
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-2xl md:text-3xl font-playfair font-bold text-black tracking-tight">{title}</h2>
+        <h2 className="text-2xl md:text-3xl font-playfair font-bold text-white tracking-tight">{title}</h2>
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6 animate-in fade-in duration-300">
@@ -77,14 +77,14 @@ export default function ProductCarousel({ title, products }: ProductCarouselProp
 
       {/* Pagination Controls */}
       {totalPages > 1 && (
-        <div className="flex items-center justify-center space-x-2.5 mt-12 pt-8 border-t border-brand/5">
+        <div className="flex items-center justify-center space-x-2.5 mt-12 pt-8 border-t border-white/5">
           <button
             onClick={() => handlePageChange(Math.max(1, currentPage - 1))}
             disabled={currentPage === 1}
             className={`px-5 py-2.5 rounded-2xl text-xs font-bold transition-all ${
               currentPage === 1
-                ? "bg-brand/5 text-black/30 border border-brand/5 cursor-not-allowed opacity-60"
-                : "bg-brand/5 text-black border border-brand/10 hover:bg-brand/10 cursor-pointer active:scale-95"
+                ? "bg-white/5 text-white/40 border border-white/5 cursor-not-allowed opacity-60"
+                : "bg-white/5 text-white border border-white/10 hover:bg-white/10 cursor-pointer active:scale-95"
             }`}
           >
             Prev
@@ -99,8 +99,8 @@ export default function ProductCarousel({ title, products }: ProductCarouselProp
                 onClick={() => handlePageChange(pageNum)}
                 className={`w-10 h-10 rounded-2xl text-xs font-bold transition-all ${
                   isCurrent
-                    ? "bg-brand text-[#C5A059] shadow-md scale-105"
-                    : "bg-brand/5 text-black border border-brand/10 hover:bg-brand/10 cursor-pointer active:scale-95"
+                    ? "bg-primary-container text-primary shadow-md scale-105"
+                    : "bg-white/5 text-white border border-white/10 hover:bg-white/10 cursor-pointer active:scale-95"
                 }`}
               >
                 {pageNum}
@@ -113,8 +113,8 @@ export default function ProductCarousel({ title, products }: ProductCarouselProp
             disabled={currentPage === totalPages}
             className={`px-5 py-2.5 rounded-2xl text-xs font-bold transition-all ${
               currentPage === totalPages
-                ? "bg-brand/5 text-black/30 border border-brand/5 cursor-not-allowed opacity-60"
-                : "bg-brand/5 text-black border border-brand/10 hover:bg-brand/10 cursor-pointer active:scale-95"
+                ? "bg-white/5 text-white/40 border border-white/5 cursor-not-allowed opacity-60"
+                : "bg-white/5 text-white border border-white/10 hover:bg-white/10 cursor-pointer active:scale-95"
             }`}
           >
             Next

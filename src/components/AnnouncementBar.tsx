@@ -84,12 +84,12 @@ export default function AnnouncementBar() {
                   {offer.link ? (
                     <Link
                       href={offer.link}
-                      className="hover:text-primary transition-colors duration-300 font-mono text-[10px] sm:text-[11px] font-bold tracking-widest uppercase whitespace-nowrap flex items-center gap-1.5"
+                      className="hover:text-primary transition-colors duration-300 text-[10px] sm:text-[11px] font-bold tracking-widest uppercase whitespace-nowrap flex items-center gap-1.5"
                     >
                       <span className="text-primary-container">⚡</span> {displayText}
                     </Link>
                   ) : (
-                    <span className="font-mono text-[10px] sm:text-[11px] font-bold tracking-widest uppercase whitespace-nowrap flex items-center gap-1.5">
+                    <span className="text-[10px] sm:text-[11px] font-bold tracking-widest uppercase whitespace-nowrap flex items-center gap-1.5">
                       <span className="text-primary-container">⚡</span> {displayText}
                     </span>
                   )}
@@ -107,12 +107,12 @@ export default function AnnouncementBar() {
                   {offer.link ? (
                     <Link
                       href={offer.link}
-                      className="hover:text-primary transition-colors duration-300 font-mono text-[10px] sm:text-[11px] font-bold tracking-widest uppercase whitespace-nowrap flex items-center gap-1.5"
+                      className="hover:text-primary transition-colors duration-300 text-[10px] sm:text-[11px] font-bold tracking-widest uppercase whitespace-nowrap flex items-center gap-1.5"
                     >
                       <span className="text-primary-container">⚡</span> {displayText}
                     </Link>
                   ) : (
-                    <span className="font-mono text-[10px] sm:text-[11px] font-bold tracking-widest uppercase whitespace-nowrap flex items-center gap-1.5">
+                    <span className="text-[10px] sm:text-[11px] font-bold tracking-widest uppercase whitespace-nowrap flex items-center gap-1.5">
                       <span className="text-primary-container">⚡</span> {displayText}
                     </span>
                   )}

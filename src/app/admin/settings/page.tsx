@@ -464,7 +464,7 @@ export default function SettingsPage() {
                     type="text"
                     value={newOfferText}
                     onChange={(e) => setNewOfferText(e.target.value)}
-                    placeholder="e.g. ⚡ Introducing Xevora G-Flash"
+                    placeholder="e.g. ⚡ Introducing Xevora QuadBeam Pro"
                     className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#e51a34]/20 focus:border-[#e51a34]"
                     required
                   />
@@ -624,7 +624,7 @@ export default function SettingsPage() {
               {/* Card Bottom Specs Ribbon */}
               <div className="p-5 bg-[#171821] flex items-center justify-between border-t border-white/5">
                 <div>
-                  <div className="font-bold text-sm text-white">G-Flash Series</div>
+                  <div className="font-bold text-sm text-white">QuadBeam Pro Series</div>
                   <div className="text-[11px] text-slate-400">Pocket-Size Handheld Optical Projector</div>
                 </div>
                 <div className="text-right">

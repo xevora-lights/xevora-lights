@@ -62,7 +62,7 @@ export default function HoverImageCarousel({
             <div
               key={i}
               className={`h-1.5 rounded-full transition-all duration-300 ${
-                i === index ? "w-3 bg-white" : "w-1.5 bg-white/50"
+                i === index ? "w-3 bg-surface-container" : "w-1.5 bg-surface-container/50"
               }`}
             />
           ))}

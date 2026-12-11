@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import "@fontsource/inter";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/700.css";
+import "@fontsource/inter/800.css";
 import Navbar from "@/components/Navbar";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import Footer from "@/components/Footer";
@@ -10,7 +14,7 @@ import Script from "next/script";
 
 export const metadata: Metadata = {
   title: "Xevora Lights | Precision Tactical & Creator Illumination",
-  description: "Next-generation tactical and creator spotlight systems. Featuring quad-source 'white-laser' emitters, 4-in-1 color modes, telescopic optical zoom, and swappable 10,000 mAh battery power.",
+  description: "Xevora QuadBeam Pro: a 30W white laser LED creator spotlight with 4 colour modes, telescopic zoom, 20 gobo filters, CRI 96 colour and a 10,000 mAh built-in battery that runs 7+ hours and doubles as a power bank.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },

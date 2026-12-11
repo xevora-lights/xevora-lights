@@ -554,27 +554,27 @@ export default function CategoryFilterSection({
       <div className="flex-grow min-w-0 px-4 py-4 md:py-6 max-w-lg mx-auto w-full flex flex-col justify-center">
         {/* Header Title & Description */}
         <div className="mb-4 text-center">
-          <h1 className="text-2xl md:text-3xl font-playfair font-bold text-black mb-1 tracking-tight">{categoryName}</h1>
-          <div className="w-12 h-0.5 bg-[#C5A059] mx-auto rounded-full mb-2"></div>
-          <p className="text-black/70 max-w-sm mx-auto font-inter leading-relaxed text-[11px]">
+          <h1 className="text-2xl md:text-3xl font-playfair font-bold text-white mb-1 tracking-tight">{categoryName}</h1>
+          <div className="w-12 h-0.5 bg-primary-container mx-auto rounded-full mb-2"></div>
+          <p className="text-secondary max-w-sm mx-auto font-inter leading-relaxed text-[11px]">
             Explore our curated selection of premium {categoryName.toLowerCase()} products, 
             prepared under strict hygienic standards to preserve authentic flavor and freshness.
           </p>
         </div>
         
         <div
-          className="py-6 md:py-8 text-center bg-brand/5 rounded-[1.5rem] border border-brand/10 px-5 max-w-sm w-full mx-auto shadow-sm"
+          className="py-6 md:py-8 text-center bg-white/5 rounded-[1.5rem] border border-white/10 px-5 max-w-sm w-full mx-auto shadow-sm"
         >
-          <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center mx-auto mb-3 shadow-sm">
-            <ShoppingBag className="text-[#C5A059]" size={16} />
+          <div className="w-10 h-10 bg-surface-container rounded-full flex items-center justify-center mx-auto mb-3 shadow-sm">
+            <ShoppingBag className="text-primary" size={16} />
           </div>
-          <h2 className="text-base font-playfair font-bold text-black mb-0.5">Coming Soon</h2>
-          <p className="text-black/60 max-w-xs mx-auto text-[10px] mb-4 leading-relaxed font-inter">
+          <h2 className="text-base font-playfair font-bold text-white mb-0.5">Coming Soon</h2>
+          <p className="text-secondary max-w-xs mx-auto text-[11px] mb-4 leading-relaxed font-inter">
             No products have been added to this category yet. We are currently preparing fresh new batches for you.
           </p>
           <Link
             href="/"
-            className="inline-block bg-brand text-white text-[9px] font-black uppercase tracking-widest px-5 py-2.5 rounded-lg hover:bg-brand-hover shadow-md transition-all duration-300 cursor-pointer"
+            className="inline-block bg-primary-container text-white text-[11px] font-black uppercase tracking-widest px-5 py-2.5 rounded-lg hover:bg-tertiary-container shadow-md transition-all duration-300 cursor-pointer"
           >
             Browse Other Collections
           </Link>
@@ -584,27 +584,27 @@ export default function CategoryFilterSection({
   }
 
   return (
-    <div className="w-full flex flex-col font-sans select-none pb-12 bg-[#FAF6ED]">
+    <div className="w-full flex flex-col font-sans select-none pb-12 bg-[#090a0f]">
       {/* Category Header */}
       <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-8">
         <div className="flex flex-col gap-2">
           {/* Breadcrumbs */}
-          <div className="text-[10px] font-black uppercase tracking-wider text-black/40">
-            <Link href="/" className="hover:text-brand transition-colors">Home</Link>
-            <span className="mx-2 text-black/20">/</span>
-            <span className="text-black/30">Collections</span>
-            <span className="mx-2 text-black/20">/</span>
-            <span className="text-black/60">{displayTitle || "Category"}</span>
+          <div className="text-[11px] font-black uppercase tracking-wider text-secondary">
+            <Link href="/" className="hover:text-primary transition-colors">Home</Link>
+            <span className="mx-2 text-white/30">/</span>
+            <span className="text-secondary">Collections</span>
+            <span className="mx-2 text-white/30">/</span>
+            <span className="text-secondary">{displayTitle || "Category"}</span>
           </div>
           {/* Category Title */}
-          <h1 className="text-3xl font-serif font-black text-[#3b2314] uppercase tracking-wide mt-1">
+          <h1 className="text-3xl font-serif font-black text-white uppercase tracking-wide mt-1">
             {displayTitle || "Category"}
           </h1>
         </div>
       </div>
 
       {/* Filters Bar */}
-      <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#8c6239]/10 relative z-40 mt-4">
+      <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-primary-container/10 relative z-40 mt-4">
         {/* Left: Availability & Price Dropdowns */}
         <div className="flex items-center gap-6 text-xs font-semibold">
           {/* Availability */}
@@ -615,7 +615,7 @@ export default function CategoryFilterSection({
                 setIsPriceOpen(false);
                 setIsSortOpen(false);
               }}
-              className="flex items-center gap-1 text-black/70 hover:text-black transition-colors focus:outline-none cursor-pointer"
+              className="flex items-center gap-1 text-secondary hover:text-white transition-colors focus:outline-none cursor-pointer"
             >
               Availability
               <ChevronDown size={14} className={`transition-transform ${isAvailabilityOpen ? "rotate-180" : ""}`} />
@@ -624,13 +624,13 @@ export default function CategoryFilterSection({
             {isAvailabilityOpen && (
               <>
                 <div className="fixed inset-0 z-40" onClick={() => setIsAvailabilityOpen(false)} />
-                <div className="absolute left-0 mt-2 z-50 bg-[#FAF6ED] border border-[#8c6239]/15 rounded-2xl shadow-xl p-5 min-w-[200px] space-y-4">
-                  <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-wider text-black/40">
+                <div className="absolute left-0 mt-2 z-50 bg-[#090a0f] border border-primary-container/15 rounded-2xl shadow-xl p-5 min-w-[200px] space-y-4">
+                  <div className="flex justify-between items-center text-[11px] font-black uppercase tracking-wider text-secondary">
                     <span>Selected</span>
-                    <button onClick={() => setAvailabilityFilter([])} className="underline hover:text-brand">Reset</button>
+                    <button onClick={() => setAvailabilityFilter([])} className="underline hover:text-primary">Reset</button>
                   </div>
                   <div className="flex flex-col gap-3">
-                    <label className="flex items-center gap-3 text-xs text-black/85 cursor-pointer hover:text-[#8c6239] transition-colors select-none">
+                    <label className="flex items-center gap-3 text-xs text-on-surface cursor-pointer hover:text-primary transition-colors select-none">
                       <input
                         type="checkbox"
                         checked={availabilityFilter.includes("in-stock")}
@@ -639,11 +639,11 @@ export default function CategoryFilterSection({
                             prev.includes("in-stock") ? prev.filter(x => x !== "in-stock") : [...prev, "in-stock"]
                           );
                         }}
-                        className="rounded border-[#8c6239]/20 accent-[#8c6239] w-4 h-4"
+                        className="rounded border-primary-container/20 accent-[#e51a34] w-4 h-4"
                       />
                       In stock
                     </label>
-                    <label className="flex items-center gap-3 text-xs text-black/85 cursor-pointer hover:text-[#8c6239] transition-colors select-none">
+                    <label className="flex items-center gap-3 text-xs text-on-surface cursor-pointer hover:text-primary transition-colors select-none">
                       <input
                         type="checkbox"
                         checked={availabilityFilter.includes("out-of-stock")}
@@ -652,7 +652,7 @@ export default function CategoryFilterSection({
                             prev.includes("out-of-stock") ? prev.filter(x => x !== "out-of-stock") : [...prev, "out-of-stock"]
                           );
                         }}
-                        className="rounded border-[#8c6239]/20 accent-[#8c6239] w-4 h-4"
+                        className="rounded border-primary-container/20 accent-[#e51a34] w-4 h-4"
                       />
                       Out of stock
                     </label>
@@ -670,7 +670,7 @@ export default function CategoryFilterSection({
                 setIsAvailabilityOpen(false);
                 setIsSortOpen(false);
               }}
-              className="flex items-center gap-1 text-black/70 hover:text-black transition-colors focus:outline-none cursor-pointer"
+              className="flex items-center gap-1 text-secondary hover:text-white transition-colors focus:outline-none cursor-pointer"
             >
               Price
               <ChevronDown size={14} className={`transition-transform ${isPriceOpen ? "rotate-180" : ""}`} />
@@ -679,14 +679,14 @@ export default function CategoryFilterSection({
             {isPriceOpen && (
               <>
                 <div className="fixed inset-0 z-40" onClick={() => setIsPriceOpen(false)} />
-                <div className="absolute left-0 mt-2 z-50 bg-[#FAF6ED] border border-[#8c6239]/15 rounded-2xl shadow-xl p-5 min-w-[260px] space-y-4">
-                  <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-wider text-black/40">
-                    <span>Max is Rs. {maxLimit}</span>
-                    <button onClick={() => setPriceRange([minLimit, maxLimit])} className="underline hover:text-brand">Reset</button>
+                <div className="absolute left-0 mt-2 z-50 bg-[#090a0f] border border-primary-container/15 rounded-2xl shadow-xl p-5 min-w-[260px] space-y-4">
+                  <div className="flex justify-between items-center text-[11px] font-black uppercase tracking-wider text-secondary">
+                    <span>Max is ₹{maxLimit.toLocaleString("en-IN")}</span>
+                    <button onClick={() => setPriceRange([minLimit, maxLimit])} className="underline hover:text-primary">Reset</button>
                   </div>
                   <div className="flex gap-2.5 items-center">
-                    <div className="flex items-center bg-white border border-[#3b2314]/15 rounded-xl px-3 py-2 text-xs">
-                      <span className="text-black/40 mr-1">Rs.</span>
+                    <div className="flex items-center bg-surface-container border border-white/20/15 rounded-xl px-3 py-2 text-xs">
+                      <span className="text-secondary mr-1">₹</span>
                       <input
                         type="number"
                         placeholder="From"
@@ -698,9 +698,9 @@ export default function CategoryFilterSection({
                         className="w-16 focus:outline-none"
                       />
                     </div>
-                    <span className="text-black/30">-</span>
-                    <div className="flex items-center bg-white border border-[#3b2314]/15 rounded-xl px-3 py-2 text-xs">
-                      <span className="text-black/40 mr-1">Rs.</span>
+                    <span className="text-white/40">-</span>
+                    <div className="flex items-center bg-surface-container border border-white/20/15 rounded-xl px-3 py-2 text-xs">
+                      <span className="text-secondary mr-1">₹</span>
                       <input
                         type="number"
                         placeholder="To"
@@ -720,7 +720,7 @@ export default function CategoryFilterSection({
         </div>
 
         {/* Right: Products Count & Sort & Grid Icons */}
-        <div className="flex items-center gap-6 ml-auto text-xs font-semibold text-black/70">
+        <div className="flex items-center gap-6 ml-auto text-xs font-semibold text-secondary">
           <span>{filteredAndSortedProducts.length} items</span>
 
           {/* Sort */}
@@ -731,7 +731,7 @@ export default function CategoryFilterSection({
                 setIsAvailabilityOpen(false);
                 setIsPriceOpen(false);
               }}
-              className="flex items-center gap-1 text-black/70 hover:text-black transition-colors focus:outline-none cursor-pointer"
+              className="flex items-center gap-1 text-secondary hover:text-white transition-colors focus:outline-none cursor-pointer"
             >
               Sort by: {SORT_OPTIONS[sortOption]}
               <ChevronDown size={14} className={`transition-transform ${isSortOpen ? "rotate-180" : ""}`} />
@@ -740,7 +740,7 @@ export default function CategoryFilterSection({
             {isSortOpen && (
               <>
                 <div className="fixed inset-0 z-40" onClick={() => setIsSortOpen(false)} />
-                <div className="absolute right-0 mt-2 z-50 bg-[#FAF6ED] border border-[#8c6239]/15 rounded-2xl shadow-xl py-2 min-w-[200px] overflow-hidden">
+                <div className="absolute right-0 mt-2 z-50 bg-[#090a0f] border border-primary-container/15 rounded-2xl shadow-xl py-2 min-w-[200px] overflow-hidden">
                   {Object.entries(SORT_OPTIONS).map(([key, label]) => (
                     <button
                       key={key}
@@ -748,8 +748,8 @@ export default function CategoryFilterSection({
                         setSortOption(key);
                         setIsSortOpen(false);
                       }}
-                      className={`w-full text-left px-4 py-2.5 hover:bg-[#8c6239]/5 transition-colors text-xs flex items-center gap-2 ${
-                        sortOption === key ? "text-[#8c6239] font-bold" : "text-black/70"
+                      className={`w-full text-left px-4 py-2.5 hover:bg-primary-container/5 transition-colors text-xs flex items-center gap-2 ${
+                        sortOption === key ? "text-primary font-bold" : "text-secondary"
                       }`}
                     >
                       <span className="w-3 flex-shrink-0 flex items-center justify-center">
@@ -806,14 +806,14 @@ export default function CategoryFilterSection({
 
               {/* Global Pagination Controls */}
               {totalPages > 1 && (
-                <div className="flex items-center justify-center space-x-2.5 mt-12 pt-8 border-t border-brand/5">
+                <div className="flex items-center justify-center space-x-2.5 mt-12 pt-8 border-t border-white/5">
                   <button
                     onClick={() => handlePageChange(Math.max(1, currentPage - 1))}
                     disabled={currentPage === 1}
                     className={`px-5 py-2.5 rounded-2xl text-xs font-bold transition-all ${
                       currentPage === 1
-                        ? "bg-brand/5 text-black/30 border border-brand/5 cursor-not-allowed opacity-60"
-                        : "bg-brand/5 text-black border border-brand/10 hover:bg-brand/10 cursor-pointer active:scale-95"
+                        ? "bg-white/5 text-white/40 border border-white/5 cursor-not-allowed opacity-60"
+                        : "bg-white/5 text-white border border-white/10 hover:bg-white/10 cursor-pointer active:scale-95"
                     }`}
                   >
                     Prev
@@ -828,8 +828,8 @@ export default function CategoryFilterSection({
                         onClick={() => handlePageChange(pageNum)}
                         className={`w-10 h-10 rounded-2xl text-xs font-bold transition-all ${
                           isCurrent
-                            ? "bg-brand text-[#C5A059] shadow-md scale-105"
-                            : "bg-brand/5 text-black border border-brand/10 hover:bg-brand/10 cursor-pointer active:scale-95"
+                            ? "bg-primary-container text-primary shadow-md scale-105"
+                            : "bg-white/5 text-white border border-white/10 hover:bg-white/10 cursor-pointer active:scale-95"
                         }`}
                       >
                         {pageNum}
@@ -842,8 +842,8 @@ export default function CategoryFilterSection({
                     disabled={currentPage === totalPages}
                     className={`px-5 py-2.5 rounded-2xl text-xs font-bold transition-all ${
                       currentPage === totalPages
-                        ? "bg-brand/5 text-black/30 border border-brand/5 cursor-not-allowed opacity-60"
-                        : "bg-brand/5 text-black border border-brand/10 hover:bg-brand/10 cursor-pointer active:scale-95"
+                        ? "bg-white/5 text-white/40 border border-white/5 cursor-not-allowed opacity-60"
+                        : "bg-white/5 text-white border border-white/10 hover:bg-white/10 cursor-pointer active:scale-95"
                     }`}
                   >
                     Next
@@ -857,18 +857,18 @@ export default function CategoryFilterSection({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="py-20 text-center bg-brand/5 rounded-[2.5rem] border border-brand/10 px-8"
+              className="py-20 text-center bg-white/5 rounded-[2.5rem] border border-white/10 px-8"
             >
-              <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm">
-                <SlidersHorizontal className="text-[#C5A059]" size={24} />
+              <div className="w-16 h-16 bg-surface-container rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm">
+                <SlidersHorizontal className="text-primary" size={24} />
               </div>
-              <h2 className="text-xl font-playfair font-bold text-black mb-2">No Matching Products</h2>
-              <p className="text-black/60 max-w-sm mx-auto text-sm mb-6">
+              <h2 className="text-xl font-playfair font-bold text-white mb-2">No Matching Products</h2>
+              <p className="text-secondary max-w-sm mx-auto text-sm mb-6">
                 We couldn't find any products matching your active filters. Try clearing your filters to see all available items.
               </p>
               <button
                 onClick={handleClearFilters}
-                className="bg-brand text-[#FAF6ED] text-xs font-bold uppercase tracking-widest px-8 py-3.5 rounded-2xl hover:bg-brand-hover shadow-md transition-all duration-300 cursor-pointer"
+                className="bg-primary-container text-white text-xs font-bold uppercase tracking-widest px-8 py-3.5 rounded-2xl hover:bg-tertiary-container shadow-md transition-all duration-300 cursor-pointer"
               >
                 Clear All Filters
               </button>

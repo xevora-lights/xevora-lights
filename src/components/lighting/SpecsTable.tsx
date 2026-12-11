@@ -31,7 +31,7 @@ const SPECIFICATIONS: SpecItem[] = [
   {
     icon: BatteryCharging,
     label: "Power",
-    value: "3 × 18650 lithium cells — swappable (= 10,000 mAh combined)",
+    value: "10,000 mAh built-in battery — 7+ hours runtime",
     highlight: true,
   },
   {
@@ -116,10 +116,10 @@ export default function SpecsTable() {
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-xs sm:text-sm text-slate-300">
             <div className="p-4 rounded-xl bg-black/40 border border-white/5">
-              • 1× Xevora G-Flash Quad-Source LED Light
+              • 1× Xevora QuadBeam Pro LED Light
             </div>
             <div className="p-4 rounded-xl bg-black/40 border border-white/5">
-              • 3× 18650 Swappable Cells (10,000 mAh combined)
+              • 20× Gobo Filters
             </div>
             <div className="p-4 rounded-xl bg-black/40 border border-white/5">
               • 1× USB Type-C Fast-Charging Cable
@@ -128,7 +128,7 @@ export default function SpecsTable() {
               • 1× Heavy-Duty Tactical Lanyard Clip
             </div>
             <div className="p-4 rounded-xl bg-black/40 border border-white/5">
-              • 1× High-Impact Travel Protective Case
+              • 1× Silicone Filter Holder
             </div>
             <div className="p-4 rounded-xl bg-black/40 border border-white/5">
               • 1× User Manual & 1-Year Warranty Card

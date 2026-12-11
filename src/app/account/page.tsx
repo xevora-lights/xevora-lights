@@ -791,7 +791,7 @@ function AccountContent() {
                             {order.items?.map((it: any, itemIdx: number) => (
                               <div key={itemIdx} className="flex items-center justify-between text-xs sm:text-sm">
                                 <span className="text-white">
-                                  {it.quantity}x {it.productName || "Xevora G-Flash Unit"}
+                                  {it.quantity}x {it.productName || "Xevora QuadBeam Pro Unit"}
                                   {it.size && <span className="text-secondary font-mono text-xs"> ({it.size})</span>}
                                 </span>
                                 <span className="font-mono text-secondary">

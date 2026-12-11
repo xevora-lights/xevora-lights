@@ -705,7 +705,7 @@ function MyOrdersContent() {
                                       className="w-full h-full object-cover"
                                       onError={(e) => {
                                         (e.target as HTMLImageElement).src =
-                                          "/images/product/hero-main.jpg";
+                                          "/images/quadbeam/quadbeam-pro-01-main.jpg";
                                       }}
                                     />
                                   ) : (

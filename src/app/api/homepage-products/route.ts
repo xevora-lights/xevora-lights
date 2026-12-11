@@ -17,7 +17,7 @@ export async function GET() {
     // Helper to format a product for homepage card
     const formatHomepageProduct = (p: any, defaultSlotLabel: string) => {
       // Parse images
-      let img = "/images/landing/product-10w-rgb.jpg";
+      let img = "/images/quadbeam/quadbeam-pro-01-main.jpg";
       if (p.images) {
         try {
           const parsed = typeof p.images === "string" ? JSON.parse(p.images) : p.images;
@@ -34,7 +34,9 @@ export async function GET() {
 
       // Selling price and MRP
       const sellingPrice = p.salePrice || p.basePrice || 0;
-      const originalMrp = p.mrp || (sellingPrice * 1.5) || 0;
+      // Use the real MRP or list price; never invent one (sellingPrice * 1.5 produced values like ₹7,498.5)
+      const listPrice = p.mrp || p.basePrice || 0;
+      const originalMrp = listPrice > sellingPrice ? listPrice : sellingPrice;
       const discount = originalMrp > sellingPrice ? Math.round(((originalMrp - sellingPrice) / originalMrp) * 100) : 0;
 
       // Extract up to 4 specification bullets
@@ -96,8 +98,9 @@ export async function GET() {
     const featuredPrices = [slot1?.price, slot2?.price].filter((p): p is number => typeof p === "number" && p > 0);
     const heroPrice = featuredPrices.length > 0 ? Math.min(...featuredPrices) : 4999;
     
-    const featuredMrps = [slot1?.mrp, slot2?.mrp].filter((p): p is number => typeof p === "number" && p > 0);
-    const heroMrp = featuredMrps.length > 0 ? Math.max(...featuredMrps) : 7999;
+    // Strike-through price must belong to the same product as the "starting from" price
+    const cheapestSlot = [slot1, slot2].find((s) => s && s.price === heroPrice);
+    const heroMrp = cheapestSlot ? cheapestSlot.mrp : 7999;
 
     // Fetch Hero Card Media & Badges setting
     const heroMediaSetting = await db
@@ -108,8 +111,8 @@ export async function GET() {
 
     let heroMedia = {
       mediaUrl: "/images/landing/hero-gflash.jpg",
-      tag1: "TYPE-C FAST CHARGING",
-      tag2: "CNC AEROSPACE CHASSIS",
+      tag1: "USB TYPE-C CHARGING",
+      tag2: "ALUMINIUM ALLOY BODY",
     };
 
     if (heroMediaSetting.length > 0 && heroMediaSetting[0].value) {

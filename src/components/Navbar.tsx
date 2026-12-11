@@ -73,7 +73,7 @@ export default function Navbar() {
                 href="/#models"
                 className="text-slate-300 hover:text-white transition-colors"
               >
-                G-Flash
+                QuadBeam Pro
               </Link>
 
               <Link
@@ -117,7 +117,7 @@ export default function Navbar() {
               >
                 <ShoppingCart className="w-5 h-5" />
                 {cartCount > 0 && (
-                  <span className="absolute top-1 right-1 bg-primary-container text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow-[0_0_8px_rgba(229,26,52,0.8)]">
+                  <span className="absolute top-1 right-1 bg-primary-container text-white text-[11px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow-[0_0_8px_rgba(229,26,52,0.8)]">
                     {cartCount}
                   </span>
                 )}
@@ -158,7 +158,7 @@ export default function Navbar() {
               onClick={() => setIsMobileMenuOpen(false)}
               className="block text-base font-semibold text-white py-2 hover:text-primary transition-colors"
             >
-              G-Flash
+              QuadBeam Pro
             </Link>
             <Link
               href="/#reviews"

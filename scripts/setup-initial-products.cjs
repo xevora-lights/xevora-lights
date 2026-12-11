@@ -5,31 +5,27 @@ const dbPath = path.join(__dirname, '..', 'sqlite.db');
 const client = createClient({ url: `file:${dbPath}` });
 
 async function setupInitialData() {
-  // 1. Update Product 14 (10W RGB) as Hero Slot 1
+  // 1. Retire Product 14 (old 10W RGB model): Xevora sells one product
   await client.execute({
-    sql: `UPDATE products SET 
-      homepage_slot = 'slot_1', 
-      is_featured = 1,
-      mrp = 7999, 
-      base_price = 4999, 
-      sale_price = 4999, 
-      stock = 25, 
-      product_type = 'main_product',
-      sku = 'XEV-GFL-10W'
+    sql: `UPDATE products SET
+      homepage_slot = NULL,
+      is_featured = 0,
+      is_active = 0
       WHERE id = 14;`
   });
 
-  // 2. Update Product 15 (PRO 30W) as Hero Slot 2 (Flagship)
+  // 2. Product 15 is the QuadBeam Pro, the only product, in Hero Slot 1
   await client.execute({
     sql: `UPDATE products SET 
-      homepage_slot = 'slot_2', 
+      name = 'Xevora QuadBeam Pro',
+      homepage_slot = 'slot_1', 
       is_featured = 1,
       mrp = 10999, 
       base_price = 7499, 
       sale_price = 7499, 
       stock = 18, 
       product_type = 'main_product',
-      sku = 'XEV-GFL-30W'
+      sku = 'XEV-QBP-30W'
       WHERE id = 15;`
   });
 
@@ -37,7 +33,7 @@ async function setupInitialData() {
   const existingPart = await client.execute("SELECT id FROM products WHERE name = 'Xevora 20-Piece Precision GOBO Filter Plates Set';");
   if (existingPart.rows.length === 0) {
     const specs = JSON.stringify({
-      "Compatibility": "Xevora G-Flash 10W & PRO 30W Optical Barrels",
+      "Compatibility": "Xevora QuadBeam Pro",
       "Material": "Laser-etched Heat-Resistant Stainless Alloy",
       "Patterns Included": "Venetian Blinds, Window Grids, Tree Canopies, Geometric Arches",
       "Diameter": "42 mm standard projection drop-in"
