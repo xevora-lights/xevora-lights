@@ -43,7 +43,13 @@ export const useCartStore = create<CartStore>()(
           set({
             items: currentItems.map((item) =>
               item.id === itemId
-                ? { ...item, quantity: item.quantity + qtyToAdd }
+                ? {
+                    ...item,
+                    // Take the latest price and variation, so re-adding fixes a stale saved price
+                    price: newItem.price ?? item.price,
+                    variationId: newItem.variationId ?? item.variationId,
+                    quantity: item.quantity + qtyToAdd,
+                  }
                 : item
             ),
           });

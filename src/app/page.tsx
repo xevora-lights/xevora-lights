@@ -133,6 +133,10 @@ export default function Home() {
   const [product, setProduct] = useState(DEFAULT_PRODUCT);
   const [heroStartingPrice, setHeroStartingPrice] = useState(DEFAULT_PRODUCT.price);
   const [heroStartingMrp, setHeroStartingMrp] = useState(DEFAULT_PRODUCT.mrp);
+  // Prices come from the database (Admin -> Products). Until they load, show a
+  // placeholder and keep the add button disabled so the fallback above is never sold.
+  const [priceLoaded, setPriceLoaded] = useState(false);
+  const rupees = (amount: number) => (priceLoaded ? `₹${amount.toLocaleString("en-IN")}` : "₹ —");
   const [heroMedia, setHeroMedia] = useState({
     mediaUrl: "/images/landing/hero-gflash.jpg",
     tag1: "USB TYPE-C CHARGING",
@@ -181,6 +185,7 @@ export default function Home() {
             }));
             if (featured.price) setHeroStartingPrice(featured.price);
             if (featured.mrp) setHeroStartingMrp(featured.mrp);
+            if (featured.price > 0) setPriceLoaded(true);
           }
           if (res.data.heroMedia) setHeroMedia(res.data.heroMedia);
         }
@@ -413,7 +418,7 @@ export default function Home() {
                       Starting From
                     </div>
                     <div className="font-bold text-lg text-white">
-                      ₹{heroStartingPrice.toLocaleString("en-IN")}{heroStartingMrp > heroStartingPrice && (<span className="text-xs text-secondary line-through ml-1">₹{heroStartingMrp.toLocaleString("en-IN")}</span>)}
+                      {rupees(heroStartingPrice)}{priceLoaded && heroStartingMrp > heroStartingPrice && (<span className="text-xs text-secondary line-through ml-1">{rupees(heroStartingMrp)}</span>)}
                     </div>
                   </div>
                 </div>
@@ -534,7 +539,7 @@ export default function Home() {
                   <div className="flex flex-col gap-2">
                     <div className="flex items-center justify-between">
                       <h3 className="text-xl sm:text-2xl font-bold text-white">{product.name}</h3>
-                      {product.discount > 0 && (
+                      {priceLoaded && product.discount > 0 && (
                         <span className="px-2.5 py-0.5 rounded-full bg-primary-container/20 text-primary text-xs uppercase font-bold border border-primary-container/30">
                           Save {product.discount}%
                         </span>
@@ -551,9 +556,9 @@ export default function Home() {
                   </div>
 
                   <div className="flex items-baseline gap-3">
-                    <span className="text-3xl sm:text-4xl font-extrabold text-white">₹{product.price.toLocaleString()}</span>
-                    {product.mrp > product.price && (
-                      <span className="text-lg text-secondary line-through">₹{product.mrp.toLocaleString("en-IN")}</span>
+                    <span className="text-3xl sm:text-4xl font-extrabold text-white">{rupees(product.price)}</span>
+                    {priceLoaded && product.mrp > product.price && (
+                      <span className="text-lg text-secondary line-through">{rupees(product.mrp)}</span>
                     )}
                     <span className="text-xs text-primary font-semibold">
                       {product.stock > 0 ? "In Stock — Ships in 24 Hours" : "Available on Order"}
@@ -599,13 +604,14 @@ export default function Home() {
                         size: product.size,
                       })
                     }
-                    className="w-full py-4 rounded-xl bg-primary-container hover:bg-tertiary-container text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-[0_0_24px_rgba(229,26,52,0.4)] active:scale-98"
+                    disabled={!priceLoaded}
+                    className="w-full disabled:opacity-50 disabled:cursor-not-allowed py-4 rounded-xl bg-primary-container hover:bg-tertiary-container text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-[0_0_24px_rgba(229,26,52,0.4)] active:scale-98"
                   >
                     <ShoppingBag className="w-4 h-4" />
                     <span>
                       {addedItem === product.name
                         ? "Added to Cart! ✓"
-                        : `Add ${product.name} — ₹${product.price.toLocaleString()}`}
+                        : `Add ${product.name} — ${rupees(product.price)}`}
                     </span>
                   </button>
                   <div className="text-[11px] text-center text-slate-400">

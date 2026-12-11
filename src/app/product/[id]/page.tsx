@@ -36,6 +36,8 @@ interface ProductPageProps {
 }
 
 const MAIN_IMAGE = "/images/quadbeam/quadbeam-pro-01-main.jpg";
+const PRODUCT_ID = 15;
+const PRODUCT_NAME = "Xevora QuadBeam Pro";
 
 export default function ProductDetailPage({ params }: ProductPageProps) {
   const { id } = use(params);
@@ -86,11 +88,53 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
     }, 3500);
   };
 
-  // Pricing: one product, one price (no kits or colour options)
-  const unitPrice = 7499;
-  const unitMrp = 10999;
-  const discountPercent = Math.round(((unitMrp - unitPrice) / unitMrp) * 100);
+  // Pricing comes from the database (Admin -> Products), the same source checkout
+  // charges from, so the page and checkout always agree. Until it loads, prices
+  // show as a placeholder and the buy buttons stay disabled.
+  const [pricing, setPricing] = useState<{
+    price: number;
+    mrp: number;
+    variationId: number | null;
+    size: string;
+    available: boolean;
+  } | null>(null);
+  const [pricingError, setPricingError] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`/api/products/${PRODUCT_ID}`, { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
+      .then((product) => {
+        if (cancelled) return;
+        const variation = Array.isArray(product.variations) ? product.variations[0] : undefined;
+        // Same order checkout uses in src/utils/pricing.ts
+        const price = Number(
+          variation?.salePrice || variation?.mrp || product.salePrice || product.basePrice || 0
+        );
+        const mrp = Math.max(Number(product.mrp || variation?.mrp || 0), price);
+        if (!(price > 0)) throw new Error("No valid price");
+        setPricing({
+          price,
+          mrp,
+          variationId: variation?.id ?? null,
+          size: variation?.size || "Standard Edition",
+          available: product.isActive !== false,
+        });
+      })
+      .catch(() => {
+        if (!cancelled) setPricingError(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const unitPrice = pricing?.price ?? 0;
+  const unitMrp = pricing?.mrp ?? 0;
+  const discountPercent = unitMrp > unitPrice ? Math.round(((unitMrp - unitPrice) / unitMrp) * 100) : 0;
   const totalPrice = unitPrice * quantity;
+  const canBuy = Boolean(pricing?.available);
+  const formatRupees = (amount: number) => (pricing ? `₹${amount.toLocaleString("en-IN")}` : "₹ —");
 
   // Gallery items: the 9 listing images first, then the in-hand and gobo photos
   const galleryImages = [
@@ -163,28 +207,31 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
   ];
 
   // Cart operations
-  const handleAddToCart = () => {
-    const activeProductId = 15;
-    const productName = "Xevora QuadBeam Pro";
+  const handleAddToCart = (): boolean => {
+    if (!pricing || !pricing.available) {
+      showToast(pricingError ? "Price could not be loaded. Please refresh the page." : "Loading price, please try again.");
+      return false;
+    }
 
+    // Same cart item id as the homepage card, so both buttons add to one line
     addItem({
-      id: `${activeProductId}-standard-black`,
-      productId: activeProductId,
-      name: productName,
-      price: unitPrice,
-      size: "Standard Edition",
+      id: `${PRODUCT_ID}-${pricing.variationId ?? "standard"}`,
+      productId: PRODUCT_ID,
+      name: PRODUCT_NAME,
+      price: pricing.price,
+      size: pricing.size,
       color: "Black",
       quantity: quantity,
       image: MAIN_IMAGE,
-      variationId: 1,
+      variationId: pricing.variationId ?? undefined,
     });
 
-    showToast(`Added ${quantity}x ${productName} to Cart`);
+    showToast(`Added ${quantity}x ${PRODUCT_NAME} to Cart`);
+    return true;
   };
 
   const handleInstantBuy = () => {
-    handleAddToCart();
-    router.push("/cart");
+    if (handleAddToCart()) router.push("/cart");
   };
 
   // What's In The Box items (matches the package contents image)
@@ -389,15 +436,24 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
               <div>
                 <div className="flex items-baseline gap-3">
                   <span className="text-3xl sm:text-4xl font-extrabold text-white">
-                    ₹{unitPrice.toLocaleString("en-IN")}
+                    {formatRupees(unitPrice)}
                   </span>
-                  <span className="text-base text-secondary/75 line-through">
-                    ₹{unitMrp.toLocaleString("en-IN")}
-                  </span>
+                  {discountPercent > 0 && (
+                    <span className="text-base text-secondary/75 line-through">
+                      {formatRupees(unitMrp)}
+                    </span>
+                  )}
                 </div>
-                <span className="text-xs text-primary font-bold uppercase tracking-wider block mt-1">
-                  Save ₹{(unitMrp - unitPrice).toLocaleString("en-IN")} ({discountPercent}% OFF Launch Price)
-                </span>
+                {discountPercent > 0 && (
+                  <span className="text-xs text-primary font-bold uppercase tracking-wider block mt-1">
+                    Save {formatRupees(unitMrp - unitPrice)} ({discountPercent}% OFF Launch Price)
+                  </span>
+                )}
+                {pricingError && (
+                  <span className="text-xs text-secondary block mt-1" role="alert">
+                    Price could not be loaded. Please refresh the page.
+                  </span>
+                )}
               </div>
               <div className="text-right">
                 <span className="text-xs text-primary flex items-center justify-end gap-1.5 font-semibold">
@@ -463,10 +519,11 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 <button
                   type="button"
                   onClick={handleAddToCart}
-                  className="flex-1 py-3.5 px-6 rounded-xl bg-primary-container text-white font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_0_24px_rgba(229,26,52,0.45)] hover:bg-tertiary-container hover:shadow-[0_0_32px_rgba(229,26,52,0.6)] transition-all active:scale-98"
+                  disabled={!canBuy}
+                  className="flex-1 disabled:opacity-50 disabled:cursor-not-allowed py-3.5 px-6 rounded-xl bg-primary-container text-white font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_0_24px_rgba(229,26,52,0.45)] hover:bg-tertiary-container hover:shadow-[0_0_32px_rgba(229,26,52,0.6)] transition-all active:scale-98"
                 >
                   <ShoppingBag className="w-4 h-4" />
-                  <span>Add To Cart • ₹{totalPrice.toLocaleString("en-IN")}</span>
+                  <span>Add To Cart • {formatRupees(totalPrice)}</span>
                 </button>
               </div>
 
@@ -474,7 +531,8 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
               <button
                 type="button"
                 onClick={handleInstantBuy}
-                className="w-full py-3.5 rounded-xl bg-surface-container-highest text-white hover:bg-surface-bright transition-all font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 border border-white/10 active:scale-98"
+                disabled={!canBuy}
+                className="w-full disabled:opacity-50 disabled:cursor-not-allowed py-3.5 rounded-xl bg-surface-container-highest text-white hover:bg-surface-bright transition-all font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 border border-white/10 active:scale-98"
               >
                 <span className="text-primary text-xs uppercase tracking-wider font-bold">
                   INSTANT ONE-CLICK
@@ -739,7 +797,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
           <div className="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-end">
             <div className="text-left sm:text-right">
               <div className="text-lg sm:text-xl font-extrabold text-white">
-                ₹{totalPrice.toLocaleString("en-IN")}
+                {formatRupees(totalPrice)}
               </div>
               <div className="text-primary text-[11px] font-semibold">
                 Free Express Air Shipping
@@ -748,7 +806,8 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
             <button
               type="button"
               onClick={handleAddToCart}
-              className="py-3 px-6 sm:px-8 rounded-xl bg-primary-container text-white font-bold text-xs uppercase tracking-wider shadow-[0_0_20px_rgba(229,26,52,0.4)] hover:bg-tertiary-container transition-all flex items-center gap-2 active:scale-98"
+              disabled={!canBuy}
+              className="disabled:opacity-50 disabled:cursor-not-allowed py-3 px-6 sm:px-8 rounded-xl bg-primary-container text-white font-bold text-xs uppercase tracking-wider shadow-[0_0_20px_rgba(229,26,52,0.4)] hover:bg-tertiary-container transition-all flex items-center gap-2 active:scale-98"
             >
               <ShoppingBag className="w-4 h-4" />
               <span>Add To Cart</span>
