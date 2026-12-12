@@ -2,11 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 
-const HIGHLIGHTS = [
-  "4 colour modes and 20 gobo filters",
-  "Telescopic zoom from wide flood to focused beam",
-  "10,000 mAh battery: 7+ hours, and it charges your phone",
-  "CRI 96 for true-to-life colours on camera",
+const HIGHLIGHTS: { title: string; text: string }[] = [
+  { title: "4 colours + 20 gobo patterns", text: "Set the mood for reels, portraits and parties." },
+  { title: "Pull-to-zoom lens", text: "From a soft, wide flood to a sharp spotlight in seconds." },
+  { title: "10,000 mAh battery", text: "7+ hours of light, and it charges your phone too." },
+  { title: "CRI 96 colour accuracy", text: "Skin tones and products look true to life on camera." },
+  { title: "Aluminium, splash-resistant body", text: "Made for outdoor shoots, travel and treks." },
 ];
 
 /**
@@ -28,17 +29,20 @@ export default function ComparisonSection({
         <div className="flex flex-col gap-5 order-2 lg:order-1">
           <span className="text-xs uppercase text-primary tracking-widest font-semibold">Why QuadBeam Pro</span>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
-            More than a flashlight
+            One light. Every kind of shoot.
           </h2>
           <p className="text-sm sm:text-base text-secondary leading-relaxed">
-            Most torches give you one plain white beam. The QuadBeam Pro is a creative light, a spotlight and a power bank in one
-            aluminium body.
+            An ordinary torch gives you one flat white beam. The QuadBeam Pro adds colour, patterns, zoom and all-day power, so a
+            single light covers your content, your events and your phone&apos;s battery.
           </p>
           <ul className="flex flex-col gap-3">
             {HIGHLIGHTS.map((item) => (
-              <li key={item} className="flex items-start gap-3 text-sm text-white">
+              <li key={item.title} className="flex items-start gap-3 text-sm">
                 <Check className="w-4 h-4 text-primary mt-0.5 shrink-0" />
-                <span>{item}</span>
+                <span>
+                  <span className="font-semibold text-white">{item.title}</span>
+                  <span className="text-secondary"> · {item.text}</span>
+                </span>
               </li>
             ))}
           </ul>
