@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ShieldCheck, Truck, RotateCcw, Award, ArrowUp, PlayCircle, Camera, MessageSquare, Share2 } from "lucide-react";
+import { ShieldCheck, Truck, RotateCcw, Award, ArrowUp, MessageSquare, Share2 } from "lucide-react";
 import { useState } from "react";
 
 export default function Footer() {
@@ -85,7 +85,7 @@ export default function Footer() {
           </div>
           
           <p className="text-sm text-slate-400 max-w-md leading-relaxed">
-            Precision lighting instruments and beam shaping optics engineered for cinematographers, studio creators, and visual architects worldwide.
+            Precision lighting instruments and beam shaping optics engineered for cinematographers and creators across India.
           </p>
 
           <div className="flex flex-col gap-2.5 mt-2 max-w-md">
@@ -106,50 +106,44 @@ export default function Footer() {
                 {subscribed ? "Joined!" : "Subscribe"}
               </button>
             </form>
-            <span className="text-[11px] text-slate-400">
-              Firmware releases, optical presets, and private hardware drops.
-            </span>
           </div>
         </div>
 
         {/* Col 2: Instruments */}
         <div className="md:col-span-2 flex flex-col gap-3">
           <h3 className="text-xs font-bold text-white uppercase tracking-wider mb-1">
-            Instruments
+            Shop
           </h3>
-          <Link href="/#models" className="text-sm text-slate-400 hover:text-white transition-colors">
+          <Link href="/product/15" className="text-sm text-slate-400 hover:text-white transition-colors">
             QuadBeam Pro
           </Link>
           <Link href="/#gobo" className="text-sm text-slate-400 hover:text-white transition-colors">
-            GOBO Optical Barrels
+            20 Gobo Filters
           </Link>
-          <Link href="/products" className="text-sm text-slate-400 hover:text-white transition-colors">
-            20-Disc Stencils
+          <Link href="/product/15" className="text-sm text-slate-400 hover:text-white transition-colors">
+            Full Specifications
           </Link>
-          <Link href="/products" className="text-sm text-slate-400 hover:text-white transition-colors">
-            Diffusion Mounts
+          <Link href="/cart" className="text-sm text-slate-400 hover:text-white transition-colors">
+            Cart
           </Link>
         </div>
 
         {/* Col 3: Ecosystem */}
         <div className="md:col-span-2 flex flex-col gap-3">
           <h3 className="text-xs font-bold text-white uppercase tracking-wider mb-1">
-            Ecosystem
+            Help
           </h3>
-          <Link href="/#comparison" className="text-sm text-slate-400 hover:text-white transition-colors">
-            Hardware Matrix
+          <Link href="/#faq" className="text-sm text-slate-400 hover:text-white transition-colors">
+            FAQ
           </Link>
           <Link href="/#reviews" className="text-sm text-slate-400 hover:text-white transition-colors">
-            Creator Case Studies
+            Reviews
           </Link>
-          <Link href="/#faq" className="text-sm text-slate-400 hover:text-white transition-colors">
-            Photometric Data & FAQ
+          <Link href="/contact" className="text-sm text-slate-400 hover:text-white transition-colors">
+            Warranty &amp; Support
           </Link>
           <Link href="/about" className="text-sm text-slate-400 hover:text-white transition-colors">
             About Xevora
-          </Link>
-          <Link href="/contact" className="text-sm text-slate-400 hover:text-white transition-colors">
-            Warranty Registration
           </Link>
         </div>
 
@@ -179,26 +173,8 @@ export default function Footer() {
           
           <div className="flex items-center gap-2 mt-2">
             <a
-              href="https://youtube.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="YouTube / Video Reviews"
-              className="p-2 rounded-lg bg-surface-container text-slate-400 hover:text-white hover:bg-surface-container-high transition-colors border border-white/5"
-            >
-              <PlayCircle className="w-4 h-4" />
-            </a>
-            <a
-              href="https://instagram.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Creator Gallery"
-              className="p-2 rounded-lg bg-surface-container text-slate-400 hover:text-white hover:bg-surface-container-high transition-colors border border-white/5"
-            >
-              <Camera className="w-4 h-4" />
-            </a>
-            <a
               href="/contact"
-              aria-label="Community Forum"
+              aria-label="Contact us"
               className="p-2 rounded-lg bg-surface-container text-slate-400 hover:text-white hover:bg-surface-container-high transition-colors border border-white/5"
             >
               <MessageSquare className="w-4 h-4" />

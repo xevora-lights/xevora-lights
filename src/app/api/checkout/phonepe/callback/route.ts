@@ -5,6 +5,7 @@ import { and, eq } from "drizzle-orm";
 import { getPhonePeClient } from "@/utils/phonepe";
 import { PHONEPE_FAILED_STATES, PHONEPE_SUCCESS_STATES } from "@/utils/pricing";
 import { guestOrderPath } from "@/utils/guest-order";
+import { markOrderPaid } from "@/utils/order-paid";
 
 // Signed-in buyers see the order in their account; guests get a signed
 // order-status link (they have no account to log into).
@@ -84,14 +85,8 @@ async function handleCallback(req: Request) {
       // Mark paid only once. Never touch the status of an order that has already moved on
       // (shipped, cancelled, ...), so a repeated callback cannot reset it.
       if (order.paymentStatus !== "paid") {
-        await db
-          .update(orders)
-          .set({
-            status: order.status === "payment_pending" ? "pending" : order.status,
-            paymentStatus: "paid",
-            phonepePaymentId: txnId,
-          })
-          .where(and(eq(orders.id, order.id), eq(orders.paymentStatus, "pending")));
+        // Marks paid once, reduces stock and sends the order emails
+        await markOrderPaid(order, txnId, baseUrl);
       }
 
       // Clear user cart items in database ONLY on success

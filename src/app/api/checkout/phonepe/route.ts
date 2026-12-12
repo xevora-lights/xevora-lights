@@ -10,6 +10,7 @@ import { getShippingConfig } from "@/utils/shipping-server";
 import { StandardCheckoutPayRequest } from "@phonepe-pg/pg-sdk-node";
 import { priceCartItems } from "@/utils/pricing";
 import { randomBytes } from "crypto";
+import { checkStock } from "@/utils/order-paid";
 
 export async function POST(req: Request) {
   try {
@@ -48,6 +49,12 @@ export async function POST(req: Request) {
     }
     const items = pricing.items;
     const subtotal = pricing.subtotal;
+
+    // Don't take payment for more units than are in stock
+    const stockProblem = await checkStock(items);
+    if (stockProblem) {
+      return NextResponse.json({ success: false, error: stockProblem }, { status: 409 });
+    }
 
     // Validate Coupon securely if provided (against database prices)
     let discountAmount = 0;

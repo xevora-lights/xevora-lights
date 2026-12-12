@@ -176,12 +176,12 @@ function LoginContent() {
           <div className="flex items-center gap-2">
             <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <span className="font-mono text-xs text-secondary uppercase tracking-wider">
-              {step === "phone_prompt" ? "Profile Onboarding" : "Google Cloud Auth // Active"}
+              {step === "phone_prompt" ? "Account setup" : "Secure sign-in"}
             </span>
           </div>
           <div className="flex items-center gap-1.5 text-secondary">
             <Lock className="w-3.5 h-3.5 text-primary" />
-            <span className="font-mono text-xs font-semibold">TLS 1.3 SECURE</span>
+            <span className="font-mono text-xs font-semibold">Encrypted</span>
           </div>
         </div>
 
@@ -195,7 +195,7 @@ function LoginContent() {
             <div className="inline-flex items-center justify-center gap-2 px-3 py-1 rounded-full bg-surface-container-high mb-3 border border-white/5">
               <Sparkles className="w-3.5 h-3.5 text-primary" />
               <span className="font-mono text-[10px] text-primary font-bold uppercase tracking-widest">
-                {step === "phone_prompt" ? "Account Onboarding" : "Creator Studio Access"}
+                {step === "phone_prompt" ? "Account setup" : "Your Xevora account"}
               </span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
@@ -204,7 +204,7 @@ function LoginContent() {
             <p className="text-xs sm:text-sm text-secondary mt-1.5">
               {step === "phone_prompt"
                 ? "Enter your 10-digit mobile number for order delivery & tracking"
-                : "Sign in with your Google account for instantaneous, secure access"}
+                : "Sign in with your Google account. No password or SMS code needed."}
             </p>
           </div>
 
@@ -243,15 +243,15 @@ function LoginContent() {
               <div className="mt-4 pt-5 border-t border-white/10 flex flex-col gap-2.5 text-xs text-secondary/90">
                 <div className="flex items-center gap-2.5">
                   <Zap className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span>Instant 1-click access without waiting for SMS codes</span>
+                  <span>No account needed to buy: you can also check out as a guest</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Google OAuth 2.0 with end-to-end cryptographic verification</span>
+                  <span>Signed in securely through Google</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Package className="w-4 h-4 text-primary shrink-0" />
-                  <span>Real-time order tracking, invoices, and wishlist sync</span>
+                  <span>See your orders, saved addresses and wishlist in one place</span>
                 </div>
               </div>
 
@@ -348,7 +348,7 @@ function LoginContent() {
             className="inline-flex items-center gap-1.5 text-xs text-secondary hover:text-white transition-colors font-mono"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Return to Optical Showcase</span>
+            <span>Back to the store</span>
           </Link>
         </div>
       </div>

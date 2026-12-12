@@ -453,7 +453,7 @@ function AccountContent() {
                   <div>
                     <div className="flex items-center justify-between mb-2">
                       <label className="block font-mono text-xs text-white uppercase tracking-wider font-semibold">
-                        Email Address (Invoicing &amp; Firmware Alerts)
+                        Email Address (order updates)
                       </label>
                       <span className="font-mono text-[10px] text-emerald-400 font-semibold flex items-center gap-1">
                         <Check className="w-3 h-3" /> GOOGLE VERIFIED
@@ -609,7 +609,7 @@ function AccountContent() {
                         </div>
                         <div className="font-mono text-[11px] text-secondary/70 flex items-center gap-1.5 border-t border-white/5 pt-2">
                           <Truck className="w-3.5 h-3.5 text-primary" />
-                          <span>Eligible for 24h Express Air Dispatch</span>
+                          <span>Dispatched within 24 hours</span>
                         </div>
                       </div>
                     ))}

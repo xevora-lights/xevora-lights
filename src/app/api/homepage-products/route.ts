@@ -64,7 +64,7 @@ export async function GET() {
         mrp: originalMrp,
         discount,
         image: img,
-        stock: p.stock ?? 25,
+        stock: p.stock ?? 0,
         rating: p.avgRating ?? 0,
         numReviews: p.numReviews ?? 0,
         specBullets,
