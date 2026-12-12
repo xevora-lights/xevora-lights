@@ -3,6 +3,7 @@ import { db } from "@/db";
 import { productReviews, products, users, orders } from "@/db/schema";
 import { eq, desc } from "drizzle-orm";
 import { verifyAdminRequest } from "@/utils/auth";
+import { ensureReviewSchema } from "@/db/review-schema";
 
 export const dynamic = "force-dynamic";
 
@@ -17,6 +18,7 @@ export async function GET(request: Request) {
   }
 
   try {
+    await ensureReviewSchema();
     const list = await db
       .select({
         id: productReviews.id,
@@ -28,6 +30,9 @@ export async function GET(request: Request) {
         userPhone: users.phoneNumber,
         userEmail: users.email,
         orderId: productReviews.orderId,
+        authorName: productReviews.authorName,
+        authorEmail: productReviews.authorEmail,
+        isVerified: productReviews.isVerified,
         orderTotal: orders.totalAmount,
         rating: productReviews.rating,
         title: productReviews.title,

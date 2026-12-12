@@ -2,6 +2,7 @@ import { db } from "@/db";
 import { products, productVariations } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
+import { getReviewStats } from "@/db/review-schema";
 
 export async function GET(
   request: Request,
@@ -31,8 +32,13 @@ export async function GET(
       .where(eq(productVariations.productId, productId))
       .orderBy(productVariations.id);
 
+    // Rating and review count come only from approved customer reviews
+    const stats = (await getReviewStats().catch(() => null))?.get(productId);
+
     return NextResponse.json({
       ...productRows[0],
+      avgRating: stats?.avgRating ?? 0,
+      numReviews: stats?.numReviews ?? 0,
       variations,
     });
   } catch (error) {

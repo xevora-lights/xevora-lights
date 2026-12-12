@@ -32,6 +32,7 @@ import {
 } from "lucide-react";
 import { useCartStore } from "@/store/useCartStore";
 import { isVideoUrl } from "@/utils/product";
+import ProductReviews from "@/components/ProductReviews";
 
 
 // Xevora sells a single product: the QuadBeam Pro.
@@ -1038,7 +1039,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── 7B. REVIEWS: invite buyers to share (real reviews only) ───────────────────────── */}
+      {/* ── 7B. REVIEWS: approved customer reviews + write a review ───────────────────────── */}
       <section className="w-full bg-surface-container-lowest py-20 border-b border-white/5" id="reviews">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 flex flex-col gap-12">
 
@@ -1088,28 +1089,8 @@ export default function Home() {
             </div>
           )}
 
-          <div className="max-w-2xl mx-auto flex flex-col items-center text-center gap-4">
-            {!showSampleReviews && (
-              <span className="text-xs uppercase text-primary tracking-widest font-semibold">
-                Reviews
-              </span>
-            )}
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-              Share your experience
-            </h2>
-            <p className="text-sm sm:text-base text-secondary leading-relaxed">
-              Bought a QuadBeam Pro? Tell us how it&apos;s working for you. We&apos;d love to hear about your shoots.
-            </p>
-            <a
-              href="https://wa.me/919100140616?text=Hi%20Xevora%2C%20here%27s%20my%20review%20of%20the%20QuadBeam%20Pro%3A%20"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2 px-6 py-3 rounded-lg bg-primary-container text-white font-semibold text-sm hover:bg-tertiary-container transition-colors flex items-center gap-2"
-            >
-              Send your review on WhatsApp
-              <ArrowRight className="w-4 h-4" />
-            </a>
-          </div>
+          {/* Real customer reviews (shown after admin approval) and the review form */}
+          <ProductReviews productId={15} heading="What buyers say" />
 
         </div>
       </section>

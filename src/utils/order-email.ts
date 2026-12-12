@@ -200,3 +200,23 @@ export async function sendCancellationAlert(data: { orderId: number; totalAmount
       <p>This order was paid. Please issue a refund of <b>${rupees(data.totalAmount)}</b> from the PhonePe business dashboard. The customer has been told it takes 5–7 working days.</p>`),
   });
 }
+
+/** Tells the store a new website review is waiting for approval. Never throws. */
+export async function sendReviewAlert(data: { reviewId: number; productName: string; authorName: string; rating: number; title: string; comment: string; isVerified: boolean; adminUrl: string }): Promise<void> {
+  const t = getTransport();
+  if (!t) return;
+  try {
+    await t.transporter.sendMail({
+      from: t.from,
+      to: t.owner,
+      subject: `New ${data.rating}★ review waiting for approval – ${data.productName}`,
+      html: wrap(`<h2 style="margin:0 0 8px">New review to approve</h2>
+        <p><b>${escapeHtml(data.authorName)}</b>${data.isVerified ? " · verified buyer" : " · not matched to an order"} · ${"★".repeat(data.rating)}${"☆".repeat(5 - data.rating)}</p>
+        <p><b>${escapeHtml(data.title)}</b><br>${escapeHtml(data.comment).replace(/\n/g, "<br>")}</p>
+        <p>It stays hidden until you approve it.</p>
+        <p><a href="${data.adminUrl}" style="display:inline-block;background:#e51a34;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none">Review in Admin</a></p>`),
+    });
+  } catch (error) {
+    console.error(`[Order Email] Failed to send review alert for review #${data.reviewId}:`, error);
+  }
+}

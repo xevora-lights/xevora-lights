@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { db } from "@/db";
 import { products, productVariations, siteSettings } from "@/db/schema";
 import { eq, or, and } from "drizzle-orm";
+import { getReviewStats } from "@/db/review-schema";
 
 export async function GET() {
   try {
@@ -13,6 +14,8 @@ export async function GET() {
 
     // 2. Fetch variations for active products
     const allVariations = await db.select().from(productVariations);
+    // Rating and review count come only from approved customer reviews
+    const reviewStats = await getReviewStats().catch(() => new Map<number, { avgRating: number; numReviews: number }>());
 
     // Helper to format a product for homepage card
     const formatHomepageProduct = (p: any, defaultSlotLabel: string) => {
@@ -65,8 +68,8 @@ export async function GET() {
         discount,
         image: img,
         stock: p.stock ?? 0,
-        rating: p.avgRating ?? 0,
-        numReviews: p.numReviews ?? 0,
+        rating: reviewStats.get(p.id)?.avgRating ?? 0,
+        numReviews: reviewStats.get(p.id)?.numReviews ?? 0,
         specBullets,
         variationId: firstVar?.id || 1,
         size: firstVar?.size || "Standard Edition",

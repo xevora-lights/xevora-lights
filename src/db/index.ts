@@ -72,8 +72,11 @@ const migrationStatements = [
   `CREATE TABLE IF NOT EXISTS product_reviews (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     product_id INTEGER NOT NULL REFERENCES products(id) ON DELETE CASCADE,
-    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-    order_id INTEGER NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+    user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+    order_id INTEGER REFERENCES orders(id) ON DELETE CASCADE,
+    author_name TEXT,
+    author_email TEXT,
+    is_verified INTEGER NOT NULL DEFAULT 0,
     rating INTEGER NOT NULL DEFAULT 5,
     title TEXT NOT NULL,
     comment TEXT NOT NULL,
