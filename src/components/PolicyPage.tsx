@@ -14,7 +14,7 @@ interface PolicyPageProps {
   sections: PolicySection[];
 }
 
-// Shared layout for the store's policy pages (shipping, cancellation & returns).
+// Shared layout for the store's policy pages (shipping, returns, privacy, terms).
 export default function PolicyPage({ title, updated, intro, sections }: PolicyPageProps) {
   return (
     <main className="w-full min-h-screen bg-[#0e0e12] text-[#e4e1e7]">
