@@ -31,6 +31,7 @@ import {
 } from "lucide-react";
 import { useCartStore } from "@/store/useCartStore";
 import ProductReviews from "@/components/ProductReviews";
+import ComparisonSection from "@/components/ComparisonSection";
 
 interface ProductPageProps {
   params: Promise<{ id: string }>;
@@ -697,6 +698,9 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
 
         </div>
       </section>
+
+      {/* ── SECTION 3B: WHY QUADBEAM PRO (comparison) ──────────────────── */}
+      <ComparisonSection className="bg-surface" />
 
       {/* ── SECTION 4: WHAT'S IN THE BOX ─────────────────────────────────── */}
       <section className="w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 py-20">
