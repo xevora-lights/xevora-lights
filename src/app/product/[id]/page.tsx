@@ -30,6 +30,7 @@ import {
   ShieldCheck
 } from "lucide-react";
 import { useCartStore } from "@/store/useCartStore";
+import ProductReviews from "@/components/ProductReviews";
 
 interface ProductPageProps {
   params: Promise<{ id: string }>;
@@ -421,7 +422,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 Xevora QuadBeam Pro
               </h1>
 
-              {/* Reviews Aggregate: only shown when Admin -> Products has a real review count */}
+              {/* Reviews Aggregate: only shown once customer reviews have been approved */}
               {pricing && pricing.numReviews > 0 && pricing.rating > 0 && (
                 <div className="flex items-center gap-3 mt-1">
                   <div className="flex items-center text-primary-container">
@@ -742,6 +743,13 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
               ))}
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* ── SECTION 5B: CUSTOMER REVIEWS (approved in Admin → Reviews) ──── */}
+      <section className="w-full bg-surface-container-lowest py-16 border-t border-white/5" id="reviews">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12">
+          <ProductReviews productId={PRODUCT_ID} />
         </div>
       </section>
 

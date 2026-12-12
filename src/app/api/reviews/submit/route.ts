@@ -3,9 +3,11 @@ import { db } from "@/db";
 import { productReviews, orders, orderItems } from "@/db/schema";
 import { eq, and } from "drizzle-orm";
 import { getAuthenticatedUser } from "@/db/auth-helper";
+import { ensureReviewSchema } from "@/db/review-schema";
 
 export async function POST(request: Request) {
   try {
+    await ensureReviewSchema();
     const user = await getAuthenticatedUser("auth_session");
     if (!user) {
       return NextResponse.json({ success: false, error: "Please sign in to write a review." }, { status: 401 });
@@ -86,6 +88,7 @@ export async function POST(request: Request) {
           title: cleanTitle,
           comment: cleanComment,
           status: "pending",
+          isVerified: true,
           updatedAt: now,
         })
         .where(eq(productReviews.id, existingReviews[0].id));
@@ -104,6 +107,9 @@ export async function POST(request: Request) {
       rating: numRating,
       title: cleanTitle,
       comment: cleanComment,
+      authorName: user.fullName || null,
+      authorEmail: user.email || null,
+      isVerified: true,
       status: "pending",
       createdAt: now,
       updatedAt: now,

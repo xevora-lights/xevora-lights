@@ -246,8 +246,12 @@ export const reels = sqliteTable("reels", {
 export const productReviews = sqliteTable("product_reviews", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   productId: integer("product_id").notNull().references(() => products.id, { onDelete: "cascade" }),
-  userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
-  orderId: integer("order_id").notNull().references(() => orders.id, { onDelete: "cascade" }),
+  // Null for reviews written on the website without an account / matching order
+  userId: integer("user_id").references(() => users.id, { onDelete: "cascade" }),
+  orderId: integer("order_id").references(() => orders.id, { onDelete: "cascade" }),
+  authorName: text("author_name"), // name shown with the review
+  authorEmail: text("author_email"), // never shown publicly; for admin follow-up
+  isVerified: integer("is_verified", { mode: "boolean" }).notNull().default(false), // matched to a paid order
   rating: integer("rating").notNull().default(5),
   title: text("title").notNull(),
   comment: text("comment").notNull(),
