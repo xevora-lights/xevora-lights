@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { db } from "@/db";
 import { orders, orderItems, productReviews } from "@/db/schema";
 import { eq } from "drizzle-orm";
+import { notifyOrderStage, requestBaseUrl } from "@/utils/order-paid";
 
 async function isAdmin(request?: Request) {
   return !!(await verifyAdminRequest(request));
@@ -69,6 +70,12 @@ export async function PATCH(
     await db.update(orders)
       .set(updateData)
       .where(eq(orders.id, orderId));
+
+    // Tell the buyer when the order moves to Shipped or Delivered
+    const newStatus = typeof updateData.status === "string" ? updateData.status.toLowerCase() : "";
+    if ((newStatus === "shipped" || newStatus === "delivered") && newStatus !== currentStatus) {
+      await notifyOrderStage(orderId, newStatus, requestBaseUrl(req));
+    }
 
     return NextResponse.json({ success: true, message: "Order updated successfully" });
   } catch (error) {
