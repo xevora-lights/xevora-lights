@@ -115,7 +115,7 @@ export async function sendOrderEmails(data: OrderEmailData): Promise<void> {
   });
 }
 
-export type OrderStage = "shipped" | "tracking_updated" | "delivered";
+export type OrderStage = "shipped" | "tracking_updated" | "delivered" | "cancelled";
 
 export interface OrderStatusEmailData {
   stage: OrderStage;
@@ -127,6 +127,9 @@ export interface OrderStatusEmailData {
   trackingLink: string | null;
   estimatedDelivery: Date | null;
   orderUrl: string;
+  totalAmount?: number;
+  cancellationReason?: string | null;
+  cancelledBy?: string | null;
 }
 
 /** Tells the buyer their order has shipped, its tracking changed, or it was delivered. Throws on send failure. */
@@ -165,6 +168,13 @@ export async function sendOrderStatusEmail(data: OrderStatusEmailData): Promise<
       subject: `Your Xevora order #${data.orderId} has been delivered`,
       body: `<h2 style="margin:0 0 8px">Delivered!</h2><p>${hi} your order <b>#${data.orderId}</b> has been delivered. We hope you enjoy your QuadBeam Pro.</p><p>Your 1-year warranty starts today. If anything isn't right, reply to this email or WhatsApp us on +91 91001 40616.</p>${button}`,
     },
+    cancelled: {
+      subject: `Your Xevora order #${data.orderId} has been cancelled`,
+      body: `<h2 style="margin:0 0 8px">Order cancelled</h2><p>${hi} your order <b>#${data.orderId}</b> has been cancelled${data.cancelledBy === "customer" ? " as you requested" : ""}.</p>
+        ${data.cancellationReason && data.cancelledBy !== "customer" ? `<p><b>Reason:</b> ${escapeHtml(data.cancellationReason)}</p>` : ""}
+        <p>Your refund${data.totalAmount ? ` of <b>${rupees(data.totalAmount)}</b>` : ""} will go back to your original payment method (UPI, card or net banking) within 5–7 working days.</p>
+        ${button}${help}`,
+    },
   }[data.stage];
 
   await t.transporter.sendMail({
@@ -173,5 +183,20 @@ export async function sendOrderStatusEmail(data: OrderStatusEmailData): Promise<
     replyTo: t.owner,
     subject: content.subject,
     html: wrap(content.body),
+  });
+}
+
+/** Alerts the store that a customer cancelled a paid order, so the refund can be issued. Throws on send failure. */
+export async function sendCancellationAlert(data: { orderId: number; totalAmount: number; customerName: string | null; customerPhone: string | null; reason: string | null }): Promise<void> {
+  const t = getTransport();
+  if (!t) return;
+  await t.transporter.sendMail({
+    from: t.from,
+    to: t.owner,
+    subject: `Order #${data.orderId} cancelled by customer – refund ${rupees(data.totalAmount)}`,
+    html: wrap(`<h2 style="margin:0 0 8px">Order #${data.orderId} was cancelled by the customer</h2>
+      <p>${escapeHtml(data.customerName || "Customer")} · ${escapeHtml(data.customerPhone || "no phone")}</p>
+      <p><b>Reason:</b> ${escapeHtml(data.reason || "-")}</p>
+      <p>This order was paid. Please issue a refund of <b>${rupees(data.totalAmount)}</b> from the PhonePe business dashboard. The customer has been told it takes 5–7 working days.</p>`),
   });
 }

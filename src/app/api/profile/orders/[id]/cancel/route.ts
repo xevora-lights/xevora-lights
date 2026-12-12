@@ -3,6 +3,7 @@ import { db } from "@/db";
 import { orders } from "@/db/schema";
 import { eq, and } from "drizzle-orm";
 import { getAuthenticatedUser } from "@/db/auth-helper";
+import { notifyOrderStage, requestBaseUrl } from "@/utils/order-paid";
 
 export async function PATCH(
   req: Request,
@@ -65,6 +66,9 @@ export async function PATCH(
         cancelledBy: "customer",
       })
       .where(and(eq(orders.id, orderId), eq(orders.userId, user.id)));
+
+    // Paid orders only: confirm to the buyer and alert the store to refund
+    await notifyOrderStage(orderId, "cancelled", requestBaseUrl(req));
 
     return NextResponse.json({ success: true, message: "Order cancelled successfully" });
   } catch (error: unknown) {

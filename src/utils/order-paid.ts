@@ -2,7 +2,7 @@ import { and, eq, inArray, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { orders, orderItems, products, productVariations, users } from "@/db/schema";
 import { guestOrderPath, parseAddressContact } from "@/utils/guest-order";
-import { sendOrderEmails, sendOrderStatusEmail, type OrderStage } from "@/utils/order-email";
+import { sendCancellationAlert, sendOrderEmails, sendOrderStatusEmail, type OrderStage } from "@/utils/order-email";
 
 type OrderRow = typeof orders.$inferSelect;
 
@@ -30,7 +30,8 @@ async function getOrderCustomer(order: OrderRow) {
 }
 
 /**
- * Emails the buyer that their order has shipped (with tracking) or been delivered.
+ * Emails the buyer that their order has shipped (with tracking), been delivered or
+ * been cancelled (with the refund note; a customer cancellation also alerts the store).
  * Only for paid orders; skipped when no email is known. Never throws.
  */
 export async function notifyOrderStage(orderId: number, stage: OrderStage, baseUrl: string): Promise<void> {
@@ -38,6 +39,15 @@ export async function notifyOrderStage(orderId: number, stage: OrderStage, baseU
     const [order] = await db.select().from(orders).where(eq(orders.id, orderId)).limit(1);
     if (!order || order.paymentStatus !== "paid") return;
     const customer = await getOrderCustomer(order);
+    if (stage === "cancelled" && order.cancelledBy === "customer") {
+      await sendCancellationAlert({
+        orderId,
+        totalAmount: order.totalAmount,
+        customerName: customer.name,
+        customerPhone: customer.phone,
+        reason: order.cancellationReason,
+      }).catch((error) => console.error(`[Order Email] Failed to send cancellation alert for order #${orderId}:`, error));
+    }
     if (!customer.email) {
       console.log(`[Order Email] No email for order #${orderId}; ${stage} email not sent.`);
       return;
@@ -52,6 +62,9 @@ export async function notifyOrderStage(orderId: number, stage: OrderStage, baseU
       trackingLink: order.trackingLink,
       estimatedDelivery: order.estimatedDeliveryDate,
       orderUrl: `${baseUrl}${customer.orderPath}`,
+      totalAmount: order.totalAmount,
+      cancellationReason: order.cancellationReason,
+      cancelledBy: order.cancelledBy,
     });
   } catch (error) {
     console.error(`[Order Email] Failed to send ${stage} email for order #${orderId}:`, error);

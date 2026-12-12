@@ -71,9 +71,9 @@ export async function PATCH(
       .set(updateData)
       .where(eq(orders.id, orderId));
 
-    // Tell the buyer when the order moves to Shipped or Delivered
+    // Tell the buyer when the order moves to Shipped, Delivered or Cancelled
     const newStatus = typeof updateData.status === "string" ? updateData.status.toLowerCase() : "";
-    if ((newStatus === "shipped" || newStatus === "delivered") && newStatus !== currentStatus) {
+    if ((newStatus === "shipped" || newStatus === "delivered" || newStatus === "cancelled") && newStatus !== currentStatus) {
       await notifyOrderStage(orderId, newStatus, requestBaseUrl(req));
     }
 
