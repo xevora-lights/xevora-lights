@@ -114,3 +114,64 @@ export async function sendOrderEmails(data: OrderEmailData): Promise<void> {
     }
   });
 }
+
+export type OrderStage = "shipped" | "tracking_updated" | "delivered";
+
+export interface OrderStatusEmailData {
+  stage: OrderStage;
+  orderId: number;
+  customerName: string | null;
+  customerEmail: string;
+  courier: string | null;
+  trackingNumber: string | null;
+  trackingLink: string | null;
+  estimatedDelivery: Date | null;
+  orderUrl: string;
+}
+
+/** Tells the buyer their order has shipped, its tracking changed, or it was delivered. Throws on send failure. */
+export async function sendOrderStatusEmail(data: OrderStatusEmailData): Promise<void> {
+  const t = getTransport();
+  if (!t) {
+    console.log(`[Order Email] SMTP not configured; skipped ${data.stage} email for order #${data.orderId}.`);
+    return;
+  }
+  const hi = `Hi ${escapeHtml(data.customerName || "there")},`;
+  const safeLink = data.trackingLink && /^https?:\/\//i.test(data.trackingLink) ? data.trackingLink : null;
+  const eta = data.estimatedDelivery
+    ? new Date(data.estimatedDelivery).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" })
+    : null;
+  const tracking = data.trackingNumber
+    ? `<table style="width:100%;border-collapse:collapse;font-size:14px;background:#f6f6f6;border-radius:8px">
+        ${data.courier ? `<tr><td style="padding:8px 12px">Courier</td><td style="padding:8px 12px;text-align:right"><b>${escapeHtml(data.courier)}</b></td></tr>` : ""}
+        <tr><td style="padding:8px 12px">Tracking number</td><td style="padding:8px 12px;text-align:right"><b>${escapeHtml(data.trackingNumber)}</b></td></tr>
+        ${eta ? `<tr><td style="padding:8px 12px">Expected delivery</td><td style="padding:8px 12px;text-align:right"><b>${eta}</b></td></tr>` : ""}
+      </table>
+      ${safeLink ? `<p><a href="${escapeHtml(safeLink)}" style="color:#e51a34">Track your parcel</a></p>` : ""}`
+    : "";
+  const button = `<p><a href="${data.orderUrl}" style="display:inline-block;background:#e51a34;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none">View your order</a></p>`;
+  const help = `<p>Questions? Reply to this email or WhatsApp us on +91 91001 40616 with your order number.</p>`;
+
+  const content = {
+    shipped: {
+      subject: `Your Xevora order #${data.orderId} has shipped`,
+      body: `<h2 style="margin:0 0 8px">Your order is on its way!</h2><p>${hi} your order <b>#${data.orderId}</b> has been dispatched.</p>${tracking}${button}${help}`,
+    },
+    tracking_updated: {
+      subject: `Tracking updated for your Xevora order #${data.orderId}`,
+      body: `<h2 style="margin:0 0 8px">Updated tracking details</h2><p>${hi} the shipping details for order <b>#${data.orderId}</b> have changed. Please use the details below.</p>${tracking}${button}${help}`,
+    },
+    delivered: {
+      subject: `Your Xevora order #${data.orderId} has been delivered`,
+      body: `<h2 style="margin:0 0 8px">Delivered!</h2><p>${hi} your order <b>#${data.orderId}</b> has been delivered. We hope you enjoy your QuadBeam Pro.</p><p>Your 1-year warranty starts today. If anything isn't right, reply to this email or WhatsApp us on +91 91001 40616.</p>${button}`,
+    },
+  }[data.stage];
+
+  await t.transporter.sendMail({
+    from: t.from,
+    to: data.customerEmail,
+    replyTo: t.owner,
+    subject: content.subject,
+    html: wrap(content.body),
+  });
+}

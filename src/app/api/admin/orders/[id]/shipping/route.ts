@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { db } from "@/db";
 import { orders } from "@/db/schema";
 import { eq } from "drizzle-orm";
+import { notifyOrderStage, requestBaseUrl } from "@/utils/order-paid";
 
 async function isAdmin(request?: Request) {
   return !!(await verifyAdminRequest(request));
@@ -34,7 +35,7 @@ export async function POST(
     }
 
     // Fetch current order status
-    const currentOrder = await db.select({ status: orders.status })
+    const currentOrder = await db.select({ status: orders.status, courierServiceName: orders.courierServiceName, trackingNumber: orders.trackingNumber, trackingLink: orders.trackingLink })
       .from(orders)
       .where(eq(orders.id, orderId))
       .limit(1);
@@ -59,6 +60,19 @@ export async function POST(
         status: "Shipped",
       })
       .where(eq(orders.id, orderId));
+
+    // First time: "has shipped". Editing tracking on a shipped order: "tracking updated".
+    const prev = currentOrder[0];
+    const wasShipped = prev.status?.toLowerCase() === "shipped";
+    const trackingChanged =
+      prev.courierServiceName !== courierServiceName ||
+      prev.trackingNumber !== trackingNumber ||
+      (prev.trackingLink || null) !== (trackingLink || null);
+    if (!wasShipped) {
+      await notifyOrderStage(orderId, "shipped", requestBaseUrl(req));
+    } else if (trackingChanged) {
+      await notifyOrderStage(orderId, "tracking_updated", requestBaseUrl(req));
+    }
 
     return NextResponse.json({ success: true, message: "Order shipping details updated and status changed to Shipped" });
   } catch (error: any) {

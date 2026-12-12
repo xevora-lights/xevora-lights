@@ -2,9 +2,61 @@ import { and, eq, inArray, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { orders, orderItems, products, productVariations, users } from "@/db/schema";
 import { guestOrderPath, parseAddressContact } from "@/utils/guest-order";
-import { sendOrderEmails } from "@/utils/order-email";
+import { sendOrderEmails, sendOrderStatusEmail, type OrderStage } from "@/utils/order-email";
 
 type OrderRow = typeof orders.$inferSelect;
+
+/** Base URL for links in emails: NEXT_PUBLIC_BASE_URL, else the request's own host. */
+export function requestBaseUrl(req: Request): string {
+  const host = req.headers.get("x-forwarded-host") || req.headers.get("host");
+  const proto = req.headers.get("x-forwarded-proto") || "https";
+  return (process.env.NEXT_PUBLIC_BASE_URL || (host ? `${proto}://${host}` : "https://xevoralights.com")).replace(/\/+$/, "");
+}
+
+/** Buyer's name, phone and email (from the address, else their account) and the page where they can see the order. */
+async function getOrderCustomer(order: OrderRow) {
+  const contact = parseAddressContact(order.shippingAddress);
+  let email = /Email:\s*([^,\s]+@[^,\s]+)/i.exec(order.shippingAddress || "")?.[1] || null;
+  let name = contact.name;
+  let phone = contact.phone;
+  if (order.userId) {
+    const [user] = await db.select().from(users).where(eq(users.id, order.userId)).limit(1);
+    email = email || user?.email || null;
+    name = name || user?.fullName || null;
+    phone = phone || user?.phoneNumber || null;
+  }
+  const orderPath = order.userId ? "/profile/orders" : await guestOrderPath(order.id);
+  return { name, phone, email, orderPath };
+}
+
+/**
+ * Emails the buyer that their order has shipped (with tracking) or been delivered.
+ * Only for paid orders; skipped when no email is known. Never throws.
+ */
+export async function notifyOrderStage(orderId: number, stage: OrderStage, baseUrl: string): Promise<void> {
+  try {
+    const [order] = await db.select().from(orders).where(eq(orders.id, orderId)).limit(1);
+    if (!order || order.paymentStatus !== "paid") return;
+    const customer = await getOrderCustomer(order);
+    if (!customer.email) {
+      console.log(`[Order Email] No email for order #${orderId}; ${stage} email not sent.`);
+      return;
+    }
+    await sendOrderStatusEmail({
+      stage,
+      orderId,
+      customerName: customer.name,
+      customerEmail: customer.email,
+      courier: order.courierServiceName,
+      trackingNumber: order.trackingNumber,
+      trackingLink: order.trackingLink,
+      estimatedDelivery: order.estimatedDeliveryDate,
+      orderUrl: `${baseUrl}${customer.orderPath}`,
+    });
+  } catch (error) {
+    console.error(`[Order Email] Failed to send ${stage} email for order #${orderId}:`, error);
+  }
+}
 
 /**
  * Marks an order paid exactly once (the PhonePe redirect and webhook can both
@@ -63,29 +115,19 @@ export async function markOrderPaid(order: OrderRow, txnId: string | null, baseU
   }
 
   try {
-    const contact = parseAddressContact(order.shippingAddress);
-    let customerEmail = /Email:\s*([^,\s]+@[^,\s]+)/i.exec(order.shippingAddress || "")?.[1] || null;
-    let customerName = contact.name;
-    let customerPhone = contact.phone;
-    if (order.userId) {
-      const [user] = await db.select().from(users).where(eq(users.id, order.userId)).limit(1);
-      customerEmail = customerEmail || user?.email || null;
-      customerName = customerName || user?.fullName || null;
-      customerPhone = customerPhone || user?.phoneNumber || null;
-    }
-    const orderPath = order.userId ? "/profile/orders" : await guestOrderPath(order.id);
+    const customer = await getOrderCustomer(order);
     await sendOrderEmails({
       orderId: order.id,
       totalAmount: order.totalAmount,
       discountAmount: order.discountAmount,
       couponCode: order.couponCode,
       shippingAddress: order.shippingAddress,
-      customerName,
-      customerPhone,
-      customerEmail,
+      customerName: customer.name,
+      customerPhone: customer.phone,
+      customerEmail: customer.email,
       isGuest: !order.userId,
       items: items.map((i) => ({ name: i.name || "Xevora QuadBeam Pro", size: i.size, quantity: i.quantity, price: i.price })),
-      orderUrl: `${baseUrl}${orderPath}`,
+      orderUrl: `${baseUrl}${customer.orderPath}`,
     });
   } catch (error) {
     console.error(`[Order Paid] Failed to send emails for order #${order.id}:`, error);
