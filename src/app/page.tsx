@@ -33,6 +33,7 @@ import {
 import { useCartStore } from "@/store/useCartStore";
 import { isVideoUrl } from "@/utils/product";
 import ProductReviews from "@/components/ProductReviews";
+import ComparisonSection from "@/components/ComparisonSection";
 
 
 // Xevora sells a single product: the QuadBeam Pro.
@@ -1038,6 +1039,9 @@ export default function Home() {
 
         </div>
       </section>
+
+      {/* ── 7A. WHY QUADBEAM PRO: comparison with ordinary flashlights ─── */}
+      <ComparisonSection ctaHref="/product/15" ctaLabel="Get the QuadBeam Pro" className="bg-surface" />
 
       {/* ── 7B. REVIEWS: approved customer reviews + write a review ───────────────────────── */}
       <section className="w-full bg-surface-container-lowest py-20 border-b border-white/5" id="reviews">
