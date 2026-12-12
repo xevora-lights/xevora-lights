@@ -4,6 +4,7 @@ import { orders, orderItems, cartItems } from "@/db/schema";
 import { and, eq } from "drizzle-orm";
 import { getPhonePeClient, getPhonePeConfig } from "@/utils/phonepe";
 import { PHONEPE_FAILED_STATES, PHONEPE_SUCCESS_STATES } from "@/utils/pricing";
+import { markOrderPaid } from "@/utils/order-paid";
 
 /**
  * Handle GET/HEAD requests so external monitoring, proxies, or PhonePe verification
@@ -95,14 +96,11 @@ export async function POST(req: Request) {
 
       // Move order status from "payment_pending" to "pending", paymentStatus to "paid".
       // If the customer cancelled while payment was in flight, keep it cancelled (needs a refund).
-      await db
-        .update(orders)
-        .set({
-          status: order.status === "payment_pending" ? "pending" : order.status,
-          paymentStatus: "paid",
-          phonepePaymentId: txnId,
-        })
-        .where(and(eq(orders.id, order.id), eq(orders.paymentStatus, "pending")));
+      // Marks paid once, reduces stock and sends the order emails
+      const host = req.headers.get("x-forwarded-host") || req.headers.get("host");
+      const proto = req.headers.get("x-forwarded-proto") || "https";
+      const baseUrl = (process.env.NEXT_PUBLIC_BASE_URL || (host ? `${proto}://${host}` : "https://xevoralights.com")).replace(/\/+$/, "");
+      await markOrderPaid(order, txnId, baseUrl);
 
       // Clear cart items for the customer ONLY on confirmed payment
       if (order.userId) {

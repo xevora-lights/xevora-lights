@@ -1,0 +1,116 @@
+import nodemailer from "nodemailer";
+
+// Order emails go out through any SMTP mailbox. With Gmail: turn on 2-step
+// verification, create an App Password, then set in Vercel:
+//   SMTP_USER=your.address@gmail.com   SMTP_PASS=<16-letter app password>
+// Optional: SMTP_HOST / SMTP_PORT (default Gmail), ORDER_NOTIFY_EMAIL (who gets
+// the "new order" alert; defaults to SMTP_USER). Without SMTP_USER/SMTP_PASS
+// no email is sent and orders still work.
+
+export interface OrderEmailData {
+  orderId: number;
+  totalAmount: number;
+  discountAmount: number | null;
+  couponCode: string | null;
+  shippingAddress: string | null;
+  customerName: string | null;
+  customerPhone: string | null;
+  customerEmail: string | null;
+  isGuest: boolean;
+  items: { name: string; size: string; quantity: number; price: number }[];
+  orderUrl: string;
+}
+
+function getTransport() {
+  const user = process.env.SMTP_USER;
+  const pass = process.env.SMTP_PASS;
+  if (!user || !pass) return null;
+  const port = Number(process.env.SMTP_PORT || 465);
+  return {
+    from: `Xevora Lights <${user}>`,
+    owner: process.env.ORDER_NOTIFY_EMAIL || user,
+    transporter: nodemailer.createTransport({
+      host: process.env.SMTP_HOST || "smtp.gmail.com",
+      port,
+      secure: port === 465,
+      auth: { user, pass },
+    }),
+  };
+}
+
+const rupees = (n: number) => `₹${Math.round(n).toLocaleString("en-IN")}`;
+
+function escapeHtml(s: string) {
+  return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+}
+
+function itemsTable(data: OrderEmailData) {
+  const rows = data.items
+    .map(
+      (i) =>
+        `<tr><td style="padding:6px 0">${escapeHtml(i.name)} (${escapeHtml(i.size)}) × ${i.quantity}</td><td style="padding:6px 0;text-align:right">${rupees(i.price * i.quantity)}</td></tr>`
+    )
+    .join("");
+  const itemsTotal = data.items.reduce((s, i) => s + i.price * i.quantity, 0);
+  const shipping = Math.max(0, Math.round(data.totalAmount - itemsTotal + (data.discountAmount || 0)));
+  return `<table style="width:100%;border-collapse:collapse;font-size:14px">${rows}
+    <tr><td style="padding:6px 0;border-top:1px solid #ddd">Shipping</td><td style="padding:6px 0;border-top:1px solid #ddd;text-align:right">${shipping > 0 ? rupees(shipping) : "Free"}</td></tr>
+    ${data.discountAmount ? `<tr><td style="padding:6px 0">Discount${data.couponCode ? ` (${escapeHtml(data.couponCode)})` : ""}</td><td style="padding:6px 0;text-align:right">−${rupees(data.discountAmount)}</td></tr>` : ""}
+    <tr><td style="padding:6px 0;font-weight:bold">Total paid</td><td style="padding:6px 0;text-align:right;font-weight:bold">${rupees(data.totalAmount)}</td></tr></table>`;
+}
+
+function wrap(body: string) {
+  return `<div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:auto;color:#111;line-height:1.5">${body}
+  <p style="color:#666;font-size:12px;margin-top:24px">Xevora Lights, a brand of Ankart Enterprises · Hyderabad, Telangana · +91 91001 40616 · Xevora.Lights@gmail.com</p></div>`;
+}
+
+/** Sends the "new order" alert to the store and, if we have an address, a confirmation to the buyer. Never throws. */
+export async function sendOrderEmails(data: OrderEmailData): Promise<void> {
+  const t = getTransport();
+  if (!t) {
+    console.log(`[Order Email] SMTP not configured; skipped emails for order #${data.orderId}.`);
+    return;
+  }
+
+  const ownerHtml = wrap(`
+    <h2 style="margin:0 0 8px">New paid order #${data.orderId}</h2>
+    <p style="margin:0 0 12px">${escapeHtml(data.customerName || "Customer")} · ${escapeHtml(data.customerPhone || "no phone")}${data.customerEmail ? ` · ${escapeHtml(data.customerEmail)}` : ""}${data.isGuest ? " · <b>guest checkout</b>" : ""}</p>
+    ${itemsTable(data)}
+    <p><b>Deliver to:</b> ${escapeHtml(data.shippingAddress || "-")}</p>
+    <p>Open Admin → Orders to process it.</p>`);
+
+  const tasks: Promise<unknown>[] = [
+    t.transporter.sendMail({
+      from: t.from,
+      to: t.owner,
+      subject: `New order #${data.orderId} – ${rupees(data.totalAmount)}`,
+      html: ownerHtml,
+    }),
+  ];
+
+  if (data.customerEmail) {
+    const buyerHtml = wrap(`
+      <h2 style="margin:0 0 8px">Thank you for your order!</h2>
+      <p>Hi ${escapeHtml(data.customerName || "there")}, we've received your payment for order <b>#${data.orderId}</b>. We usually dispatch within 24 hours and will share tracking details once it ships.</p>
+      ${itemsTable(data)}
+      <p><b>Delivering to:</b> ${escapeHtml(data.shippingAddress || "-")}</p>
+      <p><a href="${data.orderUrl}" style="display:inline-block;background:#e51a34;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none">View your order</a></p>
+      <p>Need to cancel or have a question? Reply to this email or WhatsApp us on +91 91001 40616 with your order number.</p>`);
+    tasks.push(
+      t.transporter.sendMail({
+        from: t.from,
+        to: data.customerEmail,
+        replyTo: t.owner,
+        subject: `Your Xevora order #${data.orderId} is confirmed`,
+        html: buyerHtml,
+      })
+    );
+  }
+
+  const results = await Promise.allSettled(tasks);
+  results.forEach((r, i) => {
+    if (r.status === "rejected") {
+      console.error(`[Order Email] Failed to send ${i === 0 ? "store alert" : "buyer confirmation"} for order #${data.orderId}:`, r.reason);
+    }
+  });
+}

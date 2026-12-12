@@ -559,7 +559,7 @@ export default function Home() {
                       <span className="text-lg text-secondary line-through">{rupees(product.mrp)}</span>
                     )}
                     <span className="text-xs text-primary font-semibold">
-                      {product.stock > 0 ? "In Stock — Ships in 24 Hours" : "Available on Order"}
+                      {product.stock > 0 ? "In Stock — Dispatched in 24 Hours" : "Out of stock"}
                     </span>
                   </div>
 
@@ -591,7 +591,7 @@ export default function Home() {
                         size: product.size,
                       })
                     }
-                    disabled={!priceLoaded}
+                    disabled={!priceLoaded || product.stock <= 0}
                     className="w-full disabled:opacity-50 disabled:cursor-not-allowed py-4 rounded-xl bg-primary-container hover:bg-tertiary-container text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-[0_0_24px_rgba(229,26,52,0.4)] active:scale-98"
                   >
                     <ShoppingBag className="w-4 h-4" />
@@ -1201,7 +1201,7 @@ export default function Home() {
             </span>
             <span className="flex items-center gap-1.5">
               <Check className="w-4 h-4 text-primary" />
-              24h Express Air Dispatch
+              24h Dispatch
             </span>
           </div>
 

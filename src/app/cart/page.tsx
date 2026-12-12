@@ -51,8 +51,7 @@ function CartContent() {
 
   // Checkout Modal States
   const [isCheckoutModalOpen, setIsCheckoutModalOpen] = useState(false);
-  const [checkoutStep, setCheckoutStep] = useState<"address" | "summary" | "confirmed">("address");
-  const [confirmedOrderId, setConfirmedOrderId] = useState<number | null>(null);
+  const [checkoutStep, setCheckoutStep] = useState<"address" | "summary">("address");
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
   const [savedAddresses, setSavedAddresses] = useState<string[]>([]);
@@ -70,6 +69,7 @@ function CartContent() {
     state: "",
     pincode: "",
     phone: "",
+    email: "",
   });
 
   // Handle URL error notices from PhonePe redirect
@@ -189,7 +189,6 @@ function CartContent() {
   // Checkout modal initiation
   const handleOpenCheckout = async () => {
     setCheckoutStep("address");
-    setConfirmedOrderId(null);
     setCheckoutError(null);
     setIsCheckoutModalOpen(true);
     setFetchingAddress(true);
@@ -218,7 +217,8 @@ function CartContent() {
       // Commas separate the fields, so keep them out of the name
       const name = newAddress.fullName.replace(/,/g, " ").trim();
       const phone = newAddress.phone.replace(/\D/g, "");
-      return `Name: ${name}, Street: ${newAddress.street.trim()}, City: ${newAddress.city.trim()}, State: ${newAddress.state.trim()}, Pincode: ${newAddress.pincode.trim()}, Contact: ${phone}`;
+      const email = newAddress.email.trim();
+      return `Name: ${name}, Street: ${newAddress.street.trim()}, City: ${newAddress.city.trim()}, State: ${newAddress.state.trim()}, Pincode: ${newAddress.pincode.trim()}, Contact: ${phone}${email ? `, Email: ${email}` : ""}`;
     }
     return savedAddresses[selectedAddressIndex || 0] || "";
   };
@@ -243,6 +243,10 @@ function CartContent() {
       }
       if (!/^[6-9]\d{9}$/.test(newAddress.phone.replace(/\D/g, ""))) {
         alert("Please enter a valid 10-digit mobile number.");
+        return;
+      }
+      if (newAddress.email.trim() && !/^[^\s@,]+@[^\s@,]+\.[^\s@,]+$/.test(newAddress.email.trim())) {
+        alert("Please check your email address, or leave it empty.");
         return;
       }
     } else {
@@ -817,6 +821,15 @@ function CartContent() {
                             className="bg-surface-container-lowest text-white text-xs px-3.5 py-2.5 rounded-xl border border-white/10"
                           />
                         </div>
+                        {isGuest && (
+                          <input
+                            type="email"
+                            placeholder="Email for order confirmation (optional)"
+                            value={newAddress.email}
+                            onChange={(e) => setNewAddress({ ...newAddress, email: e.target.value })}
+                            className="w-full bg-surface-container-lowest text-white text-xs px-3.5 py-2.5 rounded-xl border border-white/10"
+                          />
+                        )}
                       </div>
                     )}
 
@@ -986,62 +999,6 @@ function CartContent() {
               </div>
             )}
 
-            {/* ── STEP 3: ORDER CONFIRMED SCREEN ────────────────────────────── */}
-            {checkoutStep === "confirmed" && (
-              <div className="py-4 text-center space-y-5 animate-in zoom-in-95 duration-200">
-                <div className="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto shadow-[0_0_30px_rgba(16,185,129,0.3)]">
-                  <CheckCircle2 className="w-8 h-8" />
-                </div>
-
-                <div>
-                  <span className="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs uppercase tracking-wider font-bold">
-                    Order #{confirmedOrderId} Confirmed
-                  </span>
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight mt-3">
-                    Hardware Allocation Reserved
-                  </h3>
-                  <p className="text-xs text-secondary max-w-sm mx-auto leading-relaxed mt-1.5">
-                    Your optical instruments have been logged into our fulfillment queue. Priority insured dispatch via BlueDart will be scheduled within 24 hours.
-                  </p>
-                </div>
-
-                <div className="p-3.5 rounded-xl bg-surface-container border border-white/5 text-left space-y-2 text-xs">
-                  <div className="flex justify-between text-secondary">
-                    <span>Payment Status:</span>
-                    <span className="text-emerald-400 font-bold uppercase">PAID (TEST MODE)</span>
-                  </div>
-                  <div className="flex justify-between text-secondary">
-                    <span>Order Total:</span>
-                    <span className="text-white font-bold">₹{orderTotal.toLocaleString("en-IN")}</span>
-                  </div>
-                  <div className="flex justify-between text-secondary">
-                    <span>Delivery Partner:</span>
-                    <span className="text-white">BlueDart Priority Air</span>
-                  </div>
-                </div>
-
-                <div className="flex flex-col sm:flex-row items-center gap-3 pt-2">
-                  <Link
-                    href="/account?tab=orders"
-                    className="w-full py-3.5 rounded-xl bg-primary-container text-white font-bold text-xs uppercase tracking-wider shadow-[0_0_24px_rgba(229,26,52,0.45)] hover:bg-tertiary-container transition-all flex items-center justify-center gap-2"
-                  >
-                    <span>View in My Orders</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsCheckoutModalOpen(false);
-                      setCheckoutStep("address");
-                      router.push("/#models");
-                    }}
-                    className="w-full py-3.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-secondary hover:text-white text-xs transition-colors cursor-pointer"
-                  >
-                    Continue Browsing
-                  </button>
-                </div>
-              </div>
-            )}
           </div>
         </div>
       )}

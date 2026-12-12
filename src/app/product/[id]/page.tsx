@@ -10,7 +10,7 @@ import {
   ShoppingBag,
   Zap,
   Shield,
-  Plane,
+  Truck,
   RotateCcw,
   ZoomIn,
   Sun,
@@ -97,6 +97,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
     variationId: number | null;
     size: string;
     available: boolean;
+    inStock: boolean;
     rating: number;
     numReviews: number;
   } | null>(null);
@@ -121,6 +122,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
           variationId: variation?.id ?? null,
           size: variation?.size || "Standard Edition",
           available: product.isActive !== false,
+          inStock: Number(product.stock || 0) > 0,
           rating: Number(product.avgRating || 0),
           numReviews: Number(product.numReviews || 0),
         });
@@ -137,7 +139,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
   const unitMrp = pricing?.mrp ?? 0;
   const discountPercent = unitMrp > unitPrice ? Math.round(((unitMrp - unitPrice) / unitMrp) * 100) : 0;
   const totalPrice = unitPrice * quantity;
-  const canBuy = Boolean(pricing?.available);
+  const canBuy = Boolean(pricing?.available && pricing?.inStock);
   const formatRupees = (amount: number) => (pricing ? `₹${amount.toLocaleString("en-IN")}` : "₹ —");
 
   // Gallery items: the 9 listing images first, then the in-hand and gobo photos
@@ -212,6 +214,10 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
 
   // Cart operations
   const handleAddToCart = (): boolean => {
+    if (pricing && pricing.available && !pricing.inStock) {
+      showToast("Sorry, the QuadBeam Pro is out of stock right now.");
+      return false;
+    }
     if (!pricing || !pricing.available) {
       showToast(pricingError ? "Price could not be loaded. Please refresh the page." : "Loading price, please try again.");
       return false;
@@ -456,12 +462,16 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 )}
               </div>
               <div className="text-right">
-                <span className="text-xs text-primary flex items-center justify-end gap-1.5 font-semibold">
-                  <span className="h-2 w-2 rounded-full bg-primary-container animate-ping" /> IN STOCK
-                </span>
-                <span className="text-xs text-secondary block mt-0.5">
-                  Ships within 24h via Express Air
-                </span>
+                {pricing && !pricing.inStock ? (
+                  <span className="text-xs text-secondary font-semibold">OUT OF STOCK</span>
+                ) : (
+                  <>
+                    <span className="text-xs text-primary flex items-center justify-end gap-1.5 font-semibold">
+                      <span className="h-2 w-2 rounded-full bg-primary-container animate-ping" /> IN STOCK
+                    </span>
+                    <span className="text-xs text-secondary block mt-0.5">Dispatched within 24 hours</span>
+                  </>
+                )}
               </div>
             </div>
 
@@ -545,14 +555,14 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
             {/* Assurance Trust Grid */}
             <div className="grid grid-cols-2 gap-2 pt-2">
               <div className="p-3 rounded-xl bg-surface-container-low text-center flex flex-col items-center gap-1 border border-white/5">
-                <Plane className="w-4 h-4 text-primary" />
-                <span className="font-bold text-xs text-white">Express Air</span>
-                <span className="text-[11px] text-secondary leading-tight">Free Fast Delivery</span>
+                <Truck className="w-4 h-4 text-primary" />
+                <span className="font-bold text-xs text-white">24h Dispatch</span>
+                <span className="text-[11px] text-secondary leading-tight">Delivery across India</span>
               </div>
               <div className="p-3 rounded-xl bg-surface-container-low text-center flex flex-col items-center gap-1 border border-white/5">
                 <Shield className="w-4 h-4 text-primary" />
                 <span className="font-bold text-xs text-white">1-Year Warranty</span>
-                <span className="text-[11px] text-secondary leading-tight">Instant Replacement</span>
+                <span className="text-[11px] text-secondary leading-tight">Repair or replacement</span>
               </div>
             </div>
 
@@ -800,7 +810,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 {formatRupees(totalPrice)}
               </div>
               <div className="text-primary text-[11px] font-semibold">
-                Free Express Air Shipping
+                Dispatched within 24 hours
               </div>
             </div>
             <button
