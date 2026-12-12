@@ -3,26 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ShieldCheck, Truck, RotateCcw, Award, ArrowUp, MessageSquare, Share2 } from "lucide-react";
-import { useState } from "react";
 
 export default function Footer() {
   const pathname = usePathname();
-  const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
 
   // Hide Footer for Admin Portal
   if (pathname?.startsWith("/admin")) {
     return null;
   }
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (email.trim()) {
-      setSubscribed(true);
-      setTimeout(() => setSubscribed(false), 4000);
-      setEmail("");
-    }
-  };
 
   const handleBackToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -41,7 +29,7 @@ export default function Footer() {
             </div>
             <div>
               <div className="font-semibold text-sm text-on-surface">Official Store</div>
-              <div className="text-xs text-slate-400">Direct manufacturer guarantee</div>
+              <div className="text-xs text-slate-400">Sold directly by Xevora</div>
             </div>
           </div>
 
@@ -51,7 +39,7 @@ export default function Footer() {
             </div>
             <div>
               <div className="font-semibold text-sm text-on-surface">24h Dispatch</div>
-              <div className="text-xs text-slate-400">Priority insured express courier</div>
+              <div className="text-xs text-slate-400">Tracked delivery across India</div>
             </div>
           </div>
 
@@ -61,17 +49,17 @@ export default function Footer() {
             </div>
             <div>
               <div className="font-semibold text-sm text-on-surface">1-Year Warranty</div>
-              <div className="text-xs text-slate-400">Full replacement coverage</div>
+              <div className="text-xs text-slate-400">Repair or replacement</div>
             </div>
           </div>
 
         </div>
       </div>
 
-      {/* Main Footer Links & Newsletter */}
+      {/* Main Footer Links */}
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 py-16 grid grid-cols-1 md:grid-cols-12 gap-12">
         
-        {/* Col 1: Brand & Newsletter */}
+        {/* Col 1: Brand */}
         <div className="md:col-span-5 flex flex-col gap-4">
           <div className="flex items-center gap-3">
             <img
@@ -88,25 +76,6 @@ export default function Footer() {
             Precision lighting instruments and beam shaping optics engineered for cinematographers and creators across India.
           </p>
 
-          <div className="flex flex-col gap-2.5 mt-2 max-w-md">
-            <span className="text-sm font-semibold text-white">Join the VIP Creator Dispatch</span>
-            <form onSubmit={handleSubscribe} className="flex gap-2">
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="creator@studio.com"
-                className="flex-1 bg-surface-container px-4 py-2.5 rounded-lg text-sm text-white placeholder:text-slate-500 border border-white/5 focus:outline-none focus:border-primary-container transition-colors"
-              />
-              <button
-                type="submit"
-                className="bg-primary-container text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-tertiary-container transition-all shadow-[0_0_15px_rgba(229,26,52,0.4)]"
-              >
-                {subscribed ? "Joined!" : "Subscribe"}
-              </button>
-            </form>
-          </div>
         </div>
 
         {/* Col 2: Instruments */}
@@ -133,6 +102,9 @@ export default function Footer() {
           <h3 className="text-xs font-bold text-white uppercase tracking-wider mb-1">
             Help
           </h3>
+          <Link href="/track-order" className="text-sm text-slate-400 hover:text-white transition-colors">
+            Track my order
+          </Link>
           <Link href="/#faq" className="text-sm text-slate-400 hover:text-white transition-colors">
             FAQ
           </Link>

@@ -181,7 +181,7 @@ export default function ContactPage() {
               </div>
               <div className="flex flex-col gap-2">
                 <label htmlFor="orderNumber" className="text-xs font-semibold text-white uppercase tracking-wider">
-                  Order number <span className="text-secondary/60 normal-case font-normal">(if you have one)</span>
+                  Order number <span className="text-secondary/80 normal-case font-normal">(if you have one)</span>
                 </label>
                 <input
                   id="orderNumber"

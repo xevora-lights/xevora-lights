@@ -37,15 +37,23 @@ function NotFound() {
       <div className="max-w-md text-center flex flex-col gap-4">
         <h1 className="text-2xl font-bold text-white">Order link not valid</h1>
         <p className="text-secondary text-sm leading-relaxed">
-          This order link is incomplete or has expired. Please contact us with your order number and the phone
-          number you used, and we&apos;ll help you right away.
+          This order link is incomplete or has expired. You can open your order again with your order number and
+          the mobile number you used at checkout.
         </p>
-        <a
-          href="https://wa.me/919100140616"
-          className="mx-auto px-5 py-2.5 rounded-lg bg-primary-container text-white text-sm font-semibold"
-        >
-          Chat on WhatsApp
-        </a>
+        <div className="flex flex-col sm:flex-row gap-3 justify-center">
+          <Link
+            href="/track-order"
+            className="px-5 py-2.5 rounded-lg bg-primary-container text-white text-sm font-semibold"
+          >
+            Find my order
+          </Link>
+          <a
+            href="https://wa.me/919100140616"
+            className="px-5 py-2.5 rounded-lg border border-white/15 text-white text-sm font-semibold"
+          >
+            Chat on WhatsApp
+          </a>
+        </div>
       </div>
     </main>
   );

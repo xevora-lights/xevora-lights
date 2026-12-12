@@ -274,7 +274,7 @@ export default function Home() {
   const faqs = [
     {
       q: "What warranty is included with the hardware?",
-      a: "Every Xevora QuadBeam Pro spotlight comes standard with our 1-Year Comprehensive Replacement Warranty covering internal optical glass, LED emitters, internal battery cells, and CNC casing components.",
+      a: "Every Xevora QuadBeam Pro comes with a 1-year warranty against manufacturing defects, covering the LED, lens, built-in battery and body. If it develops a fault, contact us with your order number: we check the problem and repair or replace it free of charge.",
     },
     {
       q: "How long does the battery last?",

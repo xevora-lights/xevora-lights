@@ -462,6 +462,14 @@ function MyOrdersContent() {
           >
             {isSingleOrderView ? "← Return to Orders" : "Explore Hardware Catalog"}
           </Link>
+          {!isSingleOrderView && (
+            <p className="text-secondary text-xs mt-6">
+              Checked out as a guest?{" "}
+              <Link href="/track-order" className="text-white underline underline-offset-2">
+                Find your order
+              </Link>
+            </p>
+          )}
         </div>
       ) : (
         <div className="space-y-8">
