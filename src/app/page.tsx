@@ -34,6 +34,7 @@ import { useCartStore } from "@/store/useCartStore";
 import { isVideoUrl } from "@/utils/product";
 import ProductReviews from "@/components/ProductReviews";
 import ComparisonSection from "@/components/ComparisonSection";
+import ProductVideo from "@/components/ProductVideo";
 
 
 // Xevora sells a single product: the QuadBeam Pro.
@@ -425,6 +426,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ── 1B. PRODUCT VIDEO ───────────────────────────────────────────── */}
+      <ProductVideo className="bg-surface" />
 
       {/* ── 2. VALUE PROPOSITIONS ────────────────────────────────────────── */}
       <section className="w-full bg-surface py-20 border-b border-white/5">
