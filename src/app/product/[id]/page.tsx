@@ -32,6 +32,7 @@ import {
 import { useCartStore } from "@/store/useCartStore";
 import ProductReviews from "@/components/ProductReviews";
 import ComparisonSection from "@/components/ComparisonSection";
+import ProductVideo from "@/components/ProductVideo";
 
 interface ProductPageProps {
   params: Promise<{ id: string }>;
@@ -592,6 +593,9 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
           className="w-full max-w-md mx-auto h-auto rounded-2xl border border-white/10 shadow-xl"
         />
       </section>
+
+      {/* ── SECTION 2B: PRODUCT VIDEO ───────────────────────────────────── */}
+      <ProductVideo className="bg-surface" />
 
       {/* ── SECTION 3: KEY SPECS ─────────────────────────────────────────── */}
       <section className="w-full bg-surface-container-lowest py-20 border-t border-white/5">
